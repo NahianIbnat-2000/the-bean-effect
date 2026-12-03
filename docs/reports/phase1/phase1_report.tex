@@ -52,7 +52,7 @@ Phase 1 delivered the open-data foundation, the Compliance Engine and the govern
 
 The pilot collected \pvOk{} successful real API responses (\panelRows{} monthly pageview rows across \panelArticles{} articles in \panelEditions{} Wikipedia language editions) with full provenance. Two results matter for Phase 2. First, Wikimedia rate limits were binding in the build environment: \pvFirstTooManyShare\% of first attempts were refused with HTTP 429, and the effective pace was \pvSecPerReq{} seconds per successful request. Second, two English articles had truncated histories (Figure~\ref{fig:coverage}), most likely because the articles were renamed, which means title-history resolution is a data-quality requirement and not an optional refinement.
 
-\textbf{Readiness for Phase 2: conditional yes.} The engineering core is ready. Three items must happen on your machine first: start the Docker Compose stack, run the Wikidata and TVmaze connectors against the live APIs (blocked in my environment), and review the two human review sheets. None of these depends on YouTube.
+\textbf{Readiness for Phase 2: yes.} After this report was first drafted, the platform was verified on your Windows machine (Section~\ref{sec:local}): all tests pass, every Track A source answered, the full pilot completed, and all four DAGs ran in the Docker stack. Two further defects found there are documented as challenges 9 and 10. The two human review sheets remain open; they are needed for entity-resolution scoring later in Phase 2, not to start it.
 
 %===================================================
 \section{Status by deliverable}
@@ -79,11 +79,11 @@ Export guard & Tested & 7 tests on synthetic fixtures\\
 Wikimedia pageviews connector & Tested & Real responses; parser tested on a real CC0 fixture\\
 Wikipedia REST (summary, language links) & Implemented & Real responses\\
 Incremental ingestion with checkpoints & Tested & 5 tests, incl. checkpoint recovery from Bronze\\
-Wikidata connector & Partially implemented & Offline tests only; WDQS blocked in build environment\\
-TVmaze connector & Partially implemented & Offline tests only; API blocked in build environment\\
+Wikidata connector & Tested & Offline tests; live entity and SPARQL calls returned 200 on your machine\\
+TVmaze connector & Tested & Offline tests; live call on your machine returned 14 regular episodes\\
 Bronze to staging to dbt Silver/Gold & Tested & dbt build \dbtPass{} pass, \dbtErr{} error; idempotency test\\
-Airflow DAGs (4) & Tested & Parsed in Airflow 3.4.0; 4 of 4 completed via \texttt{dags test}\\
-Docker Compose stack & Proposed & Written; not started (no Docker daemon in build environment)\\
+Airflow DAGs (4) & Tested & 4 of 4 green in the Docker stack on your machine\\
+Docker Compose stack & Tested & Running on your Windows machine; UI bound to 127.0.0.1 only\\
 Canonical live-action registry & Partially implemented & 14 episodes; IMDb and Wikidata IDs pending\\
 Entity-resolution matcher and evaluation & Tested & 5 tests; no real evaluation yet (needs reviewed sheets)\\
 Comparison corpus & Proposed & Protocol fixed before querying; selection run pending Wikidata access\\
@@ -234,6 +234,33 @@ Each challenge below occurred during this phase.
 
 \textbf{8. A promise in my own code that the code did not keep.} The pilot script's documentation said re-runs skip existing files, but the code did not. I found this in self-review, implemented the flag, and listed it here.
 
+\textbf{9. Two runs raced on one temporary file, then Windows refused the fix.} Unpausing the ingestion DAG started the scheduled run while a manual run was in progress; both wrote the same Bronze key in the same second with a shared temporary filename, and one failed with \texttt{FileNotFoundError}. The fix gave every write a unique temporary name and limited each DAG to one active run. The regression test then failed on your Windows machine with \texttt{PermissionError}, because Windows refuses to replace a file another thread has open, which Linux allows. Replaces are now retried briefly on that error; the tests passed three runs in a row on Windows. The lesson is that a test passing on one operating system is not evidence for another.
+
+\textbf{10. A copied checkpoint skipped real data, and a reader collided with a writer.} The zip carried my build environment's ingestion checkpoint, which marked three series as current although your Bronze did not hold them, so ingestion fetched 15 of 18 seed series. The count gap (210 files against 195 pilot series plus 18) exposed it. The checkpoint was rebuilt from Bronze, the missing series was fetched (16 incremental files), and ingestion now reconciles its checkpoint against Bronze at the start of every run. Separately, the export task failed one second after starting because it tried to open the warehouse while dbt was writing; the traceback ends at the read-only \texttt{duckdb.connect} call. The export now queues in the same single-slot pool as the writers, retries the connection, and is triggered automatically by the transform DAG, which is itself triggered by ingestion.
+
+%===================================================
+\section{Verification on your machine}
+\label{sec:local}
+%===================================================
+
+The numbers in this section were read from your terminal output and the Airflow interface on 3 December 2026, not generated by the report scripts, because the runs happened on your laptop.
+
+\begin{table}[ht]\centering\small
+\caption{Results on your Windows machine (3 December 2026)}\label{tab:local}
+\begin{tabularx}{\textwidth}{Yr}
+\toprule Check & Result\\\midrule
+pytest, three consecutive runs (after patch 2) & 53 passed each time\\
+TVmaze episodes for show 1719 & HTTP 200; 14 regular episodes\\
+Wikidata entity and SPARQL query & HTTP 200 and 200 (13 rows for 4 labels)\\
+Wikimedia pageviews & HTTP 200\\
+Pilot: logical requests and final status & 216, all HTTP 200\\
+Bronze: pageview series / Wikipedia REST payloads & 210 / 21 (later 211 / 21)\\
+Docker Compose: services running & postgres, scheduler, DAG processor, triggerer, API server\\
+Airflow DAGs with a successful latest run & 4 of 4\\
+\bottomrule\end{tabularx}\end{table}
+
+Table~\ref{tab:local} closes acceptance criteria P1-15 and P1-16. The live TVmaze count of 14 regular episodes matches the canonical registry that had been transcribed by hand, so the registry's inclusion rule is now confirmed against a direct API response. The SPARQL check returned 13 rows for 4 labels: labels such as ``comedy'' name several Wikidata items, which is the ambiguity the corpus protocol anticipated when it required identifiers to be resolved and recorded by hand before selection. In economic terms, the cost of the open-data inputs was confirmed to be zero on your machine as well, and the remaining constraints are your time and the providers' rate limits.
+
 %===================================================
 \section{Decisions, limitations and open problems}
 %===================================================
@@ -242,7 +269,7 @@ Each challenge below occurred during this phase.
 
 \textbf{Known limitations.} The pilot covered 18 seed titles and only part of the multilingual fetch; coverage figures for non-English editions are therefore not representative. Wikipedia language editions are not countries, and pageviews are not people. The channel candidate list for YouTube comes from a third-party tracker and is a lookup list only.
 
-\textbf{Unresolved problems.} (1) Wikidata and TVmaze live verification. (2) Title-history resolution for renamed articles and redirects (challenges 5 and 6). (3) CEU eligibility for the Researcher Program. (4) Human coding of the verbal versus non-verbal label and of the 21 specials. (5) Docker Compose start-up on Windows. (6) Benchmarks are scheduled for Phase 3 and none are reported here.
+\textbf{Unresolved problems.} (1) Wikidata and TVmaze live verification. (2) Title-history resolution for renamed articles and redirects (challenges 5 and 6). (3) CEU eligibility for the Researcher Program. (4) Human coding of the verbal versus non-verbal label and of the 21 specials. (5) Benchmarks are scheduled for Phase 3 and none are reported here.
 
 \textbf{Infrastructure cost.} Zero. All tools are open source; all sources were free.
 
@@ -263,8 +290,6 @@ Set after the pilot and before Phase 2 evaluation; they will not be lowered late
 \section{Actions for you}
 %===================================================
 \begin{enumerate}
-\item Run \texttt{docker compose up -d} and confirm the Airflow UI opens at \path{127.0.0.1:8080} only.
-\item Run the pilot with \texttt{--skip-existing} to finish the multilingual fetch, then run the Wikidata and TVmaze connectors.
 \item Send the CEU questions in \texttt{docs/access/01\_eligibility\_checklist.md}; do not submit the application until every box is ticked.
 \item Fill the two review sheets in \texttt{docs/review/}; a second human coder is needed for the dialogue labels.
 \item Optional: set a YouTube API key and run the four probe commands.

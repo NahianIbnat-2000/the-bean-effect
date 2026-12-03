@@ -57,6 +57,41 @@ def save_checkpoint(data_root: Path, cp: dict) -> None:
     _replace_with_retry(tmp, p)
 
 
+def _bronze_series(data_root: Path) -> dict:
+    """{project|article: last month with data} for every monthly series in Bronze."""
+    out: dict = {}
+    for meta_path in (data_root / "bronze" / "wikimedia_pageviews" / "pageviews").rglob("*.meta.json"):
+        meta = json.loads(meta_path.read_text())
+        if meta.get("http_status") != 200:
+            continue
+        rows = parse_pageviews(meta_path.with_name(meta_path.name.replace(".meta.json", ".json")).read_bytes())
+        if not rows or rows[0].granularity != "monthly":
+            continue
+        k = f"{rows[0].project}|{rows[0].article.replace('_', ' ')}"
+        last = max(r.period_start for r in rows).isoformat()
+        if last > out.get(k, ("", ""))[0]:
+            out[k] = (last, meta["extract_date"])
+    return out
+
+
+def reconcile_checkpoint(data_root: Path, cp: dict) -> tuple[dict, list[str]]:
+    """Drop checkpoint entries that claim data Bronze does not hold.
+
+    Phase 1 incident (2026-12-03): a checkpoint copied from another machine
+    marked 3 series as up to date, so ingestion skipped them. Bronze is the
+    source of truth; the checkpoint is only a cache of it."""
+    bronze = _bronze_series(data_root)
+    dropped = []
+    for k, v in list(cp.items()):
+        if v.get("last_status") != 200:
+            continue
+        have = bronze.get(k)
+        if have is None or have[0] < v.get("last_month", ""):
+            dropped.append(k)
+            del cp[k]
+    return cp, dropped
+
+
 def rebuild_checkpoint_from_bronze(data_root: Path) -> dict:
     """Recover the checkpoint from Bronze if the checkpoint file is lost or
     corrupt: the last month with data per (project, article) becomes the
@@ -84,8 +119,10 @@ def run(data_root: Path, registry: Registry, connector: WikimediaConnector,
     enforce(registry, "wikimedia_pageviews", "pageviews", "retain")
     today = today or datetime.now(timezone.utc).date()
     end_month = last_complete_month(today)
-    cp = load_checkpoint(data_root)
-    stats = {"targets": 0, "requests": 0, "skipped_up_to_date": 0, "rows": 0, "failed": 0, "not_found": 0}
+    cp, dropped = reconcile_checkpoint(data_root, load_checkpoint(data_root))
+    if dropped:
+        save_checkpoint(data_root, cp)
+    stats = {"checkpoint_entries_dropped": len(dropped), "targets": 0, "requests": 0, "skipped_up_to_date": 0, "rows": 0, "failed": 0, "not_found": 0}
     pol = registry.category("wikimedia_pageviews", "pageviews")
     with record_run(data_root, "wikimedia_ingestion_dag", "fetch_pageviews_incremental", run_id) as rec:
         for t in targets:

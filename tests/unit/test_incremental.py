@@ -53,3 +53,21 @@ def test_checkpoint_recovers_from_bronze(data_root, registry, real_pageviews_pay
     assert cp["en.wikipedia|Mr. Bean"]["recovered_from_bronze"]
     s = run(data_root, registry, fc, [Target("en.wikipedia", "Mr. Bean")], today=date(2026, 12, 20))
     assert s["requests"] == 0
+
+
+def test_stale_checkpoint_entry_is_dropped_and_series_refetched(data_root, registry, real_pageviews_payload):
+    """Regression test: a checkpoint claiming data that Bronze does not hold must
+    not cause a skip (Phase 1 incident, 2026-12-03)."""
+    from pipelines.wikimedia_incremental import save_checkpoint
+    save_checkpoint(data_root, {"en.wikipedia|Mr. Bean": {"last_month": "2026-11-01", "last_status": 200}})
+    fc = FakeConnector(real_pageviews_payload)
+    s = run(data_root, registry, fc, [Target("en.wikipedia", "Mr. Bean")], today=date(2026, 12, 3))
+    assert s["checkpoint_entries_dropped"] == 1 and s["requests"] == 1
+
+
+def test_valid_checkpoint_entry_is_kept(data_root, registry, real_pageviews_payload):
+    fc = FakeConnector(real_pageviews_payload)
+    t = [Target("en.wikipedia", "Mr. Bean")]
+    run(data_root, registry, fc, t, today=date(2026, 12, 3))
+    s = run(data_root, registry, fc, t, today=date(2026, 12, 20))
+    assert s["checkpoint_entries_dropped"] == 0 and s["requests"] == 0

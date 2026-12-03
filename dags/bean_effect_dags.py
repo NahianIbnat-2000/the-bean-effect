@@ -1,13 +1,16 @@
 """Airflow DAGs for The Bean Effect (Track A + compliance).
 
 All logic lives in pipelines/tasks.py. DAGs only wire dependencies, schedules
-and retries. Warehouse-writing tasks share the `duckdb_writer` pool (size 1)
-because DuckDB allows one writer at a time (ADR-0005).
+and retries. Every task that opens the warehouse, for writing OR reading, shares the
+`duckdb_writer` pool (size 1): DuckDB allows one writer at a time and a
+read-only connection cannot open while a writer holds the file (ADR-0005).
+Successful ingestion triggers transform, which triggers export.
 """
 from __future__ import annotations
 
 from datetime import datetime, timedelta
 
+from airflow.providers.standard.operators.trigger_dagrun import TriggerDagRunOperator
 from airflow.sdk import dag, task
 
 DEFAULTS = {"owner": "bean_effect", "retries": 3, "retry_delay": timedelta(minutes=10),
@@ -21,7 +24,8 @@ def wikimedia_ingestion():
     def ingest(**ctx):
         from pipelines.tasks import task_ingest_pageviews
         return task_ingest_pageviews(ctx["run_id"])
-    ingest()
+    # chain: ingestion -> transform -> export, so no step is triggered by hand
+    ingest() >> TriggerDagRunOperator(task_id="trigger_transform", trigger_dag_id="transform_dag")
 
 
 @dag(dag_id="transform_dag", schedule=None, start_date=datetime(2026, 12, 1), catchup=False, max_active_runs=1,
@@ -36,7 +40,8 @@ def transform():
     def dbt_build(**ctx):
         from pipelines.tasks import task_dbt
         task_dbt("build", ctx["run_id"])
-    staging() >> dbt_build()
+    staging() >> dbt_build() >> TriggerDagRunOperator(task_id="trigger_export",
+                                                      trigger_dag_id="website_export_dag")
 
 
 @dag(dag_id="compliance_lifecycle_dag", schedule="0 2 * * *", start_date=datetime(2026, 12, 1),
@@ -51,9 +56,12 @@ def compliance_lifecycle():
 
 
 @dag(dag_id="website_export_dag", schedule=None, start_date=datetime(2026, 12, 1), catchup=False, max_active_runs=1,
-     default_args={**DEFAULTS, "retries": 0}, tags=["track_a", "publish"])
+     default_args={**DEFAULTS, "retries": 2, "retry_delay": timedelta(minutes=1)},
+     tags=["track_a", "publish"])
 def website_export():
-    @task
+    # In the warehouse pool: DuckDB refuses even a read-only open while dbt writes
+    # (Phase 1 incident, 2026-12-03 20:00:54). The pool makes export queue instead.
+    @task(pool="duckdb_writer")
     def export(**ctx):
         from pipelines.tasks import task_export_attention
         return task_export_attention(ctx["run_id"])

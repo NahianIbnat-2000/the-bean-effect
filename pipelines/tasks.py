@@ -23,6 +23,19 @@ DATA = Path(os.environ.get("BEAN_DATA_ROOT", ROOT / "data"))
 WAREHOUSE = Path(os.environ.get("BEAN_WAREHOUSE", DATA / "warehouse" / "bean_effect.duckdb"))
 
 
+def connect_with_retry(path: Path, read_only: bool = True, attempts: int = 6, delay_s: float = 10.0):
+    """Open DuckDB, waiting if another process holds the file lock."""
+    import time
+    import duckdb
+    for i in range(attempts):
+        try:
+            return duckdb.connect(str(path), read_only=read_only)
+        except duckdb.IOException:
+            if i == attempts - 1:
+                raise
+            time.sleep(delay_s)
+
+
 def _run_id() -> str:
     return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
@@ -87,7 +100,7 @@ def task_export_attention(run_id: str | None = None) -> dict:
         import re
         exp = DATA / "exports" / re.sub(r"[^A-Za-z0-9_.-]", "_", rid)  # Windows-safe folder name
         exp.mkdir(parents=True, exist_ok=True)
-        con = duckdb.connect(str(WAREHOUSE), read_only=True)
+        con = connect_with_retry(WAREHOUSE, read_only=True)
         rows = con.execute("select project, article, months_observed, first_obs, last_obs, total_views, "
                            "coverage_share from gold.gold_attention_coverage order by total_views desc").fetchall()
         parts = [r[0] for r in con.execute("select distinct _bronze_partition from silver.silver_pageviews_monthly").fetchall()]
