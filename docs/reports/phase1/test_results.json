@@ -1,0 +1,8 @@
+{
+  "pytest_summary": "50 passed in 1.30s",
+  "pytest_passed": 50,
+  "pytest_failed": 0,
+  "dbt_summary": "20:07:58  Done. PASS=14 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=14",
+  "dbt_pass": 14,
+  "dbt_error": 0
+}

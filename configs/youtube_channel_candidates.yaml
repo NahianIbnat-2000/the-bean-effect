@@ -1,0 +1,16 @@
+# CANDIDATE official Mr Bean channels. Not verified.
+# Channel IDs below come from third-party tracker URLs (vidIQ) seen during Phase 0
+# and are only lookup keys. The probe re-reads every field from the API.
+# `ownership_evidence` must cite a first-party source (Banijay page, channel
+# About links) before a channel is marked verified. Shared branding is NOT proof
+# of common legal content ownership.
+version: candidates.v0.1
+created: 2026-12-03
+candidates:
+  - {label: "Mr Bean (main)", channel_id: UCkAGrHCLFmlK3H2kd6isipg, ownership_evidence: null}
+  - {label: "Mr Bean World", channel_id: UCzoFjzSkbrDD1GHsz2YNLig, ownership_evidence: null}
+  - {label: "Classic Mr Bean", channel_id: UCEwIUtFBhaI2L2PuKv0KL2g, ownership_evidence: null}
+  - {label: "Mr Bean Adventures", channel_id: UC977n5nXRn8MDuGQjwxkOLw, ownership_evidence: null}
+  # Language-specific channels (Arabic, French, German, Portuguese, Spanish, others):
+  # handles not yet identified. Add them only from first-party links
+  # (e.g. the main channel's 'Channels' tab or Banijay pages), then re-run.

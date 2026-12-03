@@ -1,0 +1,95 @@
+# Revised research hypothesis registry (v2, 2026-12-03)
+# Status vocabulary (Phase 0 review, section 14):
+#   feasible_open_data | feasible_default_access | requires_permissions |
+#   requires_prospective_collection | requires_redesign | insufficient_data | suspended
+# Nothing is deleted from this file. Superseded items keep their history.
+version: hyp.v2
+history:
+  - {version: hyp.v1, date: 2026-12-02, note: "Original specification (docs/spec/PROJECT_SPEC_v1_original.md)."}
+  - {version: hyp.v2, date: 2026-12-03, note: "Statuses assigned after Phase 0 feasibility audit and review."}
+
+original:
+  RQ0:
+    text: "How does predominantly non-verbal comedy transcend linguistic barriers and sustain digital audience engagement?"
+    status: requires_redesign
+    reason: "Phrasing presumes the conclusion ('transcend'). Engagement outcomes need YouTube permissions."
+    dependencies: [youtube_researcher_program]
+    alternative: "OD-RQ1 asks a descriptive, open-data question about multilingual attention without presuming an outcome."
+  RQ1:
+    text: "Does predominantly non-verbal comedy attract greater linguistic diversity in public audience comments than dialogue-driven comedy?"
+    status: requires_permissions
+    reason: "Needs comment text, derived diversity metrics and cross-owner comparison; all blocked on default YouTube terms (Developer Policies III.E.2, III.E.4.h)."
+    dependencies: [youtube_researcher_program]
+    alternative: "OD-RQ2 measures language-edition concentration of Wikipedia attention. This is a different outcome (article attention, not comment language) and is NOT a test of H1."
+  RQ2:
+    text: "How does audience engagement differ between the original Mr. Bean series and the animated series?"
+    status: requires_permissions
+    reason: "Public counts are usable only as latest values; comparison across time and derived ratios need permission. Comment arm depends on made-for-kids status."
+    dependencies: [youtube_researcher_program, comment_availability_audit]
+    alternative: "OD-RQ4 compares Wikipedia attention to the live-action and animated series articles."
+  RQ3:
+    text: "Which comedy mechanisms are associated with stronger audience engagement?"
+    status: requires_redesign
+    reason: "Needs a coded comedy taxonomy and engagement outcomes; 14 live-action episodes give very low power at episode level."
+    dependencies: [youtube_researcher_program, annotation_protocol]
+    alternative: "Defer. Taxonomy can be drafted and inter-rater reliability tested on episode synopses in Track A."
+  RQ4:
+    text: "Does older entertainment content demonstrate persistent digital popularity when redistributed on contemporary platforms?"
+    status: requires_redesign
+    reason: "'Redistributed on platforms' is YouTube-specific; persistence over time needs snapshot history."
+    dependencies: [youtube_researcher_program]
+    alternative: "OD-RQ3 measures attention persistence on Wikipedia (2015 onward) for franchises of different ages."
+  RQ5:
+    text: "How do compilation videos, individual clips, short-form content and full episodes perform differently?"
+    status: requires_permissions
+    reason: "YouTube-only; Shorts view counting changed on 2025-03-31, so formats must not be pooled."
+    dependencies: [youtube_researcher_program]
+    alternative: none
+  RQ6:
+    text: "How does Mr. Bean-related search interest vary across countries and periods?"
+    status: requires_permissions
+    reason: "Google Trends API is an alpha with access by application. Scraping excluded."
+    dependencies: [google_trends_alpha]
+    alternative: "None that measures search interest. Wikipedia language editions are not countries and must not be presented as a substitute."
+  RQ7:
+    text: "Can historical metadata and legitimately available engagement information help predict future video performance?"
+    status: requires_prospective_collection
+    reason: "No backfill of YouTube snapshots exists; history must be collected forward under a permission that allows retention beyond 30 days."
+    dependencies: [youtube_researcher_program_or_derived_metrics_amendment]
+    alternative: "A Wikipedia attention forecasting exercise is possible but answers a different question; not planned for Phase 1-4."
+  RQ8:
+    text: "How do different languages and linguistic communities discuss the same comedy content?"
+    status: requires_permissions
+    reason: "Comment text processing (NLP) blocked on default terms."
+    dependencies: [youtube_researcher_program]
+    alternative: none
+
+hypotheses:
+  H1: {text: "Non-verbal comedy exhibits greater linguistic diversity in comments than comparable dialogue-driven comedy.", status: requires_permissions, linked: RQ1}
+  H2: {text: "Different comedy mechanisms are associated with different engagement patterns.", status: requires_redesign, linked: RQ3}
+  H3: {text: "Classic Mr. Bean content maintains substantial engagement despite its production age.", status: requires_redesign, linked: RQ4, note: "'Substantial' is undefined; needs a benchmark before testing."}
+  H4: {text: "Content format, upload timing and duration are associated with engagement differences.", status: requires_permissions, linked: RQ5}
+  H5: {text: "Original and animated series attract different patterns of linguistic engagement.", status: suspended, linked: RQ2, reason: "Suspended until the comment-availability audit shows animated content has usable comment coverage. Will not be forced."}
+
+open_data_track:
+  OD-RQ1:
+    text: "How does digital attention to Mr. Bean differ across Wikipedia language editions and over time, compared with other comedy franchises?"
+    status: feasible_open_data
+    outcome: "Monthly user-agent pageviews per article per language edition (Wikimedia Analytics API), 2015-07 onward."
+    caveats: ["pageviews are requests, not people", "language editions are not countries", "article existence varies by edition"]
+  OD-RQ2:
+    text: "How concentrated is attention across Wikipedia language editions?"
+    status: feasible_open_data
+    outcome: "Shannon entropy, effective number of editions and HHI of pageview shares across editions, computed on Wikimedia data only."
+  OD-RQ3:
+    text: "Does attention decay differently for older comedy franchises?"
+    status: feasible_open_data
+    outcome: "Trend and persistence of monthly pageviews; franchise age from Wikidata/TVmaze first-air dates."
+    caveats: ["window starts 2015, so decay before 2015 is unobserved"]
+  OD-RQ4:
+    text: "How do animated and live-action entertainment entities differ in observable attention?"
+    status: feasible_open_data
+  OD-RQ5:
+    text: "How do language-edition coverage and article availability influence measured popularity?"
+    status: feasible_open_data
+    outcome: "Number of editions with an article (sitelinks) versus total and concentration of attention; a measurement-validity check for OD-RQ1/2."

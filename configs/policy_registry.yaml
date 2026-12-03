@@ -1,0 +1,268 @@
+# THE BEAN EFFECT: machine-readable source policy registry
+# -----------------------------------------------------------------------------
+# This file encodes technical controls derived from the providers' published
+# terms as reviewed on the date in `last_verified`. It is not legal advice and
+# does not certify compliance. Any operation not explicitly listed for a
+# (source, data_category) pair is BLOCKED by the decision layer.
+#
+# Decision vocabulary for `operations`:
+#   allow            permitted without condition
+#   allow_until      permitted, but data must be deleted at `retention.max_days`
+#   block            not permitted
+#   require_permission  blocked until `approval_dependencies` are all granted
+#   require_review   blocked until a human reviewer signs off (recorded in
+#                    configs/approvals.yaml)
+# -----------------------------------------------------------------------------
+registry_version: "2026-12-03.1"
+defaults:
+  unknown_operation: block
+  unknown_source: block
+
+approvals_file: configs/approvals.yaml
+
+sources:
+
+  wikimedia_pageviews:
+    data_categories:
+      pageviews:
+        licence: CC0-1.0
+        policy_url: https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html
+        policy_version: "access-policy as read 2026-12-02"
+        last_verified: 2026-12-02
+        permission_status: granted_by_licence
+        operations:
+          ingest: allow
+          internal_process: allow
+          temp_store: allow
+          retain: allow
+          aggregate: allow
+          derive_metric: allow
+          combine_cross_source: allow
+          public_export: allow
+          redistribute: allow
+        retention: {max_days: null, refresh_days: null}
+        attribution: {required: false, text: "Pageview data: Wikimedia Foundation, CC0 1.0"}
+        approval_dependencies: []
+        deletion_procedure: none_required
+        notes: "User-Agent header required. Data available from 2015-07-01."
+
+  wikipedia_rest:
+    data_categories:
+      summary:
+        licence: CC-BY-SA-4.0
+        policy_url: https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
+        policy_version: "NOT YET REVIEWED"
+        last_verified: null
+        permission_status: pending_review
+        operations:
+          ingest: allow
+          internal_process: allow
+          temp_store: allow
+          retain: allow
+          aggregate: allow
+          derive_metric: allow
+          combine_cross_source: allow
+          public_export: require_review # pending licence review; extract text is dropped in Silver
+          redistribute: require_review
+        retention: {max_days: null, refresh_days: null}
+        attribution: {required: true, text: "Article metadata from Wikipedia, CC BY-SA 4.0"}
+        approval_dependencies: []
+        deletion_procedure: none_required
+        restricted_fields: [extract, extract_html]
+      langlinks:
+        licence: CC-BY-SA-4.0
+        policy_url: https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
+        policy_version: "NOT YET REVIEWED"
+        last_verified: null
+        permission_status: pending_review
+        operations: {ingest: allow, internal_process: allow, temp_store: allow, retain: allow,
+                     aggregate: allow, derive_metric: allow, combine_cross_source: allow,
+                     public_export: require_review, redistribute: require_review}
+        retention: {max_days: null, refresh_days: null}
+        attribution: {required: true, text: "Language links from Wikipedia, CC BY-SA 4.0"}
+        approval_dependencies: []
+        deletion_procedure: none_required
+
+  wikidata:
+    data_categories:
+      entities:
+        licence: CC0-1.0
+        policy_url: https://www.wikidata.org/wiki/Wikidata:Data_access
+        policy_version: "Data access page as read 2026-12-02"
+        last_verified: 2026-12-02
+        permission_status: granted_by_licence
+        operations: {ingest: allow, internal_process: allow, temp_store: allow, retain: allow,
+                     aggregate: allow, derive_metric: allow, combine_cross_source: allow,
+                     public_export: allow, redistribute: allow}
+        retention: {max_days: null, refresh_days: null}
+        attribution: {required: false, text: "Structured data: Wikidata, CC0"}
+        approval_dependencies: []
+        deletion_procedure: none_required
+        notes: "SPARQL queries have a 60 s limit; WDQS backend migration in 2026-27."
+
+  tvmaze:
+    data_categories:
+      shows:
+        licence: CC-BY-SA-4.0
+        policy_url: https://www.tvmaze.com/api
+        policy_version: "API page as read 2026-12-02"
+        last_verified: 2026-12-02
+        permission_status: granted_by_licence
+        operations: {ingest: allow, internal_process: allow, temp_store: allow, retain: allow,
+                     aggregate: allow, derive_metric: allow, combine_cross_source: allow,
+                     public_export: allow, redistribute: allow}
+        retention: {max_days: null, refresh_days: null}
+        attribution: {required: true, text: "Show and episode data from TVmaze (https://www.tvmaze.com), CC BY-SA"}
+        share_alike: true
+        approval_dependencies: []
+        deletion_procedure: none_required
+      episodes:
+        licence: CC-BY-SA-4.0
+        policy_url: https://www.tvmaze.com/api
+        policy_version: "API page as read 2026-12-02"
+        last_verified: 2026-12-02
+        permission_status: granted_by_licence
+        operations: {ingest: allow, internal_process: allow, temp_store: allow, retain: allow,
+                     aggregate: allow, derive_metric: allow, combine_cross_source: allow,
+                     public_export: allow, redistribute: allow}
+        retention: {max_days: null, refresh_days: null}
+        attribution: {required: true, text: "Show and episode data from TVmaze (https://www.tvmaze.com), CC BY-SA"}
+        share_alike: true
+        approval_dependencies: []
+        deletion_procedure: none_required
+
+  imdb:
+    data_categories:
+      title_metadata:
+        licence: IMDb-non-commercial
+        policy_url: https://help.imdb.com/article/imdb/general-information/can-i-use-imdb-data-in-my-software/G5JTRESSHJBBHTGX
+        policy_version: "Help Center article as read 2026-12-02"
+        last_verified: 2026-12-02
+        permission_status: granted_personal_non_commercial
+        operations:
+          ingest: allow
+          internal_process: allow
+          temp_store: allow
+          retain: allow
+          aggregate: require_review
+          derive_metric: require_review
+          combine_cross_source: allow     # internal entity resolution only
+          public_export: block            # no republishing to create a database
+          redistribute: block
+        retention: {max_days: null, refresh_days: 1}
+        attribution: {required: true, text: "Information courtesy of IMDb (https://www.imdb.com). Used with permission."}
+        approval_dependencies: []
+        deletion_procedure: delete_on_permission_withdrawal
+      ratings:
+        licence: IMDb-non-commercial
+        policy_url: https://help.imdb.com/article/imdb/general-information/can-i-use-imdb-data-in-my-software/G5JTRESSHJBBHTGX
+        policy_version: "Help Center article as read 2026-12-02"
+        last_verified: 2026-12-02
+        permission_status: granted_personal_non_commercial
+        operations: {ingest: allow, internal_process: allow, temp_store: allow, retain: allow,
+                     aggregate: require_review, derive_metric: require_review,
+                     combine_cross_source: require_review, public_export: block, redistribute: block}
+        retention: {max_days: null, refresh_days: 1}
+        attribution: {required: true, text: "Information courtesy of IMDb (https://www.imdb.com). Used with permission."}
+        approval_dependencies: []
+        deletion_procedure: delete_on_permission_withdrawal
+
+  youtube_default:
+    data_categories:
+      video_metadata:
+        licence: YouTube-API-ToS
+        policy_url: https://developers.google.com/youtube/terms/developer-policies
+        policy_version: "Developer Policies last updated 2026-11-06"
+        last_verified: 2026-12-02
+        permission_status: default_terms
+        operations:
+          ingest: allow
+          internal_process: allow
+          temp_store: allow_until
+          retain: block
+          aggregate: block                 # III.E.2: same content owner only, owner-only view
+          derive_metric: block             # III.E.4.h
+          combine_cross_source: require_review
+          combine_cross_owner: block       # III.E.2.b
+          public_export: require_review    # latest values only, as returned (III.E.4.f)
+          redistribute: block
+        retention: {max_days: 30, refresh_days: 30}
+        attribution: {required: true, text: "Data from YouTube API Services"}
+        approval_dependencies: []
+        deletion_procedure: delete_all_copies_and_derivatives
+      statistics:
+        licence: YouTube-API-ToS
+        policy_url: https://developers.google.com/youtube/terms/developer-policies
+        policy_version: "Developer Policies last updated 2026-11-06"
+        last_verified: 2026-12-02
+        permission_status: default_terms
+        operations: {ingest: allow, internal_process: allow, temp_store: allow_until, retain: block,
+                     aggregate: block, derive_metric: block, combine_cross_source: require_review,
+                     combine_cross_owner: block, public_export: require_review, redistribute: block}
+        retention: {max_days: 30, refresh_days: 30}
+        attribution: {required: true, text: "Data from YouTube API Services"}
+        approval_dependencies: []
+        deletion_procedure: delete_all_copies_and_derivatives
+      comments:
+        licence: YouTube-API-ToS
+        policy_url: https://developers.google.com/youtube/terms/developer-policies
+        policy_version: "Developer Policies last updated 2026-11-06"
+        last_verified: 2026-12-02
+        permission_status: default_terms
+        operations: {ingest: require_permission, internal_process: require_permission,
+                     temp_store: require_permission, retain: block, aggregate: block,
+                     derive_metric: block, combine_cross_source: block, combine_cross_owner: block,
+                     public_export: block, redistribute: block}
+        retention: {max_days: 30, refresh_days: 30}
+        attribution: {required: true, text: "Data from YouTube API Services"}
+        approval_dependencies: [youtube_researcher_program]
+        deletion_procedure: delete_all_copies_and_derivatives
+        notes: "Comment collection held until a research permission exists; pilot audit uses counts and status only."
+
+  youtube_researcher:
+    data_categories:
+      program_data:
+        licence: YouTube-Researcher-Program-Terms
+        policy_url: https://research.youtube.com/policies/terms
+        policy_version: "Program terms as read 2026-12-02"
+        last_verified: 2026-12-02
+        permission_status: not_applied
+        operations: {ingest: require_permission, internal_process: require_permission,
+                     temp_store: require_permission, retain: require_permission,
+                     aggregate: require_permission, derive_metric: require_permission,
+                     combine_cross_source: require_permission, combine_cross_owner: require_permission,
+                     public_export: require_review, redistribute: block}
+        retention: {max_days: 30, refresh_days: 30, note: "refresh until analysis snapshot fixed"}
+        attribution: {required: true, text: "Data from YouTube Researcher Program"}
+        approval_dependencies: [youtube_researcher_program]
+        deletion_procedure: delete_all_copies_and_derivatives
+
+  google_trends:
+    data_categories:
+      search_interest:
+        licence: Google-Trends-API-alpha
+        policy_url: https://developers.google.com/search/apis/trends
+        policy_version: "Alpha page as read 2026-12-02"
+        last_verified: 2026-12-02
+        permission_status: not_applied
+        operations: {ingest: require_permission}
+        retention: {max_days: null, refresh_days: null}
+        attribution: {required: true, text: "Google Trends"}
+        approval_dependencies: [google_trends_alpha]
+        deletion_procedure: unknown
+
+  synthetic:
+    data_categories:
+      restricted_fixture:
+        licence: test-only
+        policy_url: tests/fixtures/README.md
+        policy_version: "fixture.v1"
+        last_verified: 2026-12-03
+        permission_status: test_only
+        operations: {ingest: allow, internal_process: allow, temp_store: allow_until,
+                     retain: block, aggregate: block, derive_metric: block,
+                     public_export: block, redistribute: block}
+        retention: {max_days: 30, refresh_days: 30}
+        attribution: {required: false, text: ""}
+        approval_dependencies: []
+        deletion_procedure: delete_all_copies_and_derivatives

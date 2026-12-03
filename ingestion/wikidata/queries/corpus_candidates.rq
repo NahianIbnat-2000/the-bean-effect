@@ -1,0 +1,18 @@
+# Corpus candidates per docs/research/corpus_selection.md (protocol v1).
+# Class and property IDs are resolved by label in a pre-check query and recorded
+# in the selection log; edit only through a dated protocol amendment.
+SELECT ?item ?itemLabel ?start ?sitelinks ?origin ?enArticle WHERE {
+  ?item wdt:P31/wdt:P279* wd:{{TV_SERIES_CLASS}} ;
+        wdt:P136/wdt:P279* wd:{{COMEDY_CLASS}} ;
+        wikibase:sitelinks ?sitelinks .
+  OPTIONAL { ?item wdt:P580 ?start . }
+  OPTIONAL { ?item wdt:P495 ?origin . }
+  ?enArticle schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> .
+  # pre-filter only: wikibase:sitelinks counts all wikis; the Wikipedia-only floor
+  # (English + >= 5 other editions) is applied in Python from entity sitelinks.
+  FILTER(?sitelinks >= 6)
+  FILTER(!BOUND(?start) || (?start >= "1970-01-01"^^xsd:dateTime && ?start <= "2015-12-31"^^xsd:dateTime))
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+ORDER BY DESC(?sitelinks)
+LIMIT 2000

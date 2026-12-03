@@ -1,0 +1,7 @@
+bean_effect:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('BEAN_WAREHOUSE', 'data/warehouse/bean_effect.duckdb') }}"
+      threads: 1

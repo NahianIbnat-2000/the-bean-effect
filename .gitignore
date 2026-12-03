@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+dbt/target/
+dbt/logs/
+dbt/.user.yml
+logs/
+# Data: nothing restricted or bulky is committed. Only permitted samples and exports.
+data/*
+!data/permitted_samples/
+!data/permitted_samples/**
+data/private/
+docs/access/evidence/*
+!docs/access/evidence/README.md

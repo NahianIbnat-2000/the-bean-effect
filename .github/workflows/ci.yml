@@ -1,0 +1,19 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Unit tests (incl. compliance + export guard on synthetic fixtures)
+        run: python -m pytest -q tests
+      - name: Policy registry validates
+        run: python -c "from compliance.registry import load_registry; print(load_registry().version)"
+      - name: No restricted data committed
+        run: python scripts/check_repo_for_restricted_data.py
+      - name: dbt parse
+        run: dbt parse --project-dir dbt --profiles-dir dbt
+        env: {BEAN_DATA_ROOT: data, BEAN_WAREHOUSE: /tmp/ci.duckdb}

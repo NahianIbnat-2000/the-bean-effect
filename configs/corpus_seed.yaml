@@ -1,0 +1,27 @@
+# PROVISIONAL seed list for the Phase 1 pilot ONLY.
+# This is not the comparison corpus. The corpus is selected in Phase 2 by
+# applying the documented inclusion criteria (docs/research/corpus_selection.md)
+# to Wikidata query results. Seed entries exist to test connectors and to
+# measure coverage. The verbal / non-verbal field is a provisional label that
+# must be coded with evidence before any analysis (see corpus_selection.md).
+version: seed.v0.1
+created: 2026-12-03
+candidates:
+  - {en_title: "Mr. Bean", group: atkinson, format: live_action, dialogue: provisional_nonverbal}
+  - {en_title: "Mr. Bean (animated TV series)", group: atkinson, format: animated, dialogue: provisional_nonverbal}
+  - {en_title: "Blackadder", group: atkinson, format: live_action, dialogue: provisional_verbal}
+  - {en_title: "The Thin Blue Line (British TV series)", group: atkinson, format: live_action, dialogue: provisional_verbal}
+  - {en_title: "Not the Nine O'Clock News", group: atkinson, format: live_action, dialogue: provisional_verbal}
+  - {en_title: "Shaun the Sheep", group: nonverbal_comparator, format: animated, dialogue: provisional_nonverbal}
+  - {en_title: "Pingu", group: nonverbal_comparator, format: animated, dialogue: provisional_nonverbal}
+  - {en_title: "Oggy and the Cockroaches", group: nonverbal_comparator, format: animated, dialogue: provisional_nonverbal}
+  - {en_title: "Timmy Time", group: nonverbal_comparator, format: animated, dialogue: provisional_nonverbal}
+  - {en_title: "Larva (TV series)", group: nonverbal_comparator, format: animated, dialogue: provisional_nonverbal}
+  - {en_title: "Fawlty Towers", group: verbal_comparator, format: live_action, dialogue: provisional_verbal}
+  - {en_title: "Only Fools and Horses", group: verbal_comparator, format: live_action, dialogue: provisional_verbal}
+  - {en_title: "Monty Python's Flying Circus", group: verbal_comparator, format: live_action, dialogue: provisional_verbal}
+  - {en_title: "The Office (British TV series)", group: verbal_comparator, format: live_action, dialogue: provisional_verbal}
+  - {en_title: "Red Dwarf", group: verbal_comparator, format: live_action, dialogue: provisional_verbal}
+  - {en_title: "Yes Minister", group: verbal_comparator, format: live_action, dialogue: provisional_verbal}
+  - {en_title: "Keeping Up Appearances", group: verbal_comparator, format: live_action, dialogue: provisional_verbal}
+  - {en_title: "Father Ted", group: verbal_comparator, format: live_action, dialogue: provisional_verbal}

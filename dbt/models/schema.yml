@@ -1,0 +1,22 @@
+version: 2
+models:
+  - name: silver_pageviews_monthly
+    description: "Monthly user-agent pageviews per Wikipedia article and language edition. Requests, not people."
+    columns:
+      - name: views
+        tests: [not_null]
+      - name: period_start
+        tests: [not_null]
+      - name: _bronze_partition
+        tests: [not_null]
+    tests:
+      - dbt_utils_free_unique_combo:
+          columns: "project, article, period_start"
+  - name: silver_article_map
+    columns:
+      - name: requested_title
+        tests: [unique, not_null]
+  - name: gold_attention_coverage
+    columns:
+      - name: coverage_share
+        tests: [not_null]

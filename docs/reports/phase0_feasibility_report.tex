@@ -1,0 +1,550 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage[scaled=0.9]{helvet}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{booktabs,longtable,tabularx,array,makecell,threeparttable}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{burgundy}{HTML}{793C35}
+\definecolor{teddy}{HTML}{795B40}
+\definecolor{mini}{HTML}{A8B94E}
+\definecolor{cream}{HTML}{F4ECD8}
+\definecolor{mustard}{HTML}{C39B47}
+\definecolor{charcoal}{HTML}{292724}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{burgundy}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teddy}}{\thesubsection}{0.6em}{}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{teddy}The Bean Effect: Phase 0 Feasibility Report}
+\fancyhead[R]{\small\color{teddy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\usepackage[round,authoryear]{natbib}
+\setlength{\bibhang}{1.27cm}\setlength{\bibsep}{4pt}
+\usepackage[colorlinks=true,linkcolor=burgundy,citecolor=burgundy,urlcolor=teddy]{hyperref}
+\usepackage{xurl}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\status}[1]{\textsf{\small #1}}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{2.5cm}
+{\color{teddy}\small PROJECT: THE BEAN EFFECT \quad|\quad PHASE 0}\\[1.2em]
+{\Huge\bfseries\color{burgundy} Feasibility, Governance and\\[0.3em] Implementation Report}\\[1.2em]
+{\large Comedy without borders. Data beyond words.}\\[3em]
+{\large Nahian Ibnat}\\[0.5em]
+{\normalsize 3 December 2026}\\[4em]
+\begin{minipage}{0.82\textwidth}\small
+\textbf{Status of this document.} This report is a desk audit. Every source term, quota and licence below was checked against the provider's own documentation on 2--3 December 2026, and each claim is linked to its source in the reference list. No pipeline has run yet, so the report contains no collected data, no measured benchmarks and no empirical findings. Figures marked \emph{estimate} are planning assumptions, not measurements. Channel statistics quoted from third-party trackers are labelled as such and must be replaced by API values in Phase~1.\\[0.8em]
+\textbf{Disclaimer.} The Bean Effect is an independent educational research project. It is not affiliated with, endorsed by or connected to Banijay, Tiger Aspect, Rowan Atkinson or any rights holder of the Mr Bean franchise.
+\end{minipage}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\tableofcontents
+\newpage
+
+%=====================================================
+\section{Executive summary}
+%=====================================================
+
+The project is feasible, but not in the form the specification describes. Four findings change the plan.
+
+\textbf{Finding 1: YouTube is the backbone of the research design, and its default terms do not allow most of what the specification asks for.} Under the YouTube API Services Developer Policies, data fetched without a channel owner's authorisation (which is all of our data) may be stored for no more than 30 calendar days and must then be deleted or refreshed \citep{ytpolicies}. The same policies forbid using API data to create new or derived metrics, and forbid combining API data from different content owners \citep{ytpolicies}. That rules out, on default terms, (a) a historical engagement archive, (b) entropy-based linguistic diversity scores and a Bean Index, and (c) any comparison between Mr Bean channels (Banijay) and dialogue-driven comedy channels owned by someone else. Hypothesis H1, the core of the project, sits exactly on this restriction.
+
+\textbf{Finding 2: two legitimate routes exist, and one of them must be secured before Phase~2.} The YouTube Researcher Program is open to students and research staff at accredited degree-granting institutions who intend to publish \citep{ytrppolicies}; it grants extra quota and requires a 30-day refresh only until the data are fixed for final analysis \citep{ytrpterms}. Separately, a Derived Metrics amendment allows accepted analytics clients to compute custom scores and aggregate comment sentiment and to keep statistical counts for up to 36 months, while comment text stays under the 30-day rule \citep{ytderived}. I recommend applying to the Researcher Program first, through your CEU affiliation, and treating the amendment as the fallback.
+
+\textbf{Finding 3: the animated series may produce no comments at all.} YouTube turns comments off on any video or channel set as ``made for kids'' \citep{ytkidscomments,ytkidsfeatures}. If Banijay's animated uploads carry that setting, H5 (original versus animated linguistic engagement) cannot be tested from comments, and the animated arm of RQ2 shrinks to engagement counts only. This is measurable in the first ingestion run and is the single largest research risk.
+
+\textbf{Finding 4: three supporting sources carry restrictions that shape the public website.} IMDb data may be used only for personal, non-commercial purposes and may not be republished to build any database of film information \citep{imdbhelp}; it can feed internal entity resolution but cannot be served as tables. Google Trends has an official API, but it is an alpha with access granted case by case \citep{trendsalpha,trendsform}, so RQ6 is blocked until access is granted. TVmaze data are licensed CC BY-SA, so any published table derived from it inherits the ShareAlike condition \citep{tvmaze}.
+
+\textbf{What is fully usable today:} Wikimedia pageviews (CC0, from July 2015) \citep{wmaccess,wmfaq} and Wikidata (CC0) \citep{wikidataaccess}. These allow a complete Bronze-to-Gold pipeline, incremental ingestion and backfilling to be built and demonstrated before any YouTube permission arrives.
+
+\textbf{Recommendation.} Build Phases~1--4 on Wikimedia, Wikidata, TVmaze and YouTube \emph{metadata} under default terms (with 30-day deletion enforced in code), apply for Researcher Program access in parallel, and keep H1, the linguistic diversity metrics and the Bean Index in ``Proposed'' status until access is confirmed. Drop MinIO and the always-on FastAPI service from the initial stack. Section~\ref{sec:risks} lists the risks and Section~\ref{sec:acceptance} the acceptance criteria.
+
+%=====================================================
+\section{Verified data sources and access requirements}
+\label{sec:sources}
+%=====================================================
+
+Table~\ref{tab:registry} is the source registry. The classification uses the five categories set in the specification.
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{3.0cm}}
+\caption{Source registry (verified 2--3 December 2026)}\label{tab:registry}\\
+\toprule
+Source & Access and authentication & Licence, storage and redistribution & Feasibility status\\
+\midrule\endfirsthead
+\toprule
+Source & Access and authentication & Licence, storage and redistribution & Feasibility status\\
+\midrule\endhead
+YouTube Data API v3 & REST, API key (no OAuth needed for public data); 10,000 units/day default \citep{ytquota} & Non-authorised data stored $\le$30 days then deleted or refreshed; no derived metrics; no cross-owner combination \citep{ytpolicies} & \status{Requires additional access} for research use; \status{Usable with limitations} for 30-day metadata\\
+YouTube Researcher Program & Application; accredited degree-granting institution; intent to publish \citep{ytrppolicies} & 30-day refresh until data fixed for analysis; no transfer of Program Data to third parties; findings must be published \citep{ytrpterms} & \status{Requires additional access}\\
+YouTube Derived Metrics amendment & Support form, ``Analytics \& Reporting'' use case \citep{ytderived} & Statistics and derived metrics up to 36 months; titles, descriptions and comment text still 30 days \citep{ytderived} & \status{Requires additional access}\\
+IMDb non-commercial datasets & Daily TSV dumps, no key \citep{imdbdata} & Personal, non-commercial only; no republishing to create a database; permission can be withdrawn \citep{imdbhelp} & \status{Usable with limitations} (internal only)\\
+TVmaze API & REST, no key; at least 20 calls per 10 s per IP \citep{tvmaze} & CC BY-SA; attribution by link-back \citep{tvmaze} & \status{Verified and usable}\\
+Wikimedia Analytics API (pageviews) & REST, User-Agent header required; no fixed rate limit, sequential requests advised \citep{wmaccess} & CC0 1.0 \citep{wmaccess}; data from July 2015 \citep{wmfaq} & \status{Verified and usable}\\
+Wikidata & SPARQL endpoint, 60 s query limit \citep{wikibooks}; backend migration in 2026--27 \citep{wdqsmanual} & CC0 \citep{wikidataaccess} & \status{Verified and usable}\\
+Google Trends & Alpha API, access by application \citep{trendsalpha,trendsform} & Rolling five-year window \citep{trendsapi} & \status{Requires additional access}\\
+Google Trends via scraping libraries & Unofficial & Not a permitted automated route & \status{Excluded for legal reasons}\\
+Audiovisual footage & n/a & Copyrighted; not downloaded & \status{Excluded for legal reasons}\\
+\bottomrule
+\end{longtable}
+}
+
+Read as an input market, Table~\ref{tab:registry} shows that the scarce factor in this project is permission, not compute or money. Every source has zero monetary price, and the open sources (Wikimedia, Wikidata) have the loosest terms but the weakest link to the research questions. The source most closely tied to the hypotheses (YouTube) carries the highest compliance cost. The project's feasibility therefore depends on one administrative decision by YouTube, which should be treated as the critical-path item.
+
+\subsection{Mr Bean's YouTube footprint}
+
+Banijay reports 19 dedicated Mr Bean YouTube channels with about 75 million subscribers in total, 35 million of them on the main channel, against only 14 live-action episodes and 182 animated episodes \citep{banijay2025}. The third-party tracker vidIQ lists the main channel at about 36.2 million subscribers and 6,568 videos \citep{vidiqbean}. Banijay also operates language hub channels for Arabic, French, German, Portuguese and Spanish audiences under its ZeeKay network \citep{animag2024}. That last fact matters for H1: if the owner routes non-English audiences to localised channels, the comment-language mix on the main English channel will understate the franchise's linguistic reach by design.
+
+\subsection{Available variables}
+
+From the YouTube API under default terms, the usable variables are video and channel identifiers, titles, descriptions, publication timestamps, durations, public view, like and comment counts, playlist membership and top-level comments with timestamps. Comment threads come 1 to 100 per page and can be ordered by time or relevance \citep{ytcommentthreads}. IMDb supplies series and episode identifiers, season and episode numbers, runtime, genres, average rating and vote counts \citep{imdbdata}. TVmaze supplies episode lists, air dates and lookups by IMDb or TheTVDB identifier \citep{tvmaze}. Wikimedia supplies daily or monthly pageviews per article and language edition \citep{wmaccess}.
+
+%=====================================================
+\section{Realistic data volumes, quotas and costs}
+\label{sec:quota}
+%=====================================================
+
+The default YouTube allocation is 10,000 units per day, reset at midnight Pacific time \citep{ytquota}. Listing a playlist page, a batch of videos or a page of comment threads costs 1 unit each \citep{ytquota,ytcommentthreads}, and a playlist page returns at most 50 items \citep{ytplaylistitems}. Google's quota documentation is currently inconsistent on \texttt{search.list}: one version prices it at 100 units per call \citep{ytquota}, while another gives it a separate bucket of 100 calls per day \citep{ytquotadata}. The design below avoids \texttt{search.list} entirely and walks each channel's uploads playlist instead, which makes the discrepancy irrelevant.
+
+Let $N_v$ be the number of videos tracked and $b=50$ the batch size. One full metadata and statistics snapshot costs
+\begin{equation}
+Q_{\text{snap}} = \left\lceil \frac{N_v}{b} \right\rceil_{\text{playlist}} + \left\lceil \frac{N_v}{b} \right\rceil_{\text{videos}} \approx \frac{2N_v}{50}.
+\label{eq:qsnap}
+\end{equation}
+A comment sample of $c$ comments on each of $S$ videos costs
+\begin{equation}
+Q_{\text{com}} = S \left\lceil \frac{c}{100} \right\rceil .
+\label{eq:qcom}
+\end{equation}
+The batch size of 50 for \texttt{videos.list} by identifier is a design assumption to confirm in the Phase~1 smoke test.
+
+\begin{table}[ht]
+\centering\small
+\caption{Planning scenario for YouTube quota and storage (estimates, not measurements)}\label{tab:quota}
+\begin{tabularx}{\textwidth}{Yrr}
+\toprule
+Item & Assumption & Result\\
+\midrule
+Videos tracked across official channels, $N_v$ & 20,000 & \\
+Snapshot cost, Eq.~\eqref{eq:qsnap} & & 800 units\\
+Videos sampled for comments, $S$ & 2,000 & \\
+Comments per sampled video, $c$ & 300 & \\
+Comment pull cost, Eq.~\eqref{eq:qcom} & & 6,000 units\\
+Re-pull within 30 days (refresh rule) & once a month & 6,000 units/month\\
+Daily snapshot plus monthly comment pull & & $\approx$1,000 units/day average\\
+Raw comment storage ($600{,}000 \times$ $\sim$0.5 KB JSON) & & $\approx$300 MB\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The $N_v$ of 20,000 is a rounded guess built from tracker counts for the four largest channels (Section~\ref{sec:sources}); Phase~1 replaces it with the true count. Under this scenario, Table~\ref{tab:quota} shows that the default quota is not the binding constraint: the average daily draw is about a tenth of the allocation. In economic terms the marginal cost of an extra video is close to zero in money and in quota, so the effective constraint on sample size is the 30-day retention rule, which turns every comment into a recurring cost rather than a one-off purchase. Storage is also small: a few hundred megabytes fits on a laptop and in DuckDB with no distributed infrastructure, which supports the local-first design.
+
+\textbf{Money.} Every source in Table~\ref{tab:registry} is free at the planned volumes. GitHub Pages and GitHub Actions on a public repository carry no charge for this scale. The only likely cost is electricity and your own machine time. No paid cloud service is needed.
+
+%=====================================================
+\section{Storage and retention constraints}
+\label{sec:retention}
+%=====================================================
+
+Table~\ref{tab:retention} turns the terms above into storage rules that the pipeline must enforce in code, not in documentation alone.
+
+\begin{table}[ht]
+\centering\small
+\caption{Retention rules by layer and source}\label{tab:retention}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3cm}YY}
+\toprule
+Source & Bronze and Silver & Gold and public website\\
+\midrule
+YouTube (default terms) & Delete or refresh every record within 30 days \citep{ytpolicies}; nightly \texttt{source\_compliance\_dag} deletes expired partitions & Only the latest counts, displayed as returned by the API \citep{ytpolicies}; no history, no derived scores\\
+YouTube (Researcher Program) & 30-day refresh until analysis snapshot is fixed \citep{ytrpterms} & Published aggregate findings; no raw Program Data shared \citep{ytrpterms}\\
+IMDb & Local copies allowed \citep{imdbdata} & Nothing tabular; attribution where a single rating is quoted \citep{imdbhelp}\\
+TVmaze & No limit stated \citep{tvmaze} & CC BY-SA with link-back \citep{tvmaze}\\
+Wikimedia, Wikidata & No limit (CC0) \citep{wmaccess,wikidataaccess} & Free to publish and download\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two consequences follow. First, ``immutable Bronze'' cannot apply to YouTube; Bronze partitions must be keyed by extraction date so that a whole partition can be dropped on day 30. Second, Mission Control cannot show a growing YouTube engagement history under default terms. It can show pipeline runs, record counts and quality outcomes, which are our own operational metadata and not API data.
+
+%=====================================================
+\section{Research feasibility assessment}
+\label{sec:research}
+%=====================================================
+
+\subsection{Measuring linguistic diversity}
+
+Linguistic diversity in this project refers to how comments on a video are spread across languages identified by a classifier. For video $v$, let $p_{vl}$ be the share of classified comments in language $l$, and $L_v$ the set of languages observed. The Shannon entropy, its normalised form, the effective number of languages and the concentration index are
+\begin{align}
+H_v &= -\sum_{l \in L_v} p_{vl}\ln p_{vl}, \label{eq:H}\\
+J_v &= \frac{H_v}{\ln |L_v|}, \label{eq:J}\\
+D_v &= \exp(H_v), \label{eq:D}\\
+C_v &= \sum_{l \in L_v} p_{vl}^2 . \label{eq:C}
+\end{align}
+Plug-in entropy rises with sample size because rare languages appear only in large samples, so videos with many comments would look more diverse for purely mechanical reasons. The plan is to compute Eqs.~\eqref{eq:H}--\eqref{eq:C} on equal-size random subsamples of $n$ comments per video, repeated $B$ times, and to report the average with a bootstrap interval. Comments with classifier confidence below a threshold go to an ``unknown'' category and are excluded from $p_{vl}$, with the excluded share reported alongside each estimate. Note that each of these is a derived metric, so under default YouTube terms none can be computed or shown (Finding~1).
+
+\subsection{Language identification}
+
+fastText's language identifier is a shallow model built on word and character n-grams \citep{joulin2017}. GlotLID extends the same architecture to more than 1,600 languages \citep{kargaran2023}. A 2025 benchmark found that identifiers which score well on clean text lose accuracy sharply on noisy, informal and code-switched input \citep{ojo2025}, which describes YouTube comments well. The plan is therefore to run both models, keep the label only where they agree above a confidence threshold, and hand-label a stratified sample of at least 500 comments to estimate per-language precision and recall.
+
+\subsection{Research questions}
+
+\begin{table}[ht]
+\centering\small
+\caption{Feasibility of each research question and hypothesis}\label{tab:rq}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.6cm}Y>{\raggedright\arraybackslash}p{3.2cm}}
+\toprule
+Item & Main obstacle & Status\\
+\midrule
+RQ1, H1 & Cross-owner comparison and diversity metrics both need YouTube permission (Finding~1); localised hub channels split the audience \citep{animag2024} & \status{Blocked} pending access\\
+RQ2 & Animated videos may have comments off \citep{ytkidscomments}; counts alone remain usable & \status{Partially feasible}\\
+RQ3, H2 & Needs a hand-coded comedy taxonomy; 14 live-action episodes \citep{banijay2025} make the episode-level sample very small & \status{Feasible at clip level}, low power\\
+RQ4, H3 & Upload age is observable; content age comes from IMDb/TVmaze; no engagement history without permission & \status{Cross-section only}\\
+RQ5, H4 & Shorts views counted on a new basis since 31 March 2025 \citep{techcrunchshorts}, reflected in the API from 30 April 2025 \citep{brandwatch}; Shorts and long-form views are not comparable & \status{Feasible within format}\\
+RQ6 & Google Trends alpha access \citep{trendsalpha}; Wikimedia pageviews by language edition are a partial substitute for a different construct & \status{Blocked}; substitute available\\
+RQ7 & Prediction needs snapshot history; 30-day rule \citep{ytpolicies} & \status{Blocked} on default terms\\
+RQ8, H5 & Same comment and access constraints as RQ1 and RQ2 & \status{Blocked} pending access and kids-setting check\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:rq} shows that only two of the eight questions can be answered with default access, and both rely on cross-sectional counts. In economic terms the project currently has many outcome variables but very little identifying variation: one franchise, one owner and, for the live-action series, fourteen underlying units. Any engagement gap between classic and animated content will be associated with differences in age of the audience, channel strategy, upload timing and the kids setting all at once, so the analysis can describe patterns but cannot separate these channels. Every finding must be reported as an association.
+
+\subsection{Comparison comedy datasets}
+
+The specification is right that Mr Bean alone cannot test H1. Three candidate designs follow, in order of preference.
+
+\textbf{Design A: within-actor comparison.} Rowan Atkinson also played the lead in \emph{Blackadder}, a dialogue-driven BBC sitcom with 26 episodes across four series between 1983 and 2000 \citep{bcgblackadder}. Comparing Mr Bean with Blackadder holds the lead performer constant, which removes the star's own fame as an explanation for differences in audience spread. The weakness is that I could not verify an official Blackadder channel; clips appear to sit on BBC channels, which belong to a different content owner and so trigger the cross-owner restriction.
+
+\textbf{Design B: a second non-verbal franchise.} \emph{Shaun the Sheep} is a British stop-motion silent comedy \citep{wikishaun}, and its official channel passed 10 million subscribers in 2023 \citep{aardman2023}. It tests whether the Mr Bean pattern generalises across non-verbal comedy. It is also likely to be made for kids, so it may have the same missing-comments problem.
+
+\textbf{Design C: dialogue-heavy British sitcom channels.} These give the cleanest verbal-versus-non-verbal contrast but differ from Mr Bean in age, owner and channel size, so matching on the variables listed in the specification becomes the main burden.
+
+A practical structure is a 2$\times$2 grid (verbal or non-verbal by live-action or animated). The animated cells may contain no comments, in which case H1 reduces to a live-action comparison only. All three designs require Researcher Program access because they combine data across content owners.
+
+%=====================================================
+\section{Recommended architecture}
+\label{sec:arch}
+%=====================================================
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=teddy,fill=cream,rounded corners=2pt,minimum width=2.1cm,minimum height=0.9cm,align=center,font=\small},
+  arr/.style={-{Stealth},thick,color=charcoal}]
+\node[box] (src) {Sources\\\scriptsize YT, TVmaze,\\\scriptsize Wiki, IMDb};
+\node[box,right=0.45cm of src] (ing) {Ingestion\\\scriptsize Python,\\\scriptsize checkpoints};
+\node[box,right=0.45cm of ing,fill=mustard!35] (br) {Bronze\\\scriptsize Parquet,\\\scriptsize dated};
+\node[box,right=0.45cm of br,fill=mini!35] (si) {Silver\\\scriptsize dbt +\\\scriptsize DuckDB};
+\node[box,right=0.45cm of si,fill=burgundy!20] (go) {Gold\\\scriptsize star\\\scriptsize schema};
+\node[box,below=0.9cm of go] (exp) {Export\\\scriptsize JSON/\\\scriptsize Parquet};
+\node[box,left=0.45cm of exp] (web) {Website\\\scriptsize GitHub\\\scriptsize Pages};
+\node[box,below=0.9cm of br] (meta) {Postgres\\\scriptsize Airflow +\\\scriptsize run metadata};
+\node[box,below=0.9cm of ing,fill=white] (del) {Compliance\\\scriptsize 30-day\\\scriptsize deletion};
+\draw[arr] (src)--(ing); \draw[arr] (ing)--(br); \draw[arr] (br)--(si); \draw[arr] (si)--(go);
+\draw[arr] (go)--(exp); \draw[arr] (exp)--(web);
+\draw[arr,dashed] (br)--(meta); \draw[arr,dashed] (del)--(br);
+\end{tikzpicture}
+\caption{Proposed local-first data flow. Dashed arrows are control flows (run metadata and scheduled deletion).}
+\label{fig:arch}
+\end{figure}
+
+Figure~\ref{fig:arch} keeps the medallion flow from the specification and adds one element it lacked: a compliance process that deletes YouTube partitions on schedule. Given the volumes in Table~\ref{tab:quota}, the fixed cost of extra infrastructure is high relative to the data it would handle, so three changes to the proposed stack are recommended.
+
+\begin{enumerate}
+\item \textbf{Drop MinIO.} A local Parquet directory gives the same layout. MinIO adds an operating cost with no benefit at a few hundred megabytes. Keep paths S3-compatible so migration stays possible.
+\item \textbf{One PostgreSQL instance.} Use it for both Airflow's metadata and the project's run and quality tables.
+\item \textbf{FastAPI only if a live feature needs it.} GitHub Pages serves precomputed JSON. FastAPI is worth adding only for the lineage explorer if it must query DuckDB on demand.
+\end{enumerate}
+
+Airflow stays, because it is the orchestration tool employers look for, but it must run in Docker Desktop with the WSL~2 backend on your Windows machine, and Docker's memory allowance should be checked against the Airflow Docker Compose guide during Phase~1. Polars is preferred over Pandas for the Silver layer, and the claim that it is faster will be tested in the benchmark laboratory rather than asserted.
+
+%=====================================================
+\section{Warehouse schema proposal}
+%=====================================================
+
+\begin{table}[ht]
+\centering\small
+\caption{Core tables and their grain}\label{tab:schema}
+\begin{tabularx}{\textwidth}{>{\ttfamily\footnotesize\raggedright\arraybackslash}p{4.8cm}Y}
+\toprule
+\textrm{Table} & Grain and notes\\
+\midrule
+dim\_series & One row per series (live-action, animated, films, comparison shows); IMDb and TVmaze identifiers\\
+dim\_episode & One row per episode; 14 live-action plus animated episodes \citep{banijay2025}\\
+dim\_video & One row per YouTube video ID; SCD type 2 on title and description; 30-day expiry flag\\
+dim\_channel & One row per channel; owner group field to enforce the cross-owner rule\\
+dim\_date, dim\_language, dim\_content\_\allowbreak format, dim\_comedy\_\allowbreak category, dim\_geography, dim\_source & Conformed dimensions; dim\_language includes ``und'' (unknown)\\
+bridge\_video\_episode & One row per (video, episode) match with method, confidence, evidence, review status; allows one compilation to map to many episodes\\
+bridge\_video\_comedy & One row per (video, category) for multi-label annotation\\
+fact\_video\_engagement & One row per video per snapshot date; counts as returned by API\\
+fact\_comment\_aggregates & One row per video per language per pull; counts only, no text\\
+fact\_pageviews & One row per article, language edition, day\\
+fact\_episode\_ratings & One row per episode per IMDb dump date; internal only\\
+fact\_search\_interest & Reserved; empty until Trends access\\
+fact\_pipeline\_\allowbreak execution, fact\_data\_\allowbreak quality\_\allowbreak results & One row per task run; one row per test per run\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The design choice in Table~\ref{tab:schema} that prevents double-counting is to keep engagement at the video grain and never allocate it down to episodes. A compilation that contains five episodes is linked to all five through the bridge table, but its views are not split among them, because splitting would invent a quantity the source does not report. Episode-level questions are answered by counting the videos linked to each episode, not by summing their views.
+
+%=====================================================
+\section{Entity resolution strategy}
+%=====================================================
+
+The task is to link each YouTube video to zero, one or many episodes in \texttt{dim\_episode}. Because there are only 14 live-action episodes \citep{banijay2025}, the reference set is small enough to label by hand in full, which is unusual and makes valid precision and recall estimates possible. The pipeline runs in stages, and each stage only handles what earlier stages left unresolved.
+
+\begin{enumerate}
+\item \textbf{Exact identifiers.} Video descriptions that cite an episode title or number.
+\item \textbf{Normalised titles.} Lower case, stripped punctuation, removed boilerplate (``Mr Bean Official'', ``Full Episode'', ``Compilation'').
+\item \textbf{Fuzzy and token matching.} Token-set similarity against episode titles and IMDb alternative titles \citep{imdbdata}.
+\item \textbf{Duration rules.} A video longer than the episode runtime is a compilation candidate; a much shorter one is a clip candidate.
+\item \textbf{Multilingual embeddings.} Only for localised titles that fail the stages above.
+\item \textbf{Human review.} Every match below the confidence threshold goes to a review queue; none is forced.
+\end{enumerate}
+
+Matching uses metadata only, since footage is not downloaded. Scene-level links inside a compilation are therefore out of reach unless the description lists the scenes, and the website must say so. Evaluation uses a stratified hand-labelled sample of 400 videos, reporting precision, recall and an error breakdown by stage.
+
+%=====================================================
+\section{Data quality framework}
+%=====================================================
+
+Tests run in dbt for structural checks and in Great Expectations for distribution checks. Each test carries a severity of \emph{warn} or \emph{fail}; a failing test stops the downstream Gold build and writes the offending rows to a quarantine table.
+
+\begin{itemize}
+\item \textbf{Uniqueness and keys:} one row per video per snapshot; all bridge foreign keys resolve.
+\item \textbf{Validity:} non-negative counts; ISO 639 language codes or ``und''; UTC timestamps.
+\item \textbf{Timeliness:} warn when a source is older than its schedule plus one day.
+\item \textbf{Compliance:} fail if any YouTube record in any layer is older than 30 days. This is the most important test in the project.
+\item \textbf{Change detection:} a fall in a public count is logged as an anomaly to investigate, not rejected.
+\item \textbf{Volume:} warn when record counts move more than a configurable percentage between runs.
+\end{itemize}
+
+Scorecards on the website will show only stored test outcomes from real runs.
+
+%=====================================================
+\section{Deployment strategy}
+%=====================================================
+
+Processing runs on your machine in Docker. GitHub Actions runs tests and the website build on each push. The public site on GitHub Pages reads timestamped JSON exports from real pipeline runs, and Mission Control is labelled as a historical execution report with the time of the last run. Airflow's web interface is never exposed. Credentials live in a local \texttt{.env} file and in GitHub encrypted secrets; the YouTube API key is never shipped to the browser. Under default terms, the export step publishes no YouTube-derived scores, and YouTube counts on the site must be the latest values as returned by the API \citep{ytpolicies}.
+
+%=====================================================
+\section{Initial visual design direction}
+%=====================================================
+
+The palette and typefaces in the specification are kept. Two contrast checks are needed before build: Mini Green (\#A8B94E) and Muted Mustard (\#C39B47) on Vintage Cream (\#F4ECD8) are both light, so they suit fills and chart marks but not body text; text uses Charcoal (\#292724) and Tie Burgundy (\#793C35). The visual identity must be built from original line drawings. No Mr Bean photographs, stills, logos or likeness are used, including any drawn figure recognisable as the character. A suit-and-tie silhouette, a teddy bear or a small green car would read as the franchise and should be avoided; the ``British retro'' feel should come from newspaper layout, typewriter labels and stationery textures instead. Section names such as ``Bean Without Borders'' are fine as editorial titles alongside the disclaimer.
+
+%=====================================================
+\section{Implementation roadmap}
+%=====================================================
+
+\begin{table}[ht]
+\centering\small
+\caption{Revised roadmap with gates}\label{tab:roadmap}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.4cm}Y>{\raggedright\arraybackslash}p{3.6cm}}
+\toprule
+Phase & Scope & Gate to pass\\
+\midrule
+0 (now) & This report; submit Researcher Program application & Application sent\\
+1 & Repository, Docker, Airflow, DuckDB, source registry as code & \texttt{docker compose up} works on Windows\\
+2 & Ingest Wikimedia, Wikidata, TVmaze, IMDb; YouTube metadata with 30-day deletion; first kids-setting measurement & Compliance test passes for 31 days\\
+3 & Silver, Gold, entity resolution with hand-labelled sample & Precision and recall reported\\
+4 & DAGs, retries, quality tests, quarantine & Idempotency test: two identical runs, zero duplicates\\
+5 & NLP and diversity metrics & \textbf{Only if YouTube access is granted}\\
+6 & Research analysis & Pre-registered analysis plan written first\\
+7--8 & Website, Mission Control, lineage, benchmarks & Real run data only\\
+9--10 & Tests, accessibility, deployment, final reports & Acceptance criteria in Section~\ref{sec:acceptance}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:roadmap} reorders the work so that the parts that do not depend on YouTube permission come first. If the application is refused, Phases 1--4 and 7--10 still deliver a complete data engineering portfolio project on open sources, and the research section reports the blocked questions as blocked. The specification as written is a multi-person, multi-month effort; realistically, Phases 1--4 alone are several months of part-time work for one person.
+
+%=====================================================
+\section{Risk register}
+\label{sec:risks}
+%=====================================================
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.4cm}>{\centering\arraybackslash}p{1.2cm}>{\centering\arraybackslash}p{0.9cm}>{\raggedright\arraybackslash}p{6.2cm}}
+\caption{Risk register (L = likelihood, I = impact)}\label{tab:risk}\\
+\toprule
+Risk & L & I & Mitigation\\
+\midrule\endfirsthead
+\toprule
+Risk & L & I & Mitigation\\
+\midrule\endhead
+Researcher Program application refused or slow & Med & High & Build on open sources first; fall back to the Derived Metrics amendment \citep{ytderived}\\
+Animated videos have comments off \citep{ytkidscomments} & High & High & Measure in Phase~2; narrow H5 to engagement counts or drop it\\
+Cross-owner rule blocks the comparison group \citep{ytpolicies} & High & High & Only proceed with comparison under Researcher Program terms\\
+Localised hub channels split the audience \citep{animag2024} & High & Med & Include all official channels and report per channel\\
+Language identification errors on short comments \citep{ojo2025} & High & Med & Two-model agreement, ``unknown'' class, hand-labelled evaluation\\
+Shorts view-count break \citep{techcrunchshorts} & Certain & Med & Never pool Shorts with long-form; add a break indicator for 31 March 2025\\
+IMDb permission withdrawn \citep{imdbhelp} & Low & Low & TVmaze and Wikidata cover the same episode metadata\\
+Wikidata endpoint migration \citep{wdqsmanual} & Med & Low & Pin queries in config; contract test against both endpoints\\
+Airflow on Windows is unstable & Med & Med & Docker Desktop with WSL~2; document memory settings\\
+Scope exceeds available time & High & High & Gate-based roadmap; ship Phases 1--4 as a standalone result\\
+Franchise objection to name or visuals & Low & Med & Disclaimer, original drawings only, no franchise assets\\
+\bottomrule
+\end{longtable}
+}
+
+Table~\ref{tab:risk} shows that the risks with high likelihood and high impact all sit on the research side, not the engineering side. The engineering risks are ordinary and controllable; the research risks depend on decisions made by YouTube and Banijay, which the project cannot influence. This asymmetry is the main reason to make the engineering pipeline valuable on its own.
+
+%=====================================================
+\section{Proposed acceptance criteria}
+\label{sec:acceptance}
+%=====================================================
+
+\begin{enumerate}
+\item No YouTube record older than 30 days exists in any layer, proved by a passing compliance test on every run for at least 31 consecutive days (unless Researcher Program terms apply).
+\item Running any DAG twice with the same inputs adds zero rows, proved by an automated idempotency test.
+\item Every Gold metric on the website links to its lineage: source, Bronze partition, Silver model, Gold table, run ID and timestamp.
+\item Entity resolution reports precision and recall on a hand-labelled sample of at least 400 videos.
+\item Language identification reports per-language precision and recall on at least 500 hand-labelled comments (only if Phase~5 proceeds).
+\item Benchmarks state hardware, software versions and the exact command used, and rerun within 10\% of the reported time on the same machine.
+\item No IMDb table, no raw YouTube data and no comment text are downloadable from the website.
+\item The site passes WCAG 2.1 AA contrast checks and works on a 375 px wide screen.
+\item The reproducibility guide is executed from a clean clone on a second machine before release.
+\item Every research question appears on the website with its true status (Implemented, Tested, Partially implemented, Proposed, Blocked or Removed).
+\end{enumerate}
+
+%=====================================================
+\section{Immediate next steps}
+%=====================================================
+
+\begin{enumerate}
+\item Confirm with CEU that your current TA role counts as a research-staff or student affiliation, then apply to the YouTube Researcher Program with H1 as the stated research topic.
+\item Create a Google Cloud project with an API key (one project only, as running several for the same service is not allowed \citep{ytguide}).
+\item Run a one-off metadata pull of the official Mr Bean channels to measure $N_v$ and the share of videos set as made for kids. This single number decides the fate of H5.
+\item Start Phase~1 on the open sources.
+\end{enumerate}
+
+%=====================================================
+\section*{References}
+\addcontentsline{toc}{section}{References}
+%=====================================================
+\begingroup
+\renewcommand{\section}[2]{}
+\begin{thebibliography}{99}
+
+\bibitem[{Aardman}(2023)]{aardman2023}
+Aardman. (2023, August 1). \emph{Aardman awarded YouTube Diamond Creator Award for Shaun the Sheep}. \url{https://aardman.com/latest-news/2023/august/aardman-awarded-youtube-diamond-creator-award-for-shaun-the-sheep/}
+
+\bibitem[{Animation Magazine}(2024)]{animag2024}
+Animation Magazine. (2024, May). \emph{Banijay Kids \& Family revamps hub channels}. \url{https://animationmagazine.net/2024/05/banijay-kids-family-revamps-hub-channels}
+
+\bibitem[{Banijay}(2025)]{banijay2025}
+Banijay. (2025, August 13). \emph{Mr Bean reaches 35 million YouTube followers in 35th anniversary year}. \url{https://www.banijay.com/blog/2025/08/13/mr-bean-reaches-35-million-youtube-followers-in-35th-anniversary-year/}
+
+\bibitem[{Brandwatch}(2025)]{brandwatch}
+Brandwatch. (2025). \emph{YouTube changes to views counts on Shorts}. \url{https://social-media-management-help.brandwatch.com/hc/en-us/articles/26214254055709-YouTube-Changes-to-Views-Counts-on-Shorts}
+
+\bibitem[{British Comedy Guide}(n.d.)]{bcgblackadder}
+British Comedy Guide. (n.d.). \emph{Blackadder}. Retrieved December 3, 2026, from \url{https://comedy.co.uk/tv/blackadder}
+
+\bibitem[{Google for Developers}(n.d.-a)]{ytquota}
+Google for Developers. (n.d.-a). \emph{Quota calculator}. YouTube Data API. Retrieved December 3, 2026, from \url{https://developers.google.com/youtube/v3/determine_quota_cost}
+
+\bibitem[{Google for Developers}(n.d.-b)]{ytquotadata}
+Google for Developers. (n.d.-b). \emph{Quota costs} [Alternate reference version]. Retrieved December 3, 2026, from \url{https://developers.google.com/youtube/data/determine_quota_cost}
+
+\bibitem[{Google for Developers}(n.d.-c)]{ytcommentthreads}
+Google for Developers. (n.d.-c). \emph{CommentThreads: list}. Retrieved December 3, 2026, from \url{https://developers.google.com/youtube/v3/docs/commentThreads/list}
+
+\bibitem[{Google for Developers}(n.d.-d)]{ytplaylistitems}
+Google for Developers. (n.d.-d). \emph{PlaylistItems: list}. Retrieved December 3, 2026, from \url{https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/list}
+
+\bibitem[{Google for Developers}(n.d.-e)]{ytguide}
+Google for Developers. (n.d.-e). \emph{Complying with YouTube's developer policies}. Retrieved December 3, 2026, from \url{https://developers.google.com/youtube/terms/developer-policies-guide}
+
+\bibitem[{Google for Developers}(n.d.-f)]{trendsapi}
+Google for Developers. (n.d.-f). \emph{Get early access to the Google Trends API alpha}. Retrieved December 3, 2026, from \url{https://developers.google.com/search/apis/trends}
+
+\bibitem[{Google for Developers}(2026a)]{ytpolicies}
+Google for Developers. (2026a, November 6). \emph{YouTube API Services: Developer policies}. \url{https://developers.google.com/youtube/terms/developer-policies}
+
+\bibitem[{Google for Developers}(2026b)]{ytderived}
+Google for Developers. (2026b, September 14). \emph{Derived metrics and data storage policy}. \url{https://developers.google.com/youtube/terms/derived-metrics-policy}
+
+\bibitem[{Google Trends Help}(n.d.)]{trendsform}
+Google Trends Help. (n.d.). \emph{Get help with Trends API} [Access application form]. Retrieved December 3, 2026, from \url{https://support.google.com/trends/contact/trends_api}
+
+\bibitem[{IMDb}(n.d.-a)]{imdbdata}
+IMDb. (n.d.-a). \emph{IMDb non-commercial datasets}. Retrieved December 3, 2026, from \url{https://data.imdb.com/non-commercial-datasets}
+
+\bibitem[{IMDb}(n.d.-b)]{imdbhelp}
+IMDb. (n.d.-b). \emph{Can I use IMDb data in my software?} IMDb Help Center. Retrieved December 3, 2026, from \url{https://help.imdb.com/article/imdb/general-information/can-i-use-imdb-data-in-my-software/G5JTRESSHJBBHTGX}
+
+\bibitem[{Joulin et~al.}(2017)]{joulin2017}
+Joulin, A., Grave, E., Bojanowski, P., \& Mikolov, T. (2017). Bag of tricks for efficient text classification. In \emph{Proceedings of the 15th Conference of the European Chapter of the Association for Computational Linguistics: Volume 2, Short Papers} (pp.~427--431). Association for Computational Linguistics. \url{https://aclanthology.org/E17-2068/}
+
+\bibitem[{Kargaran et~al.}(2023)]{kargaran2023}
+Kargaran, A. H., Imani, A., Yvon, F., \& Sch\"{u}tze, H. (2023). \emph{GlotLID: Language identification for low-resource languages} [Preprint]. arXiv. \url{https://arxiv.org/abs/2310.16248}
+
+\bibitem[{MediaWiki}(n.d.)]{wdqsmanual}
+MediaWiki. (n.d.). \emph{Wikidata Query Service/User manual}. Retrieved December 3, 2026, from \url{https://www.mediawiki.org/wiki/Wikidata_Query_Service/Manual}
+
+\bibitem[{Ojo et~al.}(2025)]{ojo2025}
+Ojo, J., Kamel, Z., \& Adelani, D. I. (2025). \emph{DIVERS-Bench: Evaluating language identification across domain shifts and code-switching} [Preprint]. arXiv. \url{https://arxiv.org/abs/2509.17768}
+
+\bibitem[{Perez}(2025)]{techcrunchshorts}
+Perez, S. (2025, March 26). YouTube is changing how YouTube Shorts views are counted. \emph{TechCrunch}. \url{https://techcrunch.com/2025/03/26/youtube-is-changing-how-youtube-shorts-views-are-counted}
+
+\bibitem[{TVmaze}(n.d.)]{tvmaze}
+TVmaze. (n.d.). \emph{TVmaze API}. Retrieved December 3, 2026, from \url{https://www.tvmaze.com/api}
+
+\bibitem[{vidIQ}(2026)]{vidiqbean}
+vidIQ. (2026). \emph{Mr Bean: YouTube channel profile} [Third-party statistics]. Retrieved December 3, 2026, from \url{https://vidiq.com/youtube-stats/channel/@mrbean/about/}
+
+\bibitem[{Waisberg \& Jacobi}(2025)]{trendsalpha}
+Waisberg, D., \& Jacobi, H. (2025, July 24). Introducing the Google Trends API (alpha): A new way to access Search Trends data. \emph{Google Search Central Blog}. \url{https://developers.google.com/search/blog/2025/07/trends-api}
+
+\bibitem[{Wikibooks}(n.d.)]{wikibooks}
+Wikibooks. (n.d.). \emph{SPARQL}. Retrieved December 3, 2026, from \url{https://en.wikibooks.org/wiki/SPARQL/Printable_version}
+
+\bibitem[{Wikidata}(n.d.)]{wikidataaccess}
+Wikidata. (n.d.). \emph{Wikidata: Data access}. Retrieved December 3, 2026, from \url{https://www.wikidata.org/wiki/Wikidata:Data_access}
+
+\bibitem[{Wikimedia Foundation}(n.d.-a)]{wmaccess}
+Wikimedia Foundation. (n.d.-a). \emph{Access policy}. Wikimedia Analytics API. Retrieved December 3, 2026, from \url{https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html}
+
+\bibitem[{Wikimedia Foundation}(n.d.-b)]{wmfaq}
+Wikimedia Foundation. (n.d.-b). \emph{Pageviews Analysis: Frequently asked questions}. Retrieved December 3, 2026, from \url{https://pageviews.wmcloud.org/userviews/faq}
+
+\bibitem[{Wikipedia}(n.d.)]{wikishaun}
+Wikipedia. (n.d.). \emph{Shaun the Sheep}. Retrieved December 3, 2026, from \url{https://en.wikipedia.org/wiki/Shaun_the_Sheep}
+
+\bibitem[{YouTube}(n.d.-a)]{ytrppolicies}
+YouTube. (n.d.-a). \emph{YouTube Researcher Program: Program policies}. Retrieved December 3, 2026, from \url{https://research.youtube.com/policies}
+
+\bibitem[{YouTube}(n.d.-b)]{ytrpterms}
+YouTube. (n.d.-b). \emph{YouTube Researcher Program: Program terms and conditions}. Retrieved December 3, 2026, from \url{https://research.youtube.com/policies/terms}
+
+\bibitem[{YouTube Help}(n.d.-a)]{ytkidscomments}
+YouTube Help. (n.d.-a). \emph{Learn why comments are turned off}. Retrieved December 3, 2026, from \url{https://support.google.com/youtube/answer/9293636}
+
+\bibitem[{YouTube Help}(n.d.-b)]{ytkidsfeatures}
+YouTube Help. (n.d.-b). \emph{Watching ``made for kids'' content}. Retrieved December 3, 2026, from \url{https://support.google.com/youtube/answer/9632097}
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

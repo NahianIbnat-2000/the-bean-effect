@@ -1,0 +1,5 @@
+# Pre-check: resolve the QIDs used by corpus_candidates.rq from their English labels.
+SELECT ?item ?label WHERE {
+  VALUES ?label { "television series"@en "comedy"@en "Rowan Atkinson"@en "United Kingdom"@en }
+  ?item rdfs:label ?label .
+}

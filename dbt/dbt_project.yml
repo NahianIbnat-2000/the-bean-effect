@@ -1,0 +1,15 @@
+name: bean_effect
+version: "0.1.0"
+config-version: 2
+profile: bean_effect
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+vars:
+  data_root: "{{ env_var('BEAN_DATA_ROOT', 'data') }}"
+  track_b_enabled: false
+models:
+  bean_effect:
+    staging: {+materialized: view, +schema: staging}
+    silver: {+materialized: table, +schema: silver}
+    gold: {+materialized: table, +schema: gold}

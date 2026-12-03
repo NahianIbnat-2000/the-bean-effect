@@ -1,0 +1,55 @@
+import json
+from datetime import date
+
+from ingestion.common.http import FetchResult
+from pipelines.wikimedia_incremental import Target, last_complete_month, load_checkpoint, run
+
+
+class FakeConnector:
+    def __init__(self, payload):
+        self.payload, self.calls = payload, []
+
+    def fetch_pageviews(self, project, article, start, end, granularity):
+        self.calls.append((project, article, start, end))
+        return FetchResult(url=f"https://x.invalid/{article}/{start}", status=200, body=self.payload, records=[])
+
+
+def test_last_complete_month():
+    assert last_complete_month(date(2026, 12, 3)) == date(2026, 11, 1)
+    assert last_complete_month(date(2027, 1, 15)) == date(2026, 12, 1)
+
+
+def test_first_run_backfills_then_second_run_is_noop(data_root, registry, real_pageviews_payload):
+    fc = FakeConnector(real_pageviews_payload)
+    t = [Target("en.wikipedia", "Mr. Bean")]
+    s1 = run(data_root, registry, fc, t, today=date(2026, 12, 3))
+    assert s1["requests"] == 1 and fc.calls[0][2] == date(2015, 7, 1)
+    s2 = run(data_root, registry, fc, t, today=date(2026, 12, 20))
+    assert s2["requests"] == 0 and s2["skipped_up_to_date"] == 1
+    assert len(list((data_root / "bronze").rglob("*.json"))) == 2  # payload + meta, no duplicates
+
+
+def test_next_month_fetches_only_new_period(data_root, registry, real_pageviews_payload):
+    fc = FakeConnector(real_pageviews_payload)
+    t = [Target("en.wikipedia", "Mr. Bean")]
+    run(data_root, registry, fc, t, today=date(2026, 12, 3))
+    run(data_root, registry, fc, t, today=date(2027, 1, 5))
+    assert fc.calls[-1][2] == date(2026, 12, 1) and fc.calls[-1][3] == date(2026, 12, 31)
+    assert load_checkpoint(data_root)["en.wikipedia|Mr. Bean"]["last_month"] == "2026-12-01"
+
+
+def test_run_log_written(data_root, registry, real_pageviews_payload):
+    run(data_root, registry, FakeConnector(real_pageviews_payload), [Target("en.wikipedia", "X")], today=date(2026, 12, 3))
+    rec = json.loads((data_root / "ops" / "runs.jsonl").read_text().splitlines()[-1])
+    assert rec["status"] == "success" and rec["records_out"] > 0
+
+
+def test_checkpoint_recovers_from_bronze(data_root, registry, real_pageviews_payload):
+    from pipelines.wikimedia_incremental import rebuild_checkpoint_from_bronze
+    fc = FakeConnector(real_pageviews_payload)
+    run(data_root, registry, fc, [Target("en.wikipedia", "Mr. Bean")], today=date(2026, 12, 3))
+    (data_root / "ops" / "checkpoints" / "wikimedia_pageviews.json").unlink()  # simulate loss
+    cp = rebuild_checkpoint_from_bronze(data_root)
+    assert cp["en.wikipedia|Mr. Bean"]["recovered_from_bronze"]
+    s = run(data_root, registry, fc, [Target("en.wikipedia", "Mr. Bean")], today=date(2026, 12, 20))
+    assert s["requests"] == 0

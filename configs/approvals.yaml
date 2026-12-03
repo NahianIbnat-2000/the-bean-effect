@@ -1,0 +1,19 @@
+# Record of external permissions. Only Nahian edits this file, and every
+# `granted` entry must point to stored written evidence in docs/access/evidence/.
+# The decision layer treats anything other than `granted` as not granted.
+approvals:
+  youtube_researcher_program:
+    status: not_applied        # not_applied | applied | granted | refused | expired
+    evidence: null
+    scope: null
+    granted_on: null
+    expires_on: null
+  youtube_derived_metrics_amendment:
+    status: not_applied
+    evidence: null
+    scope: null
+  google_trends_alpha:
+    status: not_applied
+    evidence: null
+    scope: null
+reviews: {}   # e.g. "imdb.title_metadata.aggregate": {reviewer: "Nahian Ibnat", date: ..., note: ...}

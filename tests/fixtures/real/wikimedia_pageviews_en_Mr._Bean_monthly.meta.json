@@ -1,0 +1,15 @@
+{
+  "bytes": 20378,
+  "dataset": "pageviews",
+  "expires_at": null,
+  "extract_date": "2026-12-02",
+  "extracted_at": "2026-12-02T19:43:09.617936+00:00",
+  "http_status": 200,
+  "key": "en.wikipedia__Mr._Bean__monthly__6883df1041",
+  "policy_version": "access-policy as read 2026-12-02",
+  "request_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Mr._Bean/monthly/20150701/20261130",
+  "run_id": "pilot_20261202T193647Z_ab50dc",
+  "schema_version": "bronze.v1",
+  "sha256": "bf5309ad8059d2d1c8e9143a763499862abad9321d6432e056abf9fca6effd69",
+  "source_id": "wikimedia_pageviews"
+}
