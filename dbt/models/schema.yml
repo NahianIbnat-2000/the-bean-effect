@@ -101,6 +101,12 @@ models:
       columns: project, period_start
   - expression_is_true:
       expression: edition_views >= 0
+- name: gold_dq_baseline_flags
+  description: 'Series x edition x month more than a factor of 3 above or below the median of the 12 months before it (>= 6 of them present,
+    >= 1,000 views in the month or the baseline). Catches the burst month that the month-on-month rule misses. Flags for inspection, not failures.'
+  tests:
+  - dbt_utils_free_unique_combo:
+      columns: qid, project, period_start
 - name: gold_dq_volume_flags
   description: 'Phase 3 C4: series x edition x month with a month-on-month change above a factor of 3 (>= 1,000 views in one month). Flags for
     inspection, not failures.'

@@ -6,63 +6,113 @@
 \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath}
-\usepackage{setspace}\setstretch{1.2}
-\usepackage{booktabs,longtable,tabularx,array,multirow}
-\usepackage{enumitem}\setlist{itemsep=2pt,topsep=4pt}
-\usepackage[dvipsnames]{xcolor}
+\usepackage{setspace}\setstretch{1.15}
+\usepackage[parfill]{parskip}
+\usepackage{booktabs,longtable,tabularx,array,multirow,colortbl}
+\usepackage{enumitem}\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.4em}
+\usepackage[dvipsnames,table]{xcolor}
 \definecolor{burgundy}{HTML}{793C35}\definecolor{teddy}{HTML}{795B40}\definecolor{olive}{HTML}{52613D}
+\definecolor{cream}{HTML}{F7F1E3}\definecolor{ink}{HTML}{292724}\definecolor{rule}{HTML}{C8B99D}
+\color{ink}
+\usepackage[most]{tcolorbox}
 \usepackage{titlesec}
-\titleformat{\section}{\large\bfseries\color{burgundy}}{\thesection}{0.6em}{}
-\titleformat{\subsection}{\normalsize\bfseries\color{teddy}}{\thesubsection}{0.6em}{}
-\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection}{0.6em}{}
-\usepackage{caption}\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\Large\bfseries\color{burgundy}}{\thesection\quad}{0pt}{}[\vspace{2pt}{\color{rule}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{20pt}{10pt}
+\titleformat{\subsection}{\large\bfseries\color{teddy}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{14pt}{4pt}
+\titleformat{\subsubsection}{\normalsize\bfseries\itshape}{}{0pt}{}
+\setcounter{secnumdepth}{1}
+\usepackage{caption}
+\DeclareCaptionFormat{exhibit}{{\color{burgundy}#1}#2\par\vspace{1pt}{\bfseries #3}}
+\captionsetup{format=exhibit,font=small,labelfont={bf,sc},labelsep=none,justification=raggedright,singlelinecheck=false,skip=6pt}
+\captionsetup[table]{position=top}
+\renewcommand{\figurename}{Exhibit}\renewcommand{\tablename}{Exhibit}
+\makeatletter\let\c@figure\c@table\makeatother
 \usepackage{graphicx}
 \usepackage{fancyhdr}\setlength{\headheight}{15pt}\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{teddy}The Bean Effect: A Case Study}
-\fancyhead[R]{\small\color{teddy}\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\footnotesize\color{teddy}\textsc{Case Study}\quad\textbar\quad The Bean Effect}
+\fancyhead[R]{\footnotesize\color{teddy}December 2026}
+\fancyfoot[C]{\footnotesize\color{teddy}\thepage}
+\renewcommand{\headrulewidth}{0pt}
 \usepackage[round,authoryear]{natbib}
-\setlength{\bibhang}{1.27cm}\setlength{\bibsep}{5pt}
+\setlength{\bibhang}{1.27cm}\setlength{\bibsep}{4pt}
 \usepackage[colorlinks=true,linkcolor=burgundy,citecolor=burgundy,urlcolor=teddy]{hyperref}
 \usepackage{xurl}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\newcommand{\nv}{\textsuperscript{nv}}
-
+\renewcommand{\arraystretch}{1.15}
+% ---- case-study elements ----
+\newtcolorbox{keybox}[1]{enhanced,breakable,colback=cream,colframe=cream,boxrule=0pt,arc=0pt,
+  borderline west={3pt}{0pt}{burgundy},left=10pt,right=8pt,top=6pt,bottom=6pt,
+  fonttitle=\bfseries\color{burgundy},coltitle=burgundy,colbacktitle=cream,title={#1},attach title to upper={\par\smallskip}}
+\newtcolorbox{inbrief}{enhanced,breakable,colback=white,colframe=rule,boxrule=0.5pt,arc=0pt,left=8pt,right=8pt,top=4pt,bottom=4pt,
+  before upper={\textbf{\color{olive}In brief.}\ }}
+\newcommand{\stat}[2]{\begin{tcolorbox}[enhanced,colback=white,colframe=white,arc=0pt,boxrule=0pt,width=\linewidth,
+  borderline north={2pt}{0pt}{burgundy},left=5pt,right=5pt,top=7pt,bottom=7pt,halign=center,equal height group=stats]{\fontsize{20}{22}\selectfont\bfseries\color{burgundy}#1}\\[4pt]{\footnotesize\linespread{1.0}\selectfont #2\par}\end{tcolorbox}}
 \begin{document}
 \hypersetup{pageanchor=false}
-\begin{titlepage}\centering
-\vspace*{2cm}
-{\color{teddy}\small THE BEAN EFFECT \quad|\quad CASE STUDY}\\[1.2em]
-{\LARGE\bfseries\color{burgundy} Comedy Without Borders?\\[0.4em]
-\Large Where Attention to Mr.\ Bean and Thirteen Comparison Series Is Read on Wikipedia, 2016--2025, and the Open-Data Pipeline That Measures It}\\[1.5em]
-{\large Nahian Ibnat}\\[0.4em]
-{\normalsize December 2026}\\[3em]
-\begin{minipage}{0.86\textwidth}\small
-\textbf{Abstract.} Economists expect television to lose value when it crosses a language border, a loss known as the cultural discount. This case study asks whether attention to comedy without dialogue is spread across languages differently from attention to dialogue-driven comedy. It follows fourteen series, Mr.\ Bean, three other series led by Rowan Atkinson, four other non-verbal series and six British sitcoms, through 120 months of user pageviews in every Wikipedia language edition with an article on them, 2016--2025, and it documents the open-data pipeline built to produce the numbers. Attention to the five series coded non-verbal is spread over a mean of 8.3 effective language editions, against 3.1 for the other nine. Every series coded verbal or unsure takes a larger share of English Wikipedia's traffic than of its editions' traffic overall, by a factor of 1.02 to 1.57; four of the five non-verbal series take a smaller one. Relative to platform traffic, four non-verbal series gained share over 2016--2024 and Mr.\ Bean lost 2.7\% a year. Deviations from trend fade within a few months, and three anomalous months flagged by the pipeline's quality checks coincide with dated news events rather than automated traffic. The results are descriptive: format, animation, audience and country of production move together in this corpus, and nothing here identifies why attention sits where it does.\\[0.8em]
-\textbf{Keywords:} cultural discount; Wikipedia pageviews; effective number; attention persistence; data engineering; reproducibility.\\[0.8em]
-\textbf{Evidence basis.} Every number comes from files committed to the project repository \citep{repo} on or before 6 December 2026; Appendix~\ref{app:data} lists them.\\[0.6em]
-\textbf{Disclaimer.} The Bean Effect is an independent educational research project, not affiliated with or endorsed by Banijay, Tiger Aspect, Rowan Atkinson or any rights holder of the series discussed.
-\end{minipage}
+\begin{titlepage}\hyphenpenalty=10000\exhyphenpenalty=10000
+\pagecolor{cream}
+\vspace*{1.2cm}
+{\color{teddy}\small\textsc{Case Study} \quad\textbar\quad \textsc{The Bean Effect} \quad\textbar\quad \textsc{December 2026}}\\[1.6cm]
+{\fontsize{34}{38}\selectfont\bfseries\color{burgundy} Comedy Without Borders?}\\[0.6cm]
+{\Large\color{ink} Where people read about Mr.\ Bean and thirteen other comedy series on Wikipedia, 2016--2025, and the open-data pipeline that measures~it}\\[1.0cm]
+{\color{burgundy}\rule{3cm}{2pt}}\\[0.6cm]
+{\large\bfseries Nahian Ibnat}\\[1.6cm]
+{\color{teddy}\small\textsc{At a glance}}\\[0.2cm]
+\setlength{\tabcolsep}{5pt}\begin{tabularx}{\linewidth}{@{}XXX@{}}
+\stat{14}{comedy series, every Wikipedia language edition} &
+\stat{8.3 vs 3.1}{effective editions: non-verbal vs other series} &
+\stat{\textminus 2.7\%}{Mr.\ Bean's share of attention, per year, 2016--24}\\[4pt]
+\stat{1.02--1.57}{English over-representation, all nine other series} &
+\stat{3 of 3}{anomalies that look like readers, not bots} &
+\stat{34 s}{to rebuild the warehouse from raw data}
+\end{tabularx}
+\vfill
+{\footnotesize\color{teddy} The Bean Effect is an independent educational research project, not affiliated with or endorsed by Banijay, Tiger Aspect, Rowan Atkinson or any rights holder of the series discussed. Every number comes from files committed to the project repository \citep{repo} on or before 6 December 2026.}
 \end{titlepage}
+\nopagecolor
 \hypersetup{pageanchor=true}
-\tableofcontents
-\listoftables
-\listoffigures
+
+\section*{Executive summary}
+Economists expect television to lose value when it crosses a language border, a loss known as the cultural discount \citep{hoskins1988}. Mr.\ Bean, a comedy with almost no dialogue, is a natural case for asking whether that holds for attention. This case study follows fourteen series through 120 months of user pageviews in every Wikipedia language edition with an article on them, and documents the open-data pipeline built to produce the numbers.
+
+\begin{keybox}{Key takeaways}
+\begin{enumerate}[leftmargin=1.3em]
+\item \textbf{Non-verbal comedy is read in more languages.} Attention to the five series coded non-verbal is spread over a mean of 8.3 effective language editions, against 3.1 for the other nine (Section~\ref{sec:conc}).
+\item \textbf{Dialogue-driven series lean on English, even after adjusting for its size.} Every series coded verbal or unsure is over-represented in English by a factor of 1.02 to 1.57; four of five non-verbal series are under-represented.
+\item \textbf{Mr.\ Bean has the widest reach but a shrinking share.} Its share of platform attention fell by 2.7\% a year in 2016--2024, while four other non-verbal series gained share (Section~\ref{sec:pers}).
+\item \textbf{Spikes are short and look like people.} Three anomalous months coincide with dated news events, not automated traffic (Section~\ref{sec:anomalies}).
+\item \textbf{The result is rebuildable.} The warehouse rebuilds from raw data in about 34 seconds, and the one failed reliability criterion is reported as registered (Section~\ref{sec:reliability}).
+\end{enumerate}
+\end{keybox}
+
+All results are descriptive. In this corpus format, animation, audience and country of production move together, so nothing here identifies why attention sits where it does.
+
+{\small\setlength{\parskip}{0pt}\setcounter{tocdepth}{1}\tableofcontents}
 \newpage
 
 %===================================================
-\section{Introduction}\label{sec:intro}
+\section{The case}\label{sec:intro}
 %===================================================
 
 Mr.\ Bean barely speaks. For an economist that makes the series a useful case. Television programmes made in one culture tend to be worth less to audiences in another, and language is one of the main reasons \citep{hoskins1988}. A comedy carried by physical action rather than dialogue should, by that argument, face a smaller loss when it crosses a language border. Whether it does is hard to observe: viewing figures are private, licensed by country and rarely comparable across broadcasters.
 
 This case study uses a public substitute. Each time a reader opens a Wikipedia article, the Wikimedia Foundation records a pageview, and it publishes daily and monthly counts per article and per language edition \citep{wmfanalytics}. Reading about a series is not watching it, but the language in which people read about it is observed directly. The study compares Mr.\ Bean with thirteen other series and asks three descriptive questions from the project's research registry: how concentrated attention is across language editions (OD-RQ2), how it moves over a decade and whether older series fade faster (OD-RQ3), and how much of the pattern reflects which editions have an article at all (OD-RQ5).
 
+\begin{keybox}{Questions the case answers}
+\begin{itemize}[leftmargin=1.2em]
+\item How concentrated is attention to each series across language editions? (OD-RQ2)
+\item How does attention move over a decade, and do older series fade faster? (OD-RQ3)
+\item How much of the pattern reflects which editions have an article at all? (OD-RQ5)
+\end{itemize}
+\end{keybox}
+
 The study has a second purpose. The numbers come from a pipeline built for this project: ingestion from three open sources, a layered warehouse, automated tests, a governance layer that decides what may be published, and a website. Section~\ref{sec:pipeline} documents it and Section~\ref{sec:reliability} reports how it behaved under pre-registered reliability tests, because the credibility of a descriptive result depends on whether someone else could rebuild it \citep{sandve2013}.
 
-Section~\ref{sec:lit} reviews the literature and defines the terms used. Section~\ref{sec:data} describes the corpus and data, Section~\ref{sec:pipeline} the pipeline and Section~\ref{sec:measures} the measures. Section~\ref{sec:results} reports the results, Section~\ref{sec:anomalies} examines the three anomalous months flagged by the quality checks, and Section~\ref{sec:reliability} reports reliability. Section~\ref{sec:discussion} interprets the results, Section~\ref{sec:limits} lists limitations and Section~\ref{sec:conclusion} concludes.
+The rest of the case follows the usual arc: background and terms (Section~\ref{sec:lit}), the measurement challenge (Section~\ref{sec:data}), the approach (Sections~\ref{sec:pipeline}--\ref{sec:measures}), the findings (Sections~\ref{sec:results}--\ref{sec:anomalies}), the outcome for the pipeline (Section~\ref{sec:reliability}) and the lessons (Sections~\ref{sec:discussion}--\ref{sec:lessons}).
 
 %===================================================
-\section{Literature review}\label{sec:lit}
+\section{Background: what earlier work tells us}\label{sec:lit}
 %===================================================
 
 \subsection{Language, cultural goods and the cultural discount}
@@ -106,12 +156,12 @@ An \emph{anomaly} is a pattern in data that does not conform to expected behavio
 The pipeline in this study uses three widely adopted engineering patterns. The \emph{medallion architecture} organises data in layers named bronze (raw), silver (validated) and gold (enriched), so that quality improves step by step and every later layer can be rebuilt from the raw one \citep{databricks_medallion}. A \emph{directed acyclic graph} (DAG), in Apache Airflow, collects tasks and the dependencies that decide the order in which they run \citep{airflow_dags}. dbt is a tool that builds tables from SQL select statements and runs tests on the data they produce \citep{dbt_intro}. The warehouse is DuckDB, an analytical database that runs inside the calling process rather than as a separate server \citep{raasveldt2019}. Finally, an operation is \emph{idempotent} if performing it more than once has the same effect as performing it once \citep{kleppmann2017}; for a pipeline, it means that rerunning a step does not duplicate or change its output.
 
 %===================================================
-\section{Case and data}\label{sec:data}
+\section{The challenge: measuring attention across languages}\label{sec:data}
 %===================================================
 
 \subsection{Corpus}
 
-The fourteen series were chosen by a written protocol from Wikidata, a collaborative knowledge base that links each concept to its articles in every language edition \citep{vrandecic2014}, before any attention data were seen. The design crosses dialogue (verbal or non-verbal) with intended audience (adult or children), plus a stratum of series led by Rowan Atkinson. One coder (the author) coded dialogue and audience blind to attention data, with the codes \emph{verbal}, \emph{non-verbal} and \emph{unsure}. Table~\ref{tab:corpus} lists the series.
+The fourteen series were chosen by a written protocol from Wikidata, a collaborative knowledge base that links each concept to its articles in every language edition \citep{vrandecic2014}, before any attention data were seen. The design crosses dialogue (verbal or non-verbal) with intended audience (adult or children), plus a stratum of series led by Rowan Atkinson. One coder (the author) coded dialogue and audience blind to attention data, with the codes \emph{verbal}, \emph{non-verbal} and \emph{unsure}. Exhibit~\ref{tab:corpus} lists the series.
 
 \begin{table}[htbp]\centering\small
 \caption{Corpus v1: the fourteen series and their dialogue codes}\label{tab:corpus}
@@ -137,7 +187,7 @@ Total & & & & 496 & \\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:corpus} shows that Mr.\ Bean has the widest presence of any series in the corpus, with articles in 81 editions, nearly twice as many as Blackadder (45), which has the same lead actor. In market terms, the non-verbal series are listed in more "shelves" of the encyclopaedia. The difference between articles and editions with views (81 and 70.6 for Mr.\ Bean) reflects articles created during the window and editions too small to record a view every year. The three Atkinson series other than Mr.\ Bean were coded \emph{unsure}. The comparisons below therefore set the five series coded non-verbal against the other nine and show the verbal and unsure codes separately where they differ. The cell of verbal British children's series is empty because all its candidates were coded unsure.
+Exhibit~\ref{tab:corpus} shows that Mr.\ Bean has the widest presence of any series in the corpus, with articles in 81 editions, nearly twice as many as Blackadder (45), which has the same lead actor. In market terms, the non-verbal series are listed in more "shelves" of the encyclopaedia. The difference between articles and editions with views (81 and 70.6 for Mr.\ Bean) reflects articles created during the window and editions too small to record a view every year. The three Atkinson series other than Mr.\ Bean were coded \emph{unsure}. The comparisons below therefore set the five series coded non-verbal against the other nine and show the verbal and unsure codes separately where they differ. The cell of verbal British children's series is empty because all its candidates were coded unsure.
 
 \subsection{Sources and window}
 
@@ -145,7 +195,7 @@ Monthly and daily user pageviews per article and edition, and monthly total user
 
 \subsection{Title history}\label{sec:titles}
 
-Counting only an article's current title undercounts attention whenever the article has been renamed. Table~\ref{tab:titles} summarises the three steps taken to recover it.
+Counting only an article's current title undercounts attention whenever the article has been renamed. Exhibit~\ref{tab:titles} summarises the three steps taken to recover it.
 
 {\small
 \begin{longtable}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{6.3cm}>{\raggedright\arraybackslash}p{5.1cm}}
@@ -159,17 +209,17 @@ Counting only an article's current title undercounts attention whenever the arti
 \multicolumn{3}{p{14.9cm}}{\footnotesize Source: \path{docs/research/title_history.md}, \path{research/corpus/redirect_targets.csv}, \path{title_moves.csv} \citep{repo}.}
 \end{longtable}}
 
-The steps in Table~\ref{tab:titles} matter for the results. Step 2 removed redirects that name other things, such as a sequel or a character: Yes Minister's redirect share fell from 13.7\% to 2.4\% once its sequel was excluded. Step 3 corrected two series whose old titles no longer redirect to them. The Thin Blue Line's English article had another title until November 2021; without that title its attention appeared to grow by 32\% a year, and with it the trend is 0.2\%. Little Britain's English article was titled \emph{Little Britain} until September 2022. In economic terms, an uncorrected rename looks like a demand shock that never happened, and the correction removes it. The pageview value used everywhere below is therefore
+The steps in Exhibit~\ref{tab:titles} matter for the results. Step 2 removed redirects that name other things, such as a sequel or a character: Yes Minister's redirect share fell from 13.7\% to 2.4\% once its sequel was excluded. Step 3 corrected two series whose old titles no longer redirect to them. The Thin Blue Line's English article had another title until November 2021; without that title its attention appeared to grow by 32\% a year, and with it the trend is 0.2\%. Little Britain's English article was titled \emph{Little Britain} until September 2022. In economic terms, an uncorrected rename looks like a demand shock that never happened, and the correction removes it. The pageview value used everywhere below is therefore
 \begin{equation}\label{eq:total}
 v_{i,e,t} = a_{i,e,t} + \sum_{r\in R_{i,e}} p_{r,t} + \sum_{f\in F_{i,e}} p_{f,t}\,\mathbf{1}\{t \le m_f\},
 \end{equation}
 where $a_{i,e,t}$ is the user views of series $i$'s article in edition $e$ in month $t$, $R_{i,e}$ the set of included redirects, $F_{i,e}$ the former titles that no longer redirect to the article, $p_{x,t}$ the views of title $x$, $m_f$ the month in which former title $f$ was moved, and $\mathbf{1}\{\cdot\}$ an indicator equal to 1 when its condition holds.
 
 %===================================================
-\section{The pipeline}\label{sec:pipeline}
+\section{The approach: an open-data pipeline}\label{sec:pipeline}
 %===================================================
 
-Figure~\ref{fig:pipeline} summarises the architecture, which follows the medallion pattern \citep{databricks_medallion}. Three Airflow DAGs \citep{airflow_dags} run in Docker on one computer \citep{repo}: an ingestion DAG that fetches pageviews incrementally, a transform DAG that stages raw responses and runs dbt \citep{dbt_intro} against DuckDB \citep{raasveldt2019}, and an export DAG that writes the tables the website publishes.
+Exhibit~\ref{fig:pipeline} summarises the architecture, which follows the medallion pattern \citep{databricks_medallion}. Three Airflow DAGs \citep{airflow_dags} run in Docker on one computer \citep{repo}: an ingestion DAG that fetches pageviews incrementally, a transform DAG that stages raw responses and runs dbt \citep{dbt_intro} against DuckDB \citep{raasveldt2019}, and an export DAG that writes the tables the website publishes.
 
 \begin{figure}[htbp]\centering\small
 \setlength{\tabcolsep}{2pt}\footnotesize
@@ -183,10 +233,10 @@ Figure~\ref{fig:pipeline} summarises the architecture, which follows the medalli
 \caption{Pipeline architecture. Every arrow is a task in an Airflow DAG; dbt tests run between Silver and Gold, and a data-quality task runs after them.}\label{fig:pipeline}
 \end{figure}
 
-Three design choices in Figure~\ref{fig:pipeline} follow the reproducibility literature. First, every raw response is kept in Bronze with a provenance record (request URL, time, checksum and the version of the source's terms), as the FAIR principles ask \citep{wilkinson2016}; the whole warehouse can be rebuilt from Bronze without calling an API. Second, no table is edited by hand: every published number is produced by code under version control \citep{sandve2013}. Third, a policy registry records, for each source and data category, its licence, retention period and whether public export is permitted; the export task and the website build both stop if a dataset draws on a category that is not cleared for export. Data from IMDb are registered with a non-commercial licence and are blocked from export \citep{repo}.
+Three design choices in Exhibit~\ref{fig:pipeline} follow the reproducibility literature. First, every raw response is kept in Bronze with a provenance record (request URL, time, checksum and the version of the source's terms), as the FAIR principles ask \citep{wilkinson2016}; the whole warehouse can be rebuilt from Bronze without calling an API. Second, no table is edited by hand: every published number is produced by code under version control \citep{sandve2013}. Third, a policy registry records, for each source and data category, its licence, retention period and whether public export is permitted; the export task and the website build both stop if a dataset draws on a category that is not cleared for export. Data from IMDb are registered with a non-commercial licence and are blocked from export \citep{repo}.
 
 %===================================================
-\section{Measures}\label{sec:measures}
+\section{The approach: measures}\label{sec:measures}
 %===================================================
 
 \textbf{Concentration.} For series $i$ in year $y$, let $s_{i,e,y}=v_{i,e,y}/\sum_{e'}v_{i,e',y}$ be edition $e$'s share of the series' views. Then
@@ -219,15 +269,18 @@ where $t$ counts months, $\gamma_m$ are month-of-year effects, $u_t$ is the devi
 \begin{equation}\label{eq:flag}
 \mathrm{flag}_{i,e,t} = \mathbf{1}\Big\{\max\!\Big(\frac{v_{i,e,t}}{v_{i,e,t-1}},\frac{v_{i,e,t-1}}{v_{i,e,t}}\Big) > 3 \;\text{and}\; \max(v_{i,e,t},v_{i,e,t-1}) \ge 1000\Big\}.
 \end{equation}
-A flag is a prompt for inspection, not a correction. For a flagged month, the daily ratio $z_{d} = v_{d}/\tilde v$, where $\tilde v$ is the median daily views of a reference month, and the desktop share of user views are used to judge whether the change looks like readers or like automated traffic (Section~\ref{sec:anomalies}).
+A flag is a prompt for inspection, not a correction. Because Equation~\eqref{eq:flag} compares a month only with the month before, a second rule, added after the anomaly checks in Section~\ref{sec:anomalies}, compares each month with the median $\tilde v^{12}_{i,e,t}$ of the twelve calendar months before it, provided at least six of them are present:
+\begin{equation}\label{eq:baseflag}
+\mathrm{flag}^{12}_{i,e,t} = \mathbf{1}\Big\{\max\!\Big(\frac{v_{i,e,t}}{\tilde v^{12}_{i,e,t}},\frac{\tilde v^{12}_{i,e,t}}{v_{i,e,t}}\Big) > 3 \;\text{and}\; \max(v_{i,e,t},\tilde v^{12}_{i,e,t}) \ge 1000\Big\}.
+\end{equation} For a flagged month, the daily ratio $z_{d} = v_{d}/\tilde v$, where $\tilde v$ is the median daily views of a reference month, and the desktop share of user views are used to judge whether the change looks like readers or like automated traffic (Section~\ref{sec:anomalies}).
 
 \textbf{Verification.} The measures are computed twice, in SQL (dbt) and in an independent Python implementation, and the pipeline stops if any of the 924 stored values differ by more than $10^{-9}$ relative; the largest difference found was $3.3\times10^{-15}$.
 
 %===================================================
-\section{Results}\label{sec:results}
+\section{Findings}\label{sec:results}
 %===================================================
 
-\subsection{Concentration across language editions}\label{sec:conc}
+\subsection{Finding 1. Non-verbal series are read in more languages}\label{sec:conc}
 
 \begin{table}[htbp]\centering\small
 \caption{Concentration of attention across editions, mean of 2016--2025}\label{tab:conc}
@@ -255,24 +308,26 @@ Mean, verbal (6) & 29.6 & 3.4 & 0.553 & 72 & 1.34 & &\\
 Mean, unsure (3) & 20.3 & 2.6 & 0.689 & 82 & 1.27 & &\\
 Mean, verbal or unsure (9) & 26.5 & 3.1 & 0.598 & 76 & 1.32 & &\\
 \bottomrule
-\multicolumn{8}{p{15.2cm}}{\footnotesize Eds: mean number of editions with views per year. $N$: effective number of editions, Eq.~\eqref{eq:neff}. HHI: Eq.~\eqref{eq:hhi}, 0--1 scale. En.\ \%: English share of views. $X$: English over-representation, Eq.~\eqref{eq:enx}. $N^{\mathrm{fix}}$: $N$ on the fixed basket in 2016 and 2025. Source: \path{research/results/phase2_concentration_yearly.csv} \citep{repo}.}
+\multicolumn{8}{p{12.3cm}}{\footnotesize Eds: mean number of editions with views per year. $N$: effective number of editions, Eq.~\eqref{eq:neff}. HHI: Eq.~\eqref{eq:hhi}, 0--1 scale. En.\ \%: English share of views. $X$: English over-representation, Eq.~\eqref{eq:enx}. $N^{\mathrm{fix}}$: $N$ on the fixed basket in 2016 and 2025. Source: \path{research/results/phase2_concentration_yearly.csv} \citep{repo}.}
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:conc} shows two groups with little overlap. Attention to the five non-verbal series is spread over 4.5 to 10.6 effective editions, attention to the nine others over 1.6 to 4.8. Read as markets, the series coded verbal or unsure are concentrated markets with one dominant supplier, the English edition: their HHI ranges from 0.39 to 0.82, more than twice the 0.18 level that competition authorities treat as highly concentrated \citep{doj2023}. Among the non-verbal series, Pat \& Mat (0.153) is below that level and Shaun the Sheep (0.188) and Mr.\ Bean (0.212) are close to it, which describes a diversified market in which no edition holds half the demand. The verbal and unsure codes do not differ in kind: their means are 3.4 and 2.6 effective editions, both well below the non-verbal mean of 8.3. The only overlap is Timmy Time (4.5), which sits just below 'Allo 'Allo! (4.8).
+Exhibit~\ref{tab:conc} shows two groups with little overlap. Attention to the five non-verbal series is spread over 4.5 to 10.6 effective editions, attention to the nine others over 1.6 to 4.8. Read as markets, the series coded verbal or unsure are concentrated markets with one dominant supplier, the English edition: their HHI ranges from 0.39 to 0.82, more than twice the 0.18 level that competition authorities treat as highly concentrated \citep{doj2023}. Among the non-verbal series, Pat \& Mat (0.153) is below that level and Shaun the Sheep (0.188) and Mr.\ Bean (0.212) are close to it, which describes a diversified market in which no edition holds half the demand. The verbal and unsure codes do not differ in kind: their means are 3.4 and 2.6 effective editions, both well below the non-verbal mean of 8.3. The only overlap is Timmy Time (4.5), which sits just below 'Allo 'Allo! (4.8).
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{fig1_concentration.pdf}
 \caption{English over-representation, Eq.~\eqref{eq:enx}, against the effective number of editions, Eq.~\eqref{eq:neff}, each the mean of 2016--2025, for the fourteen series. The vertical line marks $X=1$.}\label{fig:conc}
 \end{figure}
 
-Figure~\ref{fig:conc} adds the size adjustment of Equation~\eqref{eq:enx}. Every series coded verbal or unsure lies to the right of the reference line: each takes a larger share of English Wikipedia's traffic than of its editions' traffic overall, by a factor of 1.02 to 1.57. Four of the five non-verbal series lie to the left (0.36 to 0.95). The high English share of the British sitcoms is therefore more than a reflection of English Wikipedia's size: per unit of traffic, English readers read about them more than readers of other editions do, which is the consumption pattern a cultural discount would predict \citep{hoskins1988}. For a non-verbal series the English edition is an ordinary or below-average market relative to its size; for Pat \& Mat, a Czech production, it is a small one (0.36). Across the fourteen series, over-representation in English and spread move inversely (Spearman correlation $-0.78$).
+Exhibit~\ref{fig:conc} adds the size adjustment of Equation~\eqref{eq:enx}. Every series coded verbal or unsure lies to the right of the reference line: each takes a larger share of English Wikipedia's traffic than of its editions' traffic overall, by a factor of 1.02 to 1.57. Four of the five non-verbal series lie to the left (0.36 to 0.95). The high English share of the British sitcoms is therefore more than a reflection of English Wikipedia's size: per unit of traffic, English readers read about them more than readers of other editions do, which is the consumption pattern a cultural discount would predict \citep{hoskins1988}. For a non-verbal series the English edition is an ordinary or below-average market relative to its size; for Pat \& Mat, a Czech production, it is a small one (0.36). Across the fourteen series, over-representation in English and spread move inversely (Spearman correlation $-0.78$).
 
 Two comparisons hold one factor fixed. With the same lead actor, Mr.\ Bean has 10.6 effective editions and $X=0.87$, while Blackadder has 4.1 and 1.40. With the same country of production, Shaun the Sheep has 10.2 and 0.75, while the British sitcoms have 2.2 to 4.8 and 1.02 to 1.57. These comparisons are consistent with a smaller cultural discount for comedy without dialogue. They do not show one, because format, animation, audience and distribution differ between these series at the same time.
 
-\textbf{Change in concentration.} On the fixed basket, the effective number of editions changed by less than one edition between 2016 and 2025 for twelve of the fourteen series (Table~\ref{tab:conc}, last two columns). The exceptions are Pat \& Mat (8.0 to 10.3) and The Office (2.4 to 3.8). In economic terms, the linguistic composition of demand for each series was close to fixed over the decade, even as its level changed.
+\textbf{Change in concentration.} On the fixed basket, the effective number of editions changed by less than one edition between 2016 and 2025 for twelve of the fourteen series (Exhibit~\ref{tab:conc}, last two columns). The exceptions are Pat \& Mat (8.0 to 10.3) and The Office (2.4 to 3.8). In economic terms, the linguistic composition of demand for each series was close to fixed over the decade, even as its level changed.
 
-\subsection{Trends and persistence}\label{sec:pers}
+\begin{inbrief}Dialogue-driven British comedy is a concentrated market served mainly by the English edition; non-verbal comedy is a diversified one. The pattern holds with the lead actor or the country of production fixed, and it barely moved in ten years.\end{inbrief}
+
+\subsection{Finding 2. Mr.\ Bean is losing share while other non-verbal series gain}\label{sec:pers}
 
 \begin{table}[htbp]\centering\small
 \caption{Trend and persistence of monthly attention}\label{tab:pers}
@@ -299,39 +354,43 @@ Mean, non-verbal (5) & 2.0 & 3.0 & 3.4 & 0.63 & 2.2 & &\\
 Mean, verbal (6) & $-2.2$ & $-1.0$ & $-1.0$ & 0.59 & 1.8 & &\\
 Mean, unsure (3) & 1.0 & 2.0 & 1.6 & 0.61 & 1.4 & &\\
 \bottomrule
-\multicolumn{8}{p{15.2cm}}{\footnotesize $g$: trend growth, \% per year, Eq.~\eqref{eq:halflife}; abs: all editions summed; rel: relative to platform traffic on the fixed basket, Eq.~\eqref{eq:rel}; subscript 2024: window 2016--2024, otherwise 2016--2025. $\rho$: AR(1) coefficient of the deviation from trend, Eq.~\eqref{eq:ar}. $h$: half-life in months. 2024/2016: views in 2024 over views in 2016. Corr.: correlation of edition shares in 2016 and 2025. Source: \path{research/results/phase2_persistence.csv} \citep{repo}.}
+\multicolumn{8}{p{12.3cm}}{\footnotesize $g$: trend growth, \% per year, Eq.~\eqref{eq:halflife}; abs: all editions summed; rel: relative to platform traffic on the fixed basket, Eq.~\eqref{eq:rel}; subscript 2024: window 2016--2024, otherwise 2016--2025. $\rho$: AR(1) coefficient of the deviation from trend, Eq.~\eqref{eq:ar}. $h$: half-life in months. 2024/2016: views in 2024 over views in 2016. Corr.: correlation of edition shares in 2016 and 2025. Source: \path{research/results/phase2_persistence.csv} \citep{repo}.}
 \end{tabular}
 \end{table}
 
-\textbf{Absolute and relative trends.} In Table~\ref{tab:pers}, the relative trend exceeds the absolute trend by 0.8 to 1.3 percentage points for every series (mean 1.1). The editions these series are read in lost total traffic over the decade at roughly that rate, so about one point of each series' absolute decline is shared with the platform rather than specific to the series. This is the difference between losing customers and losing market share in a shrinking market.
+\textbf{Absolute and relative trends.} In Exhibit~\ref{tab:pers}, the relative trend exceeds the absolute trend by 0.8 to 1.3 percentage points for every series (mean 1.1). The editions these series are read in lost total traffic over the decade at roughly that rate, so about one point of each series' absolute decline is shared with the platform rather than specific to the series. This is the difference between losing customers and losing market share in a shrinking market.
 
-\textbf{Who gained share.} Figure~\ref{fig:trends} orders the series by relative trend over 2016--2024, the preferred window. Four of the five non-verbal series gained share of platform attention: Pat \& Mat by 12.2\% a year, Shaun the Sheep 3.0\%, Pingu 2.6\% and Timmy Time 1.8\%. Of the six series coded verbal, four lost share (Little Britain $-3.3\%$, 'Allo 'Allo! $-3.2\%$, Red Dwarf $-2.9\%$, Fawlty Towers $-1.7\%$) and two gained (The Office 2.8\%, Yes Minister 2.2\%); the three coded unsure gained 1.0\% to 2.4\%. Mr.\ Bean lost share at 2.7\% a year, a rate close to the declining sitcoms rather than to the other non-verbal series, and its views in 2024 were 0.83 times those of 2016. It remains the most-viewed series of the corpus: the decline is in its share of a shrinking platform, not a collapse of demand.
+\textbf{Who gained share.} Exhibit~\ref{fig:trends} orders the series by relative trend over 2016--2024, the preferred window. Four of the five non-verbal series gained share of platform attention: Pat \& Mat by 12.2\% a year, Shaun the Sheep 3.0\%, Pingu 2.6\% and Timmy Time 1.8\%. Of the six series coded verbal, four lost share (Little Britain $-3.3\%$, 'Allo 'Allo! $-3.2\%$, Red Dwarf $-2.9\%$, Fawlty Towers $-1.7\%$) and two gained (The Office 2.8\%, Yes Minister 2.2\%); the three coded unsure gained 1.0\% to 2.4\%. Mr.\ Bean lost share at 2.7\% a year, a rate close to the declining sitcoms rather than to the other non-verbal series, and its views in 2024 were 0.83 times those of 2016. It remains the most-viewed series of the corpus: the decline is in its share of a shrinking platform, not a collapse of demand.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{fig2_trends.pdf}
 \caption{Trend growth relative to platform traffic, Eq.~\eqref{eq:rel}, \% per year, for 2016--2024 (filled) and 2016--2025 (open). Non-verbal series in burgundy; circles non-verbal, squares verbal, triangles unsure.}\label{fig:trends}
 \end{figure}
 
-\textbf{The 2025 break.} For most series the two windows in Figure~\ref{fig:trends} agree within one point. The Office (2.8\% for 2016--2024, 0.6\% with 2025) and Fawlty Towers ($-1.7\%$ and 0.0\%) do not. The year 2025 contains the reclassification of bot traffic \citep{miller2025}, which changes what counts as a user view within the window; the 2016--2024 estimates are therefore preferred.
+\textbf{The 2025 break.} For most series the two windows in Exhibit~\ref{fig:trends} agree within one point. The Office (2.8\% for 2016--2024, 0.6\% with 2025) and Fawlty Towers ($-1.7\%$ and 0.0\%) do not. The year 2025 contains the reclassification of bot traffic \citep{miller2025}, which changes what counts as a user view within the window; the 2016--2024 estimates are therefore preferred.
 
 \textbf{Persistence.} After removing trend and month effects, deviations from the long-run path are short-lived: $\rho$ ranges from 0.34 to 0.86 and the half-life from 0.6 to 4.8 months. A burst of interest in one of these series is typically gone within a season. Mr.\ Bean has the least persistent deviations ($\rho=0.34$, half-life 0.6 months), so its attention moves in brief spikes around a slowly declining path; Section~\ref{sec:anomalies} examines one such spike. The groups do not differ in persistence (means 0.63, 0.59 and 0.61). Edition shares in 2016 and 2025 correlate at 0.96 or more for thirteen series, so whatever moves the level of attention to these series, the language mix of that attention barely changes.
 
-\subsection{Age and coverage}\label{sec:coverage}
+\begin{inbrief}Most non-verbal series gained share of a shrinking platform; Mr.\ Bean lost share at the pace of the declining sitcoms. Shocks to attention fade within a few months for every series.\end{inbrief}
+
+\subsection{Finding 3. Age does not predict decline; coverage does not explain spread}\label{sec:coverage}
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{fig3_age_coverage.pdf}
 \caption{(a) First broadcast year against relative trend, 2016--2024. (b) Mean number of editions with views against the effective number of editions. Fourteen series.}\label{fig:agecov}
 \end{figure}
 
-Figure~\ref{fig:agecov}a shows no relation between a series' first broadcast year and its relative trend (Spearman correlation 0.05). Series from 1975 and from 2003 lose share at similar rates, and series from 1982 and 2009 gain it. In the long-run phase of attention described by \citet{candia2019}, which all fourteen series have reached, age within this range is not associated with the rate of change; how attention decays soon after release cannot be studied with data that begin in 2015.
+Exhibit~\ref{fig:agecov}a shows no relation between a series' first broadcast year and its relative trend (Spearman correlation 0.05). Series from 1975 and from 2003 lose share at similar rates, and series from 1982 and 2009 gain it. In the long-run phase of attention described by \citet{candia2019}, which all fourteen series have reached, age within this range is not associated with the rate of change; how attention decays soon after release cannot be studied with data that begin in 2015.
 
-Figure~\ref{fig:agecov}b shows that series read in more editions have attention spread over more effective editions (Pearson correlation 0.71). Coverage is part of the pattern, since a series cannot be read in an edition without an article. It does not account for the gap between groups: at similar coverage, non-verbal series have 1.7 to 4 times the spread of the others, for example Pat \& Mat (26 editions, 9.2 effective) against Red Dwarf (26, 2.2). Because the number of articles and the spread of views are both observed outcomes, they are treated as two descriptions of one distribution of attention, not as cause and effect.
+Exhibit~\ref{fig:agecov}b shows that series read in more editions have attention spread over more effective editions (Pearson correlation 0.71). Coverage is part of the pattern, since a series cannot be read in an edition without an article. It does not account for the gap between groups: at similar coverage, non-verbal series have 1.7 to 4 times the spread of the others, for example Pat \& Mat (26 editions, 9.2 effective) against Red Dwarf (26, 2.2). Because the number of articles and the spread of views are both observed outcomes, they are treated as two descriptions of one distribution of attention, not as cause and effect.
+
+\begin{inbrief}A series' age within 1975--2009 is not associated with its trend, and wider coverage goes with wider spread without closing the gap between the two groups.\end{inbrief}
 
 %===================================================
-\section{Anomalies: three flagged months}\label{sec:anomalies}
+\section{Case files: three anomalous months}\label{sec:anomalies}
 %===================================================
 
-The volume flag of Equation~\eqref{eq:flag} marked 295 series--edition--months between July 2015 and November 2026 \citep{repo}. Three groups among them had no known explanation when they were flagged: Mr.\ Bean in July 2018 (twelve editions), and Little Britain in July 2020 and November 2026. For each, daily user views were fetched for the flagged month and its neighbours, split by access method, together with the platform's automated-agent counts. Table~\ref{tab:spikes} summarises the result and Figure~\ref{fig:spikes} plots it.
+The volume flag of Equation~\eqref{eq:flag} marked 295 series--edition--months between July 2015 and November 2026 \citep{repo}. Three groups among them had no known explanation when they were flagged: Mr.\ Bean in July 2018 (twelve editions), and Little Britain in July 2020 and November 2026. For each, daily user views were fetched for the flagged month and its neighbours, split by access method, together with the platform's automated-agent counts. Exhibit~\ref{tab:spikes} summarises the result and Exhibit~\ref{fig:spikes} plots it.
 
 \begin{table}[htbp]\centering\small
 \caption{Daily profile of the three flagged cases}\label{tab:spikes}
@@ -353,19 +412,23 @@ Little Britain, Nov 2026 & article, en & 17,735 & 54,111 & 10 Nov (11,387; 22.5)
 \caption{Daily user views divided by the median day of a reference month (log scale). (a) Mr.\ Bean articles in four editions; (b) Little Britain's former English title; (c) Little Britain's English article and redirect and Dutch article.}\label{fig:spikes}
 \end{figure}
 
-\textbf{Mr.\ Bean, July 2018.} Table~\ref{tab:spikes} and Figure~\ref{fig:spikes}a show a jump on the same day in nine of twelve editions, English, French, Thai and Romanian among them, followed by a decay over about two weeks. On the peak day English readers opened the article 26.5 times as often as on a typical June day. The desktop share fell in every flagged edition (in English from 34.6\% to 19.5\%), so the extra requests came mostly from mobile devices. This study treats a rise spread over many days and across access methods as the profile of readers, and a one- or two-day burst on a single access method as a warning of unrecognised automated traffic; by that rule this pattern looks like readers. The automated category was introduced as a separate agent type only later \citep{phabautomated}, and for July 2018 the API returned no automated views, so that check is unavailable here. The jump coincides with an internet hoax about Rowan Atkinson's death, reported on 19 July 2018 \citep{bennett2018}. The timing is consistent with readers checking the claim on Wikipedia; the data cannot show that they did.
+\textbf{Mr.\ Bean, July 2018.} Exhibit~\ref{tab:spikes} and Exhibit~\ref{fig:spikes}a show a jump on the same day in nine of twelve editions, English, French, Thai and Romanian among them, followed by a decay over about two weeks. On the peak day English readers opened the article 26.5 times as often as on a typical June day. The desktop share fell in every flagged edition (in English from 34.6\% to 19.5\%), so the extra requests came mostly from mobile devices. This study treats a rise spread over many days and across access methods as the profile of readers, and a one- or two-day burst on a single access method as a warning of unrecognised automated traffic; by that rule this pattern looks like readers. The automated category was introduced as a separate agent type only later \citep{phabautomated}, and for July 2018 the API returned no automated views, so that check is unavailable here. The jump coincides with an internet hoax about Rowan Atkinson's death, reported on 19 July 2018 \citep{bennett2018}. The timing is consistent with readers checking the claim on Wikipedia; the data cannot show that they did.
 
-\textbf{Little Britain, June--July 2020.} The July flag is a fall, not a jump: views of the English former title dropped from 62,307 in June to 20,434 in July. Figure~\ref{fig:spikes}b shows why. July was an ordinary month (its busiest day, 862 views, was below June's median day of 939), while June contained a burst that peaked on 10 June at 13 times the June median, with an unchanged desktop share. The burst coincides with the removal of Little Britain from Netflix, BBC iPlayer and BritBox, reported on 9 June 2020 \citep{bennett2020}. The flag rule compares each month only with the month before, so it caught the return to normal and missed the burst itself.
+\textbf{Little Britain, June--July 2020.} The July flag is a fall, not a jump: views of the English former title dropped from 62,307 in June to 20,434 in July. Exhibit~\ref{fig:spikes}b shows why. July was an ordinary month (its busiest day, 862 views, was below June's median day of 939), while June contained a burst that peaked on 10 June at 13 times the June median, with an unchanged desktop share. The burst coincides with the removal of Little Britain from Netflix, BBC iPlayer and BritBox, reported on 9 June 2020 \citep{bennett2020}. The flag rule compares each month only with the month before, so it caught the return to normal and missed the burst itself.
 
-\textbf{Little Britain, November 2026.} English and Dutch views both peaked on 10 November 2026 (Figure~\ref{fig:spikes}c), at 22.5 and 34 times their October median days. The desktop share barely moved and automated-agent views were small (1,522 against 54,111 user views of the English article). The peak coincides with the publication of allegations against David Walliams, which he denies \citep{lee2026}, and the BBC's removal of the series from iPlayer the same day \citep{bennett2026}. Smaller rises on 28 October and 3 November are visible but were not examined.
+\textbf{Little Britain, November 2026.} English and Dutch views both peaked on 10 November 2026 (Exhibit~\ref{fig:spikes}c), at 22.5 and 34 times their October median days. The desktop share barely moved and automated-agent views were small (1,522 against 54,111 user views of the English article). The peak coincides with the publication of allegations against David Walliams, which he denies \citep{lee2026}, and the BBC's removal of the series from iPlayer the same day \citep{bennett2026}. Smaller rises on 28 October and 3 November are visible but were not examined.
 
-In economic terms, all three cases are short-lived demand shocks of the kind Section~\ref{sec:pers} describes: large for days, gone within weeks, and leaving the yearly measures almost unchanged. They also support the measurement. None of the three looks like automated traffic, which means the volume flags in these cases pointed at real changes in attention, not at defects in the data. The 2020 case shows a weakness of the flag rule that Section~\ref{sec:limits} records.
+In economic terms, all three cases are short-lived demand shocks of the kind Section~\ref{sec:pers} describes: large for days, gone within weeks, and leaving the yearly measures almost unchanged. They also support the measurement. None of the three looks like automated traffic, which means the volume flags in these cases pointed at real changes in attention, not at defects in the data. The 2020 case shows a weakness of the month-on-month rule: it flagged the return to normal in July, not the burst in June.
+
+\textbf{A second flag rule.} The 12-month baseline rule of Equation~\eqref{eq:baseflag} flags June 2020 (62,312 views against a baseline of 20,751, a ratio of 3.0) and not July. Over the whole panel it flags 302 series--edition--months against 295 for the month-on-month rule, and the two rules agree on only 148 \citep{repo}. They answer different questions. The month-on-month rule marks changes, including the fall that ends a burst; the baseline rule marks months that are unusual for the year, including the second and third month of a level that stays high, such as The Office in German in February and March 2022. Of the baseline flags, 258 are above the baseline and 44 below, which fits attention that rises in bursts and declines slowly. Several flags sit at ratios of 3.0 to 3.2, so the count depends on the threshold. Both rules are kept; a month flagged by either is a prompt for inspection.
+
+\begin{inbrief}Each anomaly is a burst of days, mostly on phones or spread across devices, that coincides with a dated news event. None looks like automated traffic.\end{inbrief}
 
 %===================================================
-\section{Reliability of the pipeline}\label{sec:reliability}
+\section{Outcome for the pipeline: reliability}\label{sec:reliability}
 %===================================================
 
-Before any reliability measurement, fifteen acceptance criteria were written down in five groups: identical rebuilds (A), recovery from failure (B), data quality (C), data governance (D) and observability (E). Table~\ref{tab:reliability} reports the outcome.
+Before any reliability measurement, fifteen acceptance criteria were written down in five groups: identical rebuilds (A), recovery from failure (B), data quality (C), data governance (D) and observability (E). Exhibit~\ref{tab:reliability} reports the outcome.
 
 {\small
 \begin{longtable}{>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{4.8cm}}
@@ -387,23 +450,45 @@ E1--E3 Run records, report, benchmarks & 155 run records; full rebuild median 34
 \multicolumn{3}{p{14.9cm}}{\footnotesize Machine: 8 CPUs, 3.7 GB memory visible to Docker; Bronze 3,424 files, 31.8 MB. Source: \path{docs/governance/phase3_notes.md}, \path{docs/benchmarks/phase3_benchmark_2026-12-06.json}, \path{docs/reliability/reliability_report.json} \citep{repo}.}
 \end{longtable}}
 
-Table~\ref{tab:reliability} contains one failed criterion, reported as it was registered. Criterion A1 required rebuilt tables to be identical bit for bit, a strict form of idempotence \citep{kleppmann2017}. Three tables of floating-point summaries were not, because DuckDB adds numbers in parallel and in no fixed order, so the last binary digits of a sum can differ between identical runs. Value by value the tables agree to within $5.0\times10^{-15}$ relative, which is about eleven orders of magnitude below the rounding of any published number. The criterion was not redefined after the fact; the failure and its size are both reported.
+Exhibit~\ref{tab:reliability} contains one failed criterion, reported as it was registered. Criterion A1 required rebuilt tables to be identical bit for bit, a strict form of idempotence \citep{kleppmann2017}. Three tables of floating-point summaries were not, because DuckDB adds numbers in parallel and in no fixed order, so the last binary digits of a sum can differ between identical runs. Value by value the tables agree to within $5.0\times10^{-15}$ relative, which is about eleven orders of magnitude below the rounding of any published number. The criterion was not redefined after the fact; the failure and its size are both reported.
 
 The other criteria passed, eight of them after the tests exposed defects that were then fixed: corrupt raw files crashed staging, a rejected export kept its final name, a killed run stayed marked as running, Windows paths broke two file-matching steps, and quiet series and missing titles were refetched in every run. In the last case the pipeline made 7 unnecessary requests per run before the fix and none after. Over the 155 recorded task executions, the ingestion task made 1,052 HTTP requests with 2 retries (a retry rate of 0.2\%). In cost terms, a full rebuild of the warehouse from raw data takes about half a minute on a laptop, so every number in this study can be regenerated cheaply by anyone with the repository.
 
 \textbf{Dissemination.} The results are published as a static website on GitHub Pages \citep{site}. The site is generated from the committed result files on every push; its build calls the same policy check as the export task and stops if any published dataset is not cleared for public export, and every page carries the credits that the source licences require. The site shows no character artwork, photographs or logos.
 
 %===================================================
-\section{Discussion}\label{sec:discussion}
+\section{What the case shows}\label{sec:discussion}
 %===================================================
 
-The evidence of this case study fits the cultural-discount argument without testing it. If language were a barrier to the appeal of comedy, dialogue-driven series would draw their attention mostly from readers of their own language, and non-verbal series would draw it more evenly. That is the pattern in Tables~\ref{tab:conc} and~\ref{tab:pers}: the series coded verbal or unsure are concentrated markets dominated by the English edition even after adjusting for its size, while the non-verbal series are diversified markets in which English is an ordinary or small one. The same contrast holds with the lead actor fixed (Mr.\ Bean against Blackadder) and with the country of production fixed (Shaun the Sheep against the British sitcoms). It is consistent with the trade evidence that linguistic proximity is associated with more exchange of cultural goods \citep{melitz2014,disdier2010}.
+The evidence of this case study fits the cultural-discount argument without testing it. If language were a barrier to the appeal of comedy, dialogue-driven series would draw their attention mostly from readers of their own language, and non-verbal series would draw it more evenly. That is the pattern in Exhibits~\ref{tab:conc} and~\ref{tab:pers}: the series coded verbal or unsure are concentrated markets dominated by the English edition even after adjusting for its size, while the non-verbal series are diversified markets in which English is an ordinary or small one. The same contrast holds with the lead actor fixed (Mr.\ Bean against Blackadder) and with the country of production fixed (Shaun the Sheep against the British sitcoms). It is consistent with the trade evidence that linguistic proximity is associated with more exchange of cultural goods \citep{melitz2014,disdier2010}.
 
 The evidence does not identify a mechanism. In this corpus, non-verbal format coincides with animation and children's programming in four of five cases, and every series coded verbal is British. Distribution also differs: a series sold to broadcasters in many countries will be read about in many languages whatever its format. The comparisons describe where attention sits, not why.
 
 Mr.\ Bean is the exception within its group. It has the widest spread in the corpus and the largest audience, but its share of platform attention fell by 2.7\% a year, close to the declining sitcoms and unlike the four growing non-verbal series. Its attention is also the least persistent: it moves in short spikes, one of which, in July 2018, coincides with a death hoax and spread across a dozen editions in a day. One reading is that Mr.\ Bean behaves like a mature, widely known brand, whose attention is broad but driven by events rather than by new audiences; the data are consistent with that reading but cannot establish it.
 
 For data engineering, the case shows that most of the effort that makes a descriptive result credible is invisible in the result. Title history changed two series' trends by tens of percentage points; a quality flag that compares each month only with the previous one caught a return to normal instead of the shock; and a strict reproducibility criterion failed for a reason that does not affect any published number. Recording such issues alongside the results is what the reproducibility literature asks for \citep{sandve2013,wilkinson2016}.
+
+%===================================================
+\section{Lessons learned}\label{sec:lessons}
+%===================================================
+
+\begin{keybox}{For research on attention}
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Resolve title history before measuring trends.} Unrecovered renames produced spurious trends of $+32\%$ and $+5\%$ a year in two series (Section~\ref{sec:titles}).
+\item \textbf{Measure relative to the platform.} About one percentage point a year of every series' absolute change was shared with total Wikipedia traffic (Section~\ref{sec:pers}).
+\item \textbf{Treat 2025 with care.} The bot reclassification \citep{miller2025} moved two series' trends by more than a point; a window that ends in 2024 avoids it.
+\item \textbf{Read flags at daily resolution.} Monthly flags pointed at real events in all three cases examined, but one flag marked the return to normal rather than the shock; a second rule against a 12-month baseline catches it, and the two rules agree on only half their flags (Section~\ref{sec:anomalies}).
+\end{itemize}
+\end{keybox}
+
+\begin{keybox}{For data engineering}
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Write acceptance criteria before measuring, and report failures as registered.} The bit-exact rebuild criterion failed for a reason that does not touch any published number; saying so is cheaper than redefining it (Section~\ref{sec:reliability}).
+\item \textbf{Inject faults on purpose.} The recovery tests exposed six defects that normal runs had not, two of them only on Windows \citep{repo}.
+\item \textbf{Keep raw responses with checksums.} Every table can be rebuilt without calling an API, which made the reliability tests and the anomaly checks possible \citep{wilkinson2016}.
+\item \textbf{Gate publication in code.} The website build and the export task call the same permission check, so a dataset that is not cleared cannot be published by accident \citep{repo}.
+\end{itemize}
+\end{keybox}
 
 %===================================================
 \section{Limitations}\label{sec:limits}
@@ -416,12 +501,12 @@ For data engineering, the case shows that most of the effort that makes a descri
 \item \textbf{What pageviews measure.} Pageviews are requests, not people \citep{wmfpageviews}; editions are not countries; and reading an article is one form of attention among many.
 \item \textbf{Platform change.} The 2025 bot reclassification \citep{miller2025} changes what counts as a user view within the window. Relative measures and the 2016--2024 window reduce but cannot remove its influence, and before the automated category existed, automated traffic may be counted as user traffic.
 \item \textbf{Title history.} Renames recorded with the new title first, or with hidden edit summaries, are missed. In the Russian edition, about 30,000 views (0.08\% of Mr.\ Bean's total) may be attributed to the series in error.
-\item \textbf{Flag rule.} Equation~\eqref{eq:flag} compares each month only with the month before. In June--July 2020 it flagged the return to normal and not the shock; a rule against a longer baseline would catch both.
+\item \textbf{Flag rules.} The month-on-month rule, Equation~\eqref{eq:flag}, flagged the return to normal in July 2020 and not the burst; the 12-month baseline rule, Equation~\eqref{eq:baseflag}, catches the burst, but the two rules agree on only about half of their flags, and several flags lie close to the threshold of 3. Flags found only by the baseline rule, such as 'Allo 'Allo! in Bulgarian in January 2019 (30 times its baseline), have not been examined at daily resolution.
 \item \textbf{Event matching.} The anomalies in Section~\ref{sec:anomalies} were matched to news by date alone. Coincidence in time is not evidence that the news drew the readers.
 \end{itemize}
 
 %===================================================
-\section{Conclusion}\label{sec:conclusion}
+\section{Conclusion and next steps}\label{sec:conclusion}
 %===================================================
 
 Attention to comedy without dialogue is spread across many more languages than attention to dialogue-driven British comedy, and it is not concentrated in English even after allowing for English Wikipedia's size. That pattern is stable over a decade and holds with the lead actor or the country of production held fixed. Mr.\ Bean has the widest reach of the fourteen series but a declining share of platform attention, and its attention moves in brief, event-driven spikes. All of this is descriptive. Separating dialogue from animation and audience requires a larger corpus, beginning with the empty cell of verbal children's series; looking at the animated Mr.\ Bean series and the films, which have their own articles, would show whether the decline is specific to the original series. The pipeline that produced the numbers rebuilds them from raw data in about half a minute and documents its own failures, so each of these extensions can be checked against the results reported here.
@@ -453,12 +538,12 @@ All code, configuration, result files and this paper's sources are in the projec
 
 The interim Phase 2 report of 6 December 2026 contains two labelling errors, corrected here. No number changes.
 \begin{enumerate}
-\item It described the comparison group as nine \emph{verbal} series. In the blind coding, Blackadder, The Thin Blue Line and Not the Nine O'Clock News were coded \emph{unsure}. The comparison is five non-verbal series against nine others (six verbal, three unsure), as in Tables~\ref{tab:conc} and~\ref{tab:pers}; the six series coded verbal alone show the same pattern.
-\item It labelled the column ``Eds'' as editions with an article. The values are the mean number of editions with views per year; the numbers of editions with an article are in Table~\ref{tab:corpus} (81 for Mr.\ Bean).
+\item It described the comparison group as nine \emph{verbal} series. In the blind coding, Blackadder, The Thin Blue Line and Not the Nine O'Clock News were coded \emph{unsure}. The comparison is five non-verbal series against nine others (six verbal, three unsure), as in Exhibits~\ref{tab:conc} and~\ref{tab:pers}; the six series coded verbal alone show the same pattern.
+\item It labelled the column ``Eds'' as editions with an article. The values are the mean number of editions with views per year; the numbers of editions with an article are in Exhibit~\ref{tab:corpus} (81 for Mr.\ Bean).
 \end{enumerate}
 
 %===================================================
-\renewcommand{\refname}{References}
+\renewcommand{\refname}{References}\phantomsection\addcontentsline{toc}{section}{References}
 \begin{thebibliography}{99}
 
 \bibitem[{Apache Software Foundation}(n.d.)]{airflow_dags}

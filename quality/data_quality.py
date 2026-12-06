@@ -61,6 +61,12 @@ def run_checks(con, today: date) -> dict:
         flags = con.execute("""select count(*), count(*) filter (where period_start = ?::date)
                                from gold.gold_dq_volume_flags""", [latest_pv]).fetchone()
         out["volume_flags"] = {"total": flags[0], "latest_month": flags[1]}
+        has_baseline = con.execute("""select count(*) from information_schema.tables
+                                      where table_schema = 'gold' and table_name = 'gold_dq_baseline_flags'""").fetchone()[0]
+        if has_baseline:  # added Dec 2026; older warehouses do not have it
+            b = con.execute("""select count(*), count(*) filter (where period_start = ?::date)
+                               from gold.gold_dq_baseline_flags""", [latest_pv]).fetchone()
+            out["baseline_flags"] = {"total": b[0], "latest_month": b[1]}
     out["status"] = "pass" if all(out[k]["status"] == "pass"
                                   for k in ("freshness_pageviews", "freshness_edition_totals")) else "fail"
     return out
