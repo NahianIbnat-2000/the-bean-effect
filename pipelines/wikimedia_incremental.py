@@ -57,6 +57,20 @@ def save_checkpoint(data_root: Path, cp: dict) -> None:
     _replace_with_retry(tmp, p)
 
 
+def _covered_until(meta: dict) -> date:
+    """Last month a stored response COVERED, read from its request URL (.../monthly/START/END).
+
+    Phase 3 finding (A2, 2026-12-06): a series with no views in its latest months was
+    marked up to date by ingestion, but reconciliation compared the checkpoint with the
+    last month that HAD views, judged the checkpoint stale, and refetched it every run.
+    Coverage, not the last non-empty month, is what Bronze proves."""
+    try:
+        end = meta["request_url"].rstrip("/").split("/")[-1]
+        return date(int(end[:4]), int(end[4:6]), 1)
+    except (KeyError, ValueError, IndexError):
+        return date.min
+
+
 def _bronze_series(data_root: Path) -> dict:
     """{project|article: last month with data} for every monthly series in Bronze."""
     out: dict = {}
@@ -72,7 +86,7 @@ def _bronze_series(data_root: Path) -> dict:
         if not rows or rows[0].granularity != "monthly":
             continue
         k = f"{rows[0].project}|{rows[0].article.replace('_', ' ')}"
-        last = max(r.period_start for r in rows).isoformat()
+        last = max(max(r.period_start for r in rows), _covered_until(meta)).isoformat()
         if last > out.get(k, ("", ""))[0]:
             out[k] = (last, meta["extract_date"])
     return out
@@ -130,7 +144,7 @@ def run(data_root: Path, registry: Registry, connector: WikimediaConnector,
     cp, dropped = reconcile_checkpoint(data_root, load_checkpoint(data_root))
     if dropped:
         save_checkpoint(data_root, cp)
-    stats = {"checkpoint_entries_dropped": len(dropped), "targets": 0, "requests": 0, "skipped_up_to_date": 0, "rows": 0, "failed": 0, "not_found": 0}
+    stats = {"checkpoint_entries_dropped": len(dropped), "targets": 0, "requests": 0, "skipped_up_to_date": 0, "rows": 0, "failed": 0, "not_found": 0, "fetched": []}
     pol = registry.category("wikimedia_pageviews", "pageviews")
     targets = list(targets)
     with record_run(data_root, "wikimedia_ingestion_dag", "fetch_pageviews_incremental", run_id) as rec:
@@ -148,14 +162,20 @@ def run(data_root: Path, registry: Registry, connector: WikimediaConnector,
             rec["http_requests"] += len(res.records)
             rec["http_retries"] += max(0, len(res.records) - 1)
             if res.status == 404:
+                # No pageviews recorded for this title in the range (the API answers 404).
+                # Checked through end_month; next month only the new month is asked for.
+                # Phase 3 finding (A2): without last_month, 404 titles were refetched in full every run.
                 stats["not_found"] += 1
-                cp[k] = {**cp.get(k, {}), "last_status": 404, "checked_at": today.isoformat()}
+                stats["fetched"].append(k)
+                cp[k] = {"last_month": end_month.isoformat(), "last_status": 404, "checked_at": today.isoformat()}
+                save_checkpoint(data_root, cp)
                 continue
             if not res.ok:
                 stats["failed"] += 1
                 rec["records_rejected"] += 1
                 continue
             key = safe_key(t.project, t.article, "monthly", start.isoformat(), end_month.isoformat())
+            stats["fetched"].append(k)
             write_bronze(data_root, "wikimedia_pageviews", "pageviews", key, res.body, res.url, res.status,
                          run_id, pol.policy_version, extra={"data_category": "pageviews"})
             rows = parse_pageviews(res.body)

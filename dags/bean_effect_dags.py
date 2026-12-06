@@ -30,7 +30,8 @@ def wikimedia_ingestion():
         return task_ingest_edition_totals(ctx["run_id"])
     # chain: ingestion -> transform -> export, so no step is triggered by hand
     ingest() >> edition_totals() >> TriggerDagRunOperator(task_id="trigger_transform",
-                                                          trigger_dag_id="transform_dag")
+                                                          trigger_dag_id="transform_dag",
+                                                          conf={"from_ingestion": True})
 
 
 @dag(dag_id="transform_dag", schedule=None, start_date=datetime(2026, 12, 1), catchup=False, max_active_runs=1,
@@ -45,8 +46,13 @@ def transform():
     def dbt_build(**ctx):
         from pipelines.tasks import task_dbt
         task_dbt("build", ctx["run_id"])
-    staging() >> dbt_build() >> TriggerDagRunOperator(task_id="trigger_export",
-                                                      trigger_dag_id="website_export_dag")
+    @task(pool="duckdb_writer", retries=0)
+    def data_quality(**ctx):
+        from pipelines.tasks import task_data_quality
+        conf = (ctx.get("dag_run").conf or {}) if ctx.get("dag_run") else {}
+        return task_data_quality(ctx["run_id"], strict=bool(conf.get("from_ingestion")))
+    staging() >> dbt_build() >> data_quality() >> TriggerDagRunOperator(task_id="trigger_export",
+                                                                        trigger_dag_id="website_export_dag")
 
 
 @dag(dag_id="compliance_lifecycle_dag", schedule="0 2 * * *", start_date=datetime(2026, 12, 1),

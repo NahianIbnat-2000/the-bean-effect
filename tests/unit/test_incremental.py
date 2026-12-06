@@ -87,3 +87,44 @@ def test_partial_failure_fails_loudly_but_keeps_progress(data_root, registry, re
         run(data_root, registry, Flaky(real_pageviews_payload),
             [Target("en.wikipedia", "Good"), Target("en.wikipedia", "Bad")], today=date(2026, 12, 3))
     assert load_checkpoint(data_root)["en.wikipedia|Good"]["last_month"] == "2026-11-01"
+
+
+def _quiet_payload(real):
+    """A series whose views stop in mid-2025 (SYNTHETIC: real payload truncated, article renamed)."""
+    d = json.loads(real)
+    d["items"] = [dict(i, article="Quiet") for i in d["items"] if i["timestamp"] < "2025070100"]
+    return json.dumps(d).encode()
+
+
+class UrlConnector(FakeConnector):
+    """Returns the real request-URL shape, so Bronze records the months covered."""
+
+    def fetch_pageviews(self, project, article, start, end, granularity):
+        self.calls.append((project, article, start, end))
+        if article == "Gone":
+            return FetchResult(url="u", status=404, body=b"{}", records=[])
+        url = (f"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/{project}/all-access/user/"
+               f"{article}/monthly/{start:%Y%m%d}/{end:%Y%m%d}")
+        return FetchResult(url=url, status=200, body=self.payload, records=[])
+
+
+def test_a2_series_without_recent_views_is_not_refetched(data_root, registry, real_pageviews_payload):
+    """Phase 3 regression (A2, 2026-12-06): reconciliation compared the checkpoint with the
+    last month that had views, so a quiet series was dropped and refetched every run."""
+    t = [Target("en.wikipedia", "Quiet")]
+    run(data_root, registry, UrlConnector(_quiet_payload(real_pageviews_payload)), t, today=date(2026, 12, 6))
+    again = UrlConnector(_quiet_payload(real_pageviews_payload))
+    s = run(data_root, registry, again, t, today=date(2026, 12, 6))
+    assert again.calls == [] and s["checkpoint_entries_dropped"] == 0
+
+
+def test_a2_title_without_any_pageviews_is_checked_once_per_month(data_root, registry, real_pageviews_payload):
+    """Phase 3 regression (A2): a 404 (no pageviews for the title) was refetched in full every run."""
+    t = [Target("en.wikipedia", "Gone")]
+    run(data_root, registry, UrlConnector(real_pageviews_payload), t, today=date(2026, 12, 6))
+    same_month = UrlConnector(real_pageviews_payload)
+    run(data_root, registry, same_month, t, today=date(2026, 12, 20))
+    assert same_month.calls == []
+    next_month = UrlConnector(real_pageviews_payload)
+    run(data_root, registry, next_month, t, today=date(2027, 1, 5))
+    assert next_month.calls[0][2] == date(2026, 12, 1)  # only the new month

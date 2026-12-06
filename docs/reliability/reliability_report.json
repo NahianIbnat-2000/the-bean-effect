@@ -1,0 +1,329 @@
+{
+  "generated_at": "2026-12-06T14:31:58.735476+00:00",
+  "run_records": 155,
+  "tasks": [
+    {
+      "kind": "pipeline",
+      "dag_id": "compliance_lifecycle_dag",
+      "task_id": "enforce_lifecycle",
+      "executions": 13,
+      "success": 13,
+      "failed": 0,
+      "interrupted": 0,
+      "never_closed": 0,
+      "success_rate": 1.0,
+      "duration_median_s": 1.95,
+      "duration_p90_s": 19.26,
+      "duration_max_s": 29.67,
+      "http_requests": 0,
+      "http_retries": 0,
+      "retry_rate": null,
+      "rows_out": 1,
+      "error_classes": {},
+      "first": "2026-12-02T19:55:05.018659+00:00",
+      "last": "2026-12-06T11:23:12.437120+00:00"
+    },
+    {
+      "kind": "pipeline",
+      "dag_id": "transform_dag",
+      "task_id": "bronze_to_staging",
+      "executions": 39,
+      "success": 39,
+      "failed": 0,
+      "interrupted": 0,
+      "never_closed": 0,
+      "success_rate": 1.0,
+      "duration_median_s": 7.03,
+      "duration_p90_s": 26.03,
+      "duration_max_s": 43.95,
+      "http_requests": 0,
+      "http_retries": 0,
+      "retry_rate": null,
+      "rows_out": 2857592,
+      "error_classes": {},
+      "first": "2026-12-02T19:47:41.365283+00:00",
+      "last": "2026-12-06T14:05:21.756111+00:00"
+    },
+    {
+      "kind": "pipeline",
+      "dag_id": "transform_dag",
+      "task_id": "data_quality",
+      "executions": 2,
+      "success": 2,
+      "failed": 0,
+      "interrupted": 0,
+      "never_closed": 0,
+      "success_rate": 1.0,
+      "duration_median_s": 0.4,
+      "duration_p90_s": 0.53,
+      "duration_max_s": 0.53,
+      "http_requests": 0,
+      "http_retries": 0,
+      "retry_rate": null,
+      "rows_out": 590,
+      "error_classes": {},
+      "first": "2026-12-06T13:59:59.171124+00:00",
+      "last": "2026-12-06T14:06:03.178654+00:00"
+    },
+    {
+      "kind": "pipeline",
+      "dag_id": "transform_dag",
+      "task_id": "dbt_build",
+      "executions": 31,
+      "success": 30,
+      "failed": 1,
+      "interrupted": 0,
+      "never_closed": 0,
+      "success_rate": 0.9677,
+      "duration_median_s": 10.39,
+      "duration_p90_s": 13.53,
+      "duration_max_s": 16.27,
+      "http_requests": 0,
+      "http_retries": 0,
+      "retry_rate": null,
+      "rows_out": 0,
+      "error_classes": {
+        "CalledProcessError": 1
+      },
+      "first": "2026-12-02T19:47:41.515423+00:00",
+      "last": "2026-12-06T14:05:48.404246+00:00"
+    },
+    {
+      "kind": "pipeline",
+      "dag_id": "website_export_dag",
+      "task_id": "export_attention",
+      "executions": 38,
+      "success": 37,
+      "failed": 1,
+      "interrupted": 0,
+      "never_closed": 0,
+      "success_rate": 0.9737,
+      "duration_median_s": 0.22,
+      "duration_p90_s": 0.3,
+      "duration_max_s": 0.49,
+      "http_requests": 0,
+      "http_retries": 0,
+      "retry_rate": null,
+      "rows_out": 32959,
+      "error_classes": {
+        "IOException": 1
+      },
+      "first": "2026-12-02T19:55:11.853512+00:00",
+      "last": "2026-12-06T14:06:06.316213+00:00"
+    },
+    {
+      "kind": "pipeline",
+      "dag_id": "wikimedia_ingestion_dag",
+      "task_id": "fetch_edition_totals",
+      "executions": 3,
+      "success": 3,
+      "failed": 0,
+      "interrupted": 0,
+      "never_closed": 0,
+      "success_rate": 1.0,
+      "duration_median_s": 310.63,
+      "duration_p90_s": 352.69,
+      "duration_max_s": 352.69,
+      "http_requests": 0,
+      "http_retries": 0,
+      "retry_rate": null,
+      "rows_out": 300,
+      "error_classes": {},
+      "first": "2026-12-06T11:37:19.553048+00:00",
+      "last": "2026-12-06T14:00:11.205946+00:00"
+    },
+    {
+      "kind": "pipeline",
+      "dag_id": "wikimedia_ingestion_dag",
+      "task_id": "fetch_pageviews_incremental",
+      "executions": 19,
+      "success": 18,
+      "failed": 1,
+      "interrupted": 0,
+      "never_closed": 0,
+      "success_rate": 0.9474,
+      "duration_median_s": 3.56,
+      "duration_p90_s": 51.15,
+      "duration_max_s": 2430.93,
+      "http_requests": 1052,
+      "http_retries": 2,
+      "retry_rate": 0.0019,
+      "rows_out": 114197,
+      "error_classes": {
+        "FileNotFoundError": 1
+      },
+      "first": "2026-12-02T20:04:57.510246+00:00",
+      "last": "2026-12-06T13:59:43.975913+00:00"
+    },
+    {
+      "kind": "benchmark",
+      "dag_id": "wikimedia_ingestion_dag",
+      "task_id": "fetch_pageviews_incremental",
+      "executions": 10,
+      "success": 10,
+      "failed": 0,
+      "interrupted": 0,
+      "never_closed": 0,
+      "success_rate": 1.0,
+      "duration_median_s": 3.48,
+      "duration_p90_s": 7.07,
+      "duration_max_s": 7.68,
+      "http_requests": 35,
+      "http_retries": 0,
+      "retry_rate": 0.0,
+      "rows_out": 825,
+      "error_classes": {},
+      "first": "2026-12-06T14:16:45.834593+00:00",
+      "last": "2026-12-06T14:30:17.269460+00:00"
+    }
+  ],
+  "dq_runs": 2,
+  "dq_failed_runs": 0,
+  "dq_latest": {
+    "checked_on": "2026-12-06",
+    "completeness_latest_month": {
+      "month": "2026-11-01",
+      "pairs_active_prev_12m": 496,
+      "pairs_present": 496,
+      "share": 1.0
+    },
+    "freshness_edition_totals": {
+      "expected": "2026-11-01",
+      "lag_months": 0,
+      "latest": "2026-11-01",
+      "status": "pass"
+    },
+    "freshness_pageviews": {
+      "expected": "2026-11-01",
+      "lag_months": 0,
+      "latest": "2026-11-01",
+      "status": "pass"
+    },
+    "recorded_at": "2026-12-06T14:06:03.439411+00:00",
+    "run_id": "manual__2026-12-06T14:05:19.399508+00:00",
+    "status": "pass",
+    "strict": true,
+    "volume_flags": {
+      "latest_month": 2,
+      "total": 295
+    }
+  },
+  "quarantined_files": 0,
+  "benchmark_file": "phase3_benchmark_2026-12-06.json",
+  "benchmark": {
+    "A1_idempotent": true,
+    "A1_strict_bit_exact": false,
+    "A1_numeric_equal": true,
+    "A1_definition": "pre-registered: identical content hashes (A1_strict_bit_exact). Also reported: every table equal value by value, floating-point columns within 1e-09 relative (A1_numeric_equal).",
+    "A1_bit_exact_differing_tables": [
+      "gold.gold_cell_measures",
+      "gold.gold_concentration_yearly",
+      "gold.gold_persistence"
+    ],
+    "A1_numeric_comparison": {
+      "gold.gold_cell_measures": [
+        {
+          "equal": true,
+          "max_relative_float_diff": 4.746203430272544e-15,
+          "non_float_mismatches": 0
+        },
+        {
+          "equal": true,
+          "max_relative_float_diff": 2.9976021664879227e-15,
+          "non_float_mismatches": 0
+        },
+        {
+          "equal": true,
+          "max_relative_float_diff": 3.774758283725532e-15,
+          "non_float_mismatches": 0
+        },
+        {
+          "equal": true,
+          "max_relative_float_diff": 3.774758283725532e-15,
+          "non_float_mismatches": 0
+        }
+      ],
+      "gold.gold_concentration_yearly": [
+        {
+          "equal": true,
+          "max_relative_float_diff": 2.980856193345364e-15,
+          "non_float_mismatches": 0
+        },
+        {
+          "equal": true,
+          "max_relative_float_diff": 3.1224419116031807e-15,
+          "non_float_mismatches": 0
+        },
+        {
+          "equal": true,
+          "max_relative_float_diff": 2.086599335341755e-15,
+          "non_float_mismatches": 0
+        },
+        {
+          "equal": true,
+          "max_relative_float_diff": 2.980856193345364e-15,
+          "non_float_mismatches": 0
+        }
+      ],
+      "gold.gold_persistence": [
+        {
+          "equal": true,
+          "max_relative_float_diff": 4.480357007506209e-15,
+          "non_float_mismatches": 0
+        },
+        {
+          "equal": true,
+          "max_relative_float_diff": 4.884981308350689e-15,
+          "non_float_mismatches": 0
+        },
+        {
+          "equal": true,
+          "max_relative_float_diff": 4.6074255521944e-15,
+          "non_float_mismatches": 0
+        },
+        {
+          "equal": true,
+          "max_relative_float_diff": 4.9960036108132044e-15,
+          "non_float_mismatches": 0
+        }
+      ]
+    },
+    "A2_noop": true,
+    "full_rebuild_total_s": {
+      "median": 34.12,
+      "min": 33.17,
+      "max": 40.87,
+      "n": 5
+    },
+    "full_rebuild_staging_s": {
+      "median": 24.12,
+      "min": 23.39,
+      "max": 30.36,
+      "n": 5
+    },
+    "full_rebuild_dbt_build_s": {
+      "median": 9.81,
+      "min": 9.44,
+      "max": 11.87,
+      "n": 5
+    },
+    "incremental_noop_s": {
+      "median": 20.87,
+      "min": 19.62,
+      "max": 22.37,
+      "n": 5
+    },
+    "machine": {
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+      "machine": "x86_64",
+      "cpus": 8,
+      "memory_gb_visible": 3.7,
+      "python": "3.12.16",
+      "duckdb": "2.0.1",
+      "dbt": "Core:",
+      "bronze_files": 3424,
+      "bronze_mb": 31.8,
+      "note": "Run inside the Airflow container (Docker Desktop, WSL2) unless the platform says otherwise."
+    }
+  }
+}

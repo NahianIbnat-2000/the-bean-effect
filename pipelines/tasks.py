@@ -154,6 +154,29 @@ def task_build_staging(run_id: str | None = None) -> dict:
     return counts
 
 
+def task_data_quality(run_id: str | None = None, strict: bool = False) -> dict:
+    """Freshness, completeness and volume flags after dbt (Phase 3, C2-C4).
+    strict=True (a run triggered by ingestion) fails the task when data are stale;
+    a manual transform only records the result, because mid-month before the
+    scheduled ingestion the newest month is legitimately missing."""
+    from datetime import date
+    from quality.data_quality import run_checks, write_result
+    rid = run_id or _run_id()
+    with record_run(DATA, "transform_dag", "data_quality", rid) as rec:
+        con = connect_with_retry(WAREHOUSE, read_only=True)
+        try:
+            res = run_checks(con, datetime.now(timezone.utc).date())
+        finally:
+            con.close()
+        write_result(DATA, {**res, "strict": strict}, rid)
+        rec["records_out"] = res.get("volume_flags", {}).get("total", 0)
+        if strict and res["status"] != "pass":
+            raise RuntimeError(f"data not fresh: pageviews latest {res['freshness_pageviews']['latest']}, "
+                               f"edition totals latest {res['freshness_edition_totals']['latest']}, "
+                               f"expected {res['freshness_pageviews']['expected']}")
+    return res
+
+
 def task_dbt(command: str = "build", run_id: str | None = None) -> None:
     with record_run(DATA, "transform_dag", f"dbt_{command}", run_id):
         env = {**os.environ, "BEAN_DATA_ROOT": str(DATA.resolve()), "BEAN_WAREHOUSE": str(WAREHOUSE.resolve()),

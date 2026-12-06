@@ -1,0 +1,254 @@
+{
+  "started_at": "2026-12-06T14:25:07.440495+00:00",
+  "machine": {
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpus": 8,
+    "memory_gb_visible": 3.7,
+    "python": "3.12.16",
+    "duckdb": "2.0.1",
+    "dbt": "Core:",
+    "bronze_files": 3424,
+    "bronze_mb": 31.8,
+    "note": "Run inside the Airflow container (Docker Desktop, WSL2) unless the platform says otherwise."
+  },
+  "A1_strict_bit_exact": false,
+  "A1_numeric_equal": true,
+  "A1_idempotent": true,
+  "A1_tables_compared": 11,
+  "A1_bit_exact_differing_tables": [
+    "gold.gold_cell_measures",
+    "gold.gold_concentration_yearly",
+    "gold.gold_persistence"
+  ],
+  "A1_numeric_comparison": {
+    "gold.gold_cell_measures": [
+      {
+        "equal": true,
+        "max_relative_float_diff": 4.746203430272544e-15,
+        "non_float_mismatches": 0
+      },
+      {
+        "equal": true,
+        "max_relative_float_diff": 2.9976021664879227e-15,
+        "non_float_mismatches": 0
+      },
+      {
+        "equal": true,
+        "max_relative_float_diff": 3.774758283725532e-15,
+        "non_float_mismatches": 0
+      },
+      {
+        "equal": true,
+        "max_relative_float_diff": 3.774758283725532e-15,
+        "non_float_mismatches": 0
+      }
+    ],
+    "gold.gold_concentration_yearly": [
+      {
+        "equal": true,
+        "max_relative_float_diff": 2.980856193345364e-15,
+        "non_float_mismatches": 0
+      },
+      {
+        "equal": true,
+        "max_relative_float_diff": 3.1224419116031807e-15,
+        "non_float_mismatches": 0
+      },
+      {
+        "equal": true,
+        "max_relative_float_diff": 2.086599335341755e-15,
+        "non_float_mismatches": 0
+      },
+      {
+        "equal": true,
+        "max_relative_float_diff": 2.980856193345364e-15,
+        "non_float_mismatches": 0
+      }
+    ],
+    "gold.gold_persistence": [
+      {
+        "equal": true,
+        "max_relative_float_diff": 4.480357007506209e-15,
+        "non_float_mismatches": 0
+      },
+      {
+        "equal": true,
+        "max_relative_float_diff": 4.884981308350689e-15,
+        "non_float_mismatches": 0
+      },
+      {
+        "equal": true,
+        "max_relative_float_diff": 4.6074255521944e-15,
+        "non_float_mismatches": 0
+      },
+      {
+        "equal": true,
+        "max_relative_float_diff": 4.9960036108132044e-15,
+        "non_float_mismatches": 0
+      }
+    ]
+  },
+  "A1_definition": "pre-registered: identical content hashes (A1_strict_bit_exact). Also reported: every table equal value by value, floating-point columns within 1e-09 relative (A1_numeric_equal).",
+  "A2_noop": true,
+  "A3_tests_passed_every_rebuild": true,
+  "full_rebuild_total_s": {
+    "median": 34.12,
+    "min": 33.17,
+    "max": 40.87,
+    "n": 5
+  },
+  "full_rebuild_staging_s": {
+    "median": 24.12,
+    "min": 23.39,
+    "max": 30.36,
+    "n": 5
+  },
+  "full_rebuild_dbt_build_s": {
+    "median": 9.81,
+    "min": 9.44,
+    "max": 11.87,
+    "n": 5
+  },
+  "incremental_noop_s": {
+    "median": 20.87,
+    "min": 19.62,
+    "max": 22.37,
+    "n": 5
+  },
+  "rebuilds": [
+    {
+      "rep": 1,
+      "staging_s": 30.36,
+      "dbt_build_s": 10.5,
+      "total_s": 40.87,
+      "staged_rows": 162933,
+      "quarantined": 0
+    },
+    {
+      "rep": 2,
+      "staging_s": 23.39,
+      "dbt_build_s": 9.78,
+      "total_s": 33.17,
+      "staged_rows": 162933,
+      "quarantined": 0
+    },
+    {
+      "rep": 3,
+      "staging_s": 24.31,
+      "dbt_build_s": 9.81,
+      "total_s": 34.12,
+      "staged_rows": 162933,
+      "quarantined": 0
+    },
+    {
+      "rep": 4,
+      "staging_s": 24.12,
+      "dbt_build_s": 9.44,
+      "total_s": 33.56,
+      "staged_rows": 162933,
+      "quarantined": 0
+    },
+    {
+      "rep": 5,
+      "staging_s": 23.63,
+      "dbt_build_s": 11.87,
+      "total_s": 35.5,
+      "staged_rows": 162933,
+      "quarantined": 0
+    }
+  ],
+  "incremental_runs": [
+    {
+      "rep": 1,
+      "total_s": 20.87,
+      "targets": 1176,
+      "requests": 0,
+      "skipped_up_to_date": 1176,
+      "not_found": 0,
+      "fetched": []
+    },
+    {
+      "rep": 2,
+      "total_s": 22.37,
+      "targets": 1176,
+      "requests": 0,
+      "skipped_up_to_date": 1176,
+      "not_found": 0,
+      "fetched": []
+    },
+    {
+      "rep": 3,
+      "total_s": 20.94,
+      "targets": 1176,
+      "requests": 0,
+      "skipped_up_to_date": 1176,
+      "not_found": 0,
+      "fetched": []
+    },
+    {
+      "rep": 4,
+      "total_s": 19.78,
+      "targets": 1176,
+      "requests": 0,
+      "skipped_up_to_date": 1176,
+      "not_found": 0,
+      "fetched": []
+    },
+    {
+      "rep": 5,
+      "total_s": 19.62,
+      "targets": 1176,
+      "requests": 0,
+      "skipped_up_to_date": 1176,
+      "not_found": 0,
+      "fetched": []
+    }
+  ],
+  "table_hashes_rebuild_1": {
+    "gold.gold_attention_coverage": {
+      "rows": 1341,
+      "hash_bit_exact": "12444738661100703608579"
+    },
+    "gold.gold_cell_measures": {
+      "rows": 4,
+      "hash_bit_exact": "51794899040734519992"
+    },
+    "gold.gold_concentration_yearly": {
+      "rows": 140,
+      "hash_bit_exact": "1250742164679153135152"
+    },
+    "gold.gold_dq_volume_flags": {
+      "rows": 295,
+      "hash_bit_exact": "2559103553286200442387"
+    },
+    "gold.gold_entity_attention_monthly": {
+      "rows": 57223,
+      "hash_bit_exact": "527381496337177175627491"
+    },
+    "gold.gold_entity_attention_total_monthly": {
+      "rows": 58926,
+      "hash_bit_exact": "544547730157629858082193"
+    },
+    "gold.gold_entity_coverage": {
+      "rows": 14,
+      "hash_bit_exact": "80108660170863006559"
+    },
+    "gold.gold_persistence": {
+      "rows": 14,
+      "hash_bit_exact": "118842278926986340248"
+    },
+    "silver.silver_article_map": {
+      "rows": 67,
+      "hash_bit_exact": "644358750030418193420"
+    },
+    "silver.silver_edition_totals_monthly": {
+      "rows": 13018,
+      "hash_bit_exact": "119226008597145750386466"
+    },
+    "silver.silver_pageviews_monthly": {
+      "rows": 147537,
+      "hash_bit_exact": "1361603496304146381144806"
+    }
+  }
+}
