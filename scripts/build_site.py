@@ -631,6 +631,61 @@ def rulebook(ctx):
     page("rulebook.html", "The Rulebook", body, ctx)
 
 
+SPIKE_EVENTS = {  # case -> (rows to show, event text). Events are matched by date only.
+    ("Mr. Bean (1990)", "2018-07"): ([("en.wikipedia", "article"), ("fr.wikipedia", "article")],
+                                     'An internet hoax about Rowan Atkinson\'s death, reported 19 July 2018 (Bennett, 2018)'),
+    ("Little Britain (2003)", "2020-07"): ([("en.wikipedia", "former title")],
+                                           "Removal from Netflix, BBC iPlayer and BritBox, reported 9 June 2020 (Bennett, 2020); July is the return to normal"),
+    ("Little Britain (2003)", "2026-11"): ([("en.wikipedia", "article"), ("nl.wikipedia", "article")],
+                                           "Removal from BBC iPlayer, 10 November 2026 (Bennett, 2026)"),
+}
+
+
+def spike_cases() -> str:
+    """Table rows for the Research Desk's case files, read from research/results/spike_check_summary*.csv."""
+    rows = []
+    for f in sorted((ROOT / "research/results").glob("spike_check_summary*.csv")):
+        with f.open(encoding="utf-8") as fh:
+            rows += list(csv.DictReader(fh))
+    out = []
+    for (series, month), (want, event) in SPIKE_EVENTS.items():
+        for proj, role in want:
+            r = next((r for r in rows if r["series"] == series and r["flag_month"] == month and r["project"] == proj
+                      and r["role"] == role and r["views_flag_month"] not in ("", "0")), None)
+            if not r:
+                continue
+            if month == "2020-07":  # the burst is in the month before the flag
+                d = sorted(((x["day"], int(x["views"])) for x in daily_rows(series, month, proj, role)), key=lambda t: -t[1])
+                peak, pv = d[0] if d else ("", 0)
+                prev = f"{int(month[:4]) - (month[5:] == '01')}-{(int(month[5:]) - 2) % 12 + 1:02d}"
+                vals = sorted(v for day, v in daily_rows_month(series, month, proj, role, prev))
+                base = vals[len(vals) // 2] if vals else None  # same median convention as spike_check.py
+            else:
+                peak, pv, base = r["peak_day"], int(r["peak_day_views"]), float(r["prev_month_median_day"])
+            ratio = f"{pv / base:.1f}" if base else ""
+            out.append(f"<tr><td>{E(series.split(' (')[0])}, {E(month)}</td><td>{E(role)}, {E(proj.split('.')[0])}</td>"
+                       f"<td class=num>{int(r['views_prev_month']):,}</td><td class=num>{int(r['views_flag_month']):,}</td>"
+                       f"<td class=nw>{E(peak)}<br>({pv:,})</td><td class=num>{ratio}</td><td>{E(event)}</td></tr>")
+    return "".join(out) or '<tr><td colspan="7">Run <code>python -m scripts.spike_check</code> to fill this table.</td></tr>'
+
+
+def _daily(series, month):
+    out = []
+    for f in sorted((ROOT / "research/results").glob("spike_check_daily*.csv")):
+        with f.open(encoding="utf-8") as fh:
+            out += [r for r in csv.DictReader(fh) if r["series"] == series and r["flag_month"] == month
+                    and r["agent"] == "user" and r["access"] == "all-access"]
+    return out
+
+
+def daily_rows(series, month, proj, role):
+    return [r for r in _daily(series, month) if r["project"] == proj and r["role"] == role]
+
+
+def daily_rows_month(series, month, proj, role, which):
+    return [(r["day"], int(r["views"])) for r in daily_rows(series, month, proj, role) if r["day"].startswith(which)]
+
+
 def research(ctx):
     S, hyp = ctx["series"], ctx["hyp"]
     nv = [s for s in S if s["group"] == "non-verbal"]
@@ -643,26 +698,32 @@ def research(ctx):
     hrow = "".join(f"<tr><td class=mono>{E(k)}</td><td>{E(v['text'])}</td><td>{E(v['status'].replace('_', ' '))}</td>"
                    f"<td>{E((v.get('phase2') or {}).get('result', ''))}</td></tr>" for k, v in hyp["open_data_track"].items())
     orow = "".join(f"<tr><td class=mono>{E(k)}</td><td>{E(v['text'])}</td><td>{E(v['status'].replace('_', ' '))}</td></tr>" for k, v in hyp["hypotheses"].items())
-    pdf = ROOT / "docs/reports/phase2/phase2_report.pdf"
-    if pdf.exists():
-        (SITE / "papers").mkdir(exist_ok=True)
-        shutil.copy(pdf, SITE / "papers" / "phase2_report.pdf")
+    (SITE / "papers").mkdir(exist_ok=True)
+    for src, dst in (("docs/reports/final/bean_effect_case_study.pdf", "bean_effect_case_study.pdf"),
+                     ("docs/reports/phase2/phase2_report.pdf", "phase2_report.pdf")):
+        if (ROOT / src).exists():
+            shutil.copy(ROOT / src, SITE / "papers" / dst)
+    spikes = spike_cases()
     body = f"""<div class="article">
 <p class="kicker">The Research Desk</p><h1>Where silent comedy is read</h1>
 <p class="byline">Nahian Ibnat · Attention to Mr. Bean and thirteen comparison series on Wikipedia, 2016–2025</p>
-<p class="lede">A descriptive study of how attention to comedy is distributed across Wikipedia's language editions. <a href="papers/phase2_report.pdf">Read the full report (PDF)</a>.</p>
-<nav class="toc" aria-label="Contents"><a href="#findings">Findings</a><a href="#method">Method</a><a href="#limits">Limitations</a><a href="#status">Research questions and status</a><a href="#repro">Reproduce it</a><a href="#refs">References</a></nav>
+<p class="lede">A descriptive case study of how attention to comedy is distributed across Wikipedia's language editions, and of the pipeline that measures it. <a href="papers/bean_effect_case_study.pdf">Read the case study (PDF, December 2026)</a>.</p>
+<p class="muted" style="font-size:var(--t-sm)">The interim <a href="papers/phase2_report.pdf">Phase 2 report</a> is kept for the record; its two labelling errors are corrected in Appendix B of the case study.</p>
+<nav class="toc" aria-label="Contents"><a href="#findings">Findings</a><a href="#cases">Case files</a><a href="#method">Method</a><a href="#limits">Limitations</a><a href="#status">Research questions and status</a><a href="#repro">Reproduce it</a><a href="#refs">References</a></nav>
 <h2 id="findings">Findings</h2>
 <ol class="findings">
 <li>Attention to the {len(nv)} series coded non-verbal is spread over a mean of <b>{num(statistics.mean(s['n_eff'] for s in nv))}</b> effective language editions; to the other {len(vb)} ({sum(1 for s in vb if s['dialogue'] == 'verbal')} coded verbal, {sum(1 for s in vb if s['dialogue'] == 'unsure')} coded unsure), over <b>{num(statistics.mean(s['n_eff'] for s in vb))}</b>.</li>
 <li>Relative to English Wikipedia's size, every one of those {len(vb)} is over-represented in English ({num(min(vx), 2)} to {num(max(vx), 2)}); {sum(1 for x in nvx if x < 1)} of {len(nv)} non-verbal series are under-represented.</li>
-<li>Mr. Bean has the widest spread ({num(bean['n_eff'])} effective editions; an article in {bean['editions']} editions); relative to the platform it lost {pct(-bean['trend_rel_24'], 1)} a year in 2016–2024, while {grow_nv - (1 if bean['trend_rel_24'] > 0 else 0)} of the other {len(nv) - 1} non-verbal series grew.</li>
-<li>Deviations from trend are short-lived: half-lives of {num(min(hl))} to {num(max(hl))} months. Spikes after news (a cast member's death, a revival announcement) are mostly gone a month later.</li>
+<li>Mr. Bean has the widest spread ({num(bean['n_eff'])} effective editions; an article in {bean['editions']} editions); relative to the platform it lost {pct(-bean['trend_rel_24'], 1)} a year in 2016–2024, while {('all ' + str(len(nv) - 1)) if grow_nv - (1 if bean['trend_rel_24'] > 0 else 0) == len(nv) - 1 else str(grow_nv - (1 if bean['trend_rel_24'] > 0 else 0)) + ' of the ' + str(len(nv) - 1)} other non-verbal series grew.</li>
+<li>Deviations from trend are short-lived: half-lives of {num(min(hl))} to {num(max(hl))} months. Spikes after news are mostly gone within weeks.</li>
 </ol>
+<h2 id="cases">Case files: three anomalous months</h2>
+<p>The data-quality checks flagged three months with no known explanation. Daily views show each as a burst of days, mostly on phones or spread across devices, that coincides with a dated news event. None looks like automated traffic. The match is in timing only; it does not show that the news drew the readers.</p>
+<div class="table-wrap"><table><caption>Table 8b. Daily profile of the flagged cases (user views)</caption><thead><tr><th>Case</th><th>Title, edition</th><th class=num>Month before</th><th class=num>Flagged month</th><th>Peak day</th><th class=num>Peak ÷ median day of month before</th><th>Coincides with</th></tr></thead><tbody>{spikes}</tbody></table></div>
 <h2 id="method">Method</h2>
 <p>Monthly user-agent pageviews of each series' article, in every edition that has one, from the Wikimedia Analytics API, including views of redirects and of former titles. Concentration is measured by the effective number of editions (the exponential of Shannon entropy of edition shares) and the Herfindahl–Hirschman index; persistence by the AR(1) coefficient of log monthly views after a linear trend and month-of-year effects. Trends are also computed relative to each edition's total traffic, because Wikipedia's own traffic changes. All values are computed twice, in SQL and in independent Python, and agree.</p>
 <h2 id="limits">Limitations</h2>
-<p>Fourteen series, so the comparisons are descriptions, not tests. Three of Rowan Atkinson's speaking series were coded <i>unsure</i> for dialogue by the blind coder and are grouped with the verbal series here, as in the report; the six series coded verbal alone show the same pattern. Non-verbal format coincides with animation and children's programming in four of five cases, and every verbal series is British. Pageviews are requests, not people; editions are not countries. Nothing here identifies why attention sits where it does.</p>
+<p>Fourteen series, so the comparisons are descriptions, not tests. Three of Rowan Atkinson's speaking series were coded <i>unsure</i> for dialogue by the blind coder; they are shown as coded, and the six series coded verbal alone show the same pattern. Non-verbal format coincides with animation and children's programming in four of five cases, and every verbal series is British. Pageviews are requests, not people; editions are not countries. Nothing here identifies why attention sits where it does.</p>
 <h2 id="status">Research questions and status</h2>
 <div class="table-wrap"><table><caption>Table 9. Open-data questions (answered with Wikimedia data)</caption><thead><tr><th>ID</th><th>Question</th><th>Status</th><th>Phase 2 result</th></tr></thead><tbody>{hrow}</tbody></table></div>
 <div class="table-wrap"><table><caption>Table 10. Original hypotheses (need data this project does not have permission to use)</caption><thead><tr><th>ID</th><th>Hypothesis</th><th>Status</th></tr></thead><tbody>{orow}</tbody></table></div>
@@ -674,6 +735,9 @@ docker compose up -d                <span class="c"># Airflow, local only</span>
 python -m scripts.phase2_measures   <span class="c"># recomputes every value and cross-checks SQL against Python</span></pre>
 <h2 id="refs">References</h2>
 <ul class="refs">
+<li>Bennett, S. (2018, July 19). <i>Rowan Atkinson isn't dead</i>. Chortle. <a href="https://www.chortle.co.uk/punching-ups/2018/07/19/40516/rowan_atkinson_isnt_dead">https://www.chortle.co.uk/punching-ups/2018/07/19/40516/rowan_atkinson_isnt_dead</a></li>
+<li>Bennett, S. (2020, June 9). <i>Little Britain pulled over blackface</i>. Chortle. <a href="https://chortle.co.uk/news/2020/06/09/46279/little_britain_pulled_over_blackface">https://chortle.co.uk/news/2020/06/09/46279/little_britain_pulled_over_blackface</a></li>
+<li>Bennett, S. (2026, November 10). <i>BBC pulls Little Britain</i>. Chortle. <a href="https://www.chortle.co.uk/news/2026/11/10/62022/bbc_pulls_little_britain">https://www.chortle.co.uk/news/2026/11/10/62022/bbc_pulls_little_britain</a></li>
 <li>Hill, M. O. (1973). Diversity and evenness: A unifying notation and its consequences. <i>Ecology, 54</i>(2), 427–432. <a href="https://doi.org/10.2307/1934352">https://doi.org/10.2307/1934352</a></li>
 <li>Hoskins, C., &amp; Mirus, R. (1988). Reasons for the US dominance of the international trade in television programmes. <i>Media, Culture &amp; Society, 10</i>(4), 499–515. <a href="https://doi.org/10.1177/016344388010004006">https://doi.org/10.1177/016344388010004006</a></li>
 <li>Jost, L. (2006). Entropy and diversity. <i>Oikos, 113</i>(2), 363–375. <a href="https://doi.org/10.1111/j.2006.0030-1299.14714.x">https://doi.org/10.1111/j.2006.0030-1299.14714.x</a></li>
