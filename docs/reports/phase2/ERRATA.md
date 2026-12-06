@@ -1,0 +1,3 @@
+# Errata: Phase 2 report (6 December 2026)
+
+1. **Dialogue groups.** The report describes the comparison as 5 non-verbal against 9 *verbal* series. In the blind coding (`research/corpus/corpus_v1.csv`), three of those nine, *Blackadder*, *The Thin Blue Line* and *Not the Nine O'Clock News*, were coded **unsure**, not verbal. The comparison is therefore 5 coded non-verbal against 9 others (6 coded verbal, 3 coded unsure). The six series coded verbal alone show the same pattern: effective editions 2.2–4.8 and English over-representation 1.02–1.57. No number in the report changes; the wording "verbal (9)" should read "not coded non-verbal (9)". Found while building the website, 2026-12-06.
