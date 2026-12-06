@@ -248,3 +248,36 @@ footer.site .fine { font: 400 var(--t-xs) var(--f-mono); color: #B9AD8F; border-
   .stage-detail dl { grid-template-columns: 1fr; }
 }
 @media print { nav.main, .actions, footer.site { display: none; } body { background: #fff; } }
+
+/* ---------- engraved plates (v2 theme) ----------
+   Olive is a background only behind cream (5.7:1). Burgundy and mustard are text or
+   accent colours on cream; mustard is never text on cream (2.2:1). */
+.plate { position: relative; background: var(--olive); color: var(--cream);
+  box-shadow: 0 0 0 5px var(--cream), 0 0 0 6px var(--charcoal); margin: var(--s4) 6px var(--s5); }
+.plate::before { content: ""; position: absolute; inset: 9px; border: 1px solid rgba(244, 236, 216, .45); pointer-events: none; }
+.plate h1, .plate h1 span + span, .plate .lede, .plate .kicker, .plate .byline, .plate .hand { color: var(--cream); }
+.plate a { color: var(--cream); }
+.plate a:hover { color: var(--paper); text-decoration-thickness: 2px; }
+.plate :focus-visible { outline-color: var(--cream); }
+.plate .kicker { border-bottom: 1px solid var(--mustard); display: inline-block; padding-bottom: 3px; }
+.plate .historical { background: transparent; color: var(--cream); border-color: var(--cream); }
+header.plate { display: grid; grid-template-columns: 1fr minmax(180px, 300px); gap: var(--s5); align-items: end;
+  padding: var(--s5) var(--s6) 0; }
+header.plate .plate-text { padding-bottom: var(--s5); }
+header.plate h1 { margin-top: var(--s2); }
+header.plate .plate-art svg { display: block; width: 100%; height: auto; }
+.hero.plate { padding: var(--s6) var(--s6) 0; align-items: end; margin-top: var(--s5); }
+.hero.plate > div:first-child { padding-bottom: var(--s6); }
+.hero.plate .art svg { display: block; width: 100%; height: auto; }
+.hero.plate .note { margin: 0 0 var(--s3); }
+.hero.plate .btn { border-color: var(--cream); color: var(--cream); }
+.hero.plate .btn.primary { background: var(--cream); color: var(--olive); }
+.hero.plate .btn:hover { background: var(--charcoal); border-color: var(--charcoal); color: var(--paper); }
+.hero.plate h1 span + span { font-family: var(--f-head); }
+@media (max-width: 760px) {
+  header.plate { grid-template-columns: 1fr; padding: var(--s5) var(--s5) 0; }
+  header.plate .plate-art { max-width: 260px; justify-self: end; margin-top: calc(-1 * var(--s4)); }
+  .hero.plate { padding: var(--s5) var(--s5) 0; }
+  .hero.plate > div:first-child { padding-bottom: 0; }
+}
+.hero.plate .art { padding-bottom: var(--s5); } .hero.plate .note { margin: var(--s2) 0 0; }

@@ -33,7 +33,7 @@ sys.path.insert(0, str(ROOT))
 sys.stdout.reconfigure(encoding="utf-8")
 from compliance.decision import evaluate  # noqa: E402
 from compliance.registry import load_registry  # noqa: E402
-from scripts.site_illustrations import CABINET, HERO, STAMP  # noqa: E402
+from scripts.site_illustrations import CABINET, STAMP, engraved_hero, engraved_strip, vignette  # noqa: E402
 
 SITE = ROOT / "site"
 REPO = "https://github.com/NahianIbnat-2000/the-bean-effect"
@@ -155,6 +155,21 @@ def nav(current):
     return "".join(out)
 
 
+HEAD_RE = re.compile(r'(<p class="kicker">[^<]*</p><h1>.*?</h1>\s*(?:<p class="byline">.*?</p>\s*)?(?:<p><span class="historical">.*?</span></p>\s*)?(?:<p class="lede">.*?</p>)?)', re.S)
+
+
+def plate(filename, body):
+    """Set a page's kicker, title and lede on an engraved olive plate (the home hero has its own)."""
+    if filename == "index.html":
+        return body
+    m = HEAD_RE.search(body)
+    if not m:
+        return body
+    name = filename.split(".")[0]
+    art = vignette(name) or engraved_strip("p" + re.sub(r"\W", "", name))
+    return body[:m.start()] + f'<header class="plate"><div class="plate-text">{m.group(1)}</div><div class="plate-art">{art}</div></header>' + body[m.end():]
+
+
 def page(filename, title, body, ctx, scripts=""):
     built = ctx["built"]
     seen = {}
@@ -162,6 +177,7 @@ def page(filename, title, body, ctx, scripts=""):
         if t:
             seen.setdefault(t, l)
     attr = "".join(f"<li>{E(t)} <span class=mono>({E(l)})</span></li>" for t, l in seen.items())
+    body = plate(filename, body)
     doc = f"""<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)} · The Bean Effect</title>
@@ -234,14 +250,14 @@ def home(ctx):
     ]
     led = "".join(f'<div><span class="num">{v}</span><span class="what">{E(w)}</span><span class="ref">{E(r)}</span></div>' for v, w, r in ledger)
     body = f"""
-<section class="hero">
+<section class="hero plate">
   <div>
     <p class="kicker">Issue no. 1 · An investigation in data</p>
     <h1><span>Serious Data.</span><span>Silly Business.</span></h1>
     <p class="lede">Exploring the extraordinary global reach of an extraordinarily ordinary man through data engineering, multilingual analytics and computational research.</p>
     <div class="actions"><a class="btn primary" href="borders.html">Explore the Data</a><a class="btn" href="mission-control.html">Enter the Pipeline Room</a><a class="btn" href="research.html">Read the Research</a></div>
   </div>
-  <div class="art">{HERO}<p class="hand note">There appears to be a method to the madness.</p></div>
+  <div class="art">{engraved_hero()}<p class="hand note">There appears to be a method to the madness.</p></div>
 </section>
 
 <section class="section cols colrule" aria-labelledby="exp">
