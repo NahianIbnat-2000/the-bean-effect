@@ -1,0 +1,21 @@
+# Attributes for a batch of items (amendment 2): Wikipedia-only edition count,
+# animated / TV / season flags, Atkinson in cast, all genres, original language
+# of work (P364) and language (P407), and parent series (P179 part of the series, P361 part of).
+SELECT ?item (COUNT(DISTINCT ?wp) AS ?wpLinks)
+       (SAMPLE(?anim) AS ?animated) (SAMPLE(?atk) AS ?atkinson) (SAMPLE(?tv) AS ?isTv)
+       (SAMPLE(?season) AS ?isSeason)
+       (GROUP_CONCAT(DISTINCT STRAFTER(STR(?g), "entity/"); separator="|") AS ?allGenres)
+       (GROUP_CONCAT(DISTINCT STRAFTER(STR(?lang), "entity/"); separator="|") AS ?langs)
+       (GROUP_CONCAT(DISTINCT STRAFTER(STR(?parent), "entity/"); separator="|") AS ?parents)
+WHERE {
+  VALUES ?item { {{ITEMS}} }
+  OPTIONAL { ?wp schema:about ?item ; schema:isPartOf ?site . ?site wikibase:wikiGroup "wikipedia" . }
+  OPTIONAL { ?item wdt:P136 ?g . }
+  OPTIONAL { ?item wdt:P364|wdt:P407 ?lang . }
+  OPTIONAL { ?item wdt:P179|wdt:P361 ?parent . }
+  BIND(EXISTS { ?item wdt:P31/wdt:P279* ?ac . FILTER(?ac IN ({{ANIMATED}})) } AS ?anim)
+  BIND(EXISTS { ?item wdt:P161 wd:{{ATKINSON}} } AS ?atk)
+  BIND(EXISTS { ?item wdt:P31/wdt:P279* wd:{{TV_CLASS}} } AS ?tv)
+  BIND(EXISTS { ?item wdt:P31/wdt:P279* wd:{{SEASON_CLASS}} } AS ?season)
+}
+GROUP BY ?item

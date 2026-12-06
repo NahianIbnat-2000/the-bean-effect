@@ -41,6 +41,26 @@ def pageviews_url(project: str, article: str, start: date, end: date,
     return f"{PAGEVIEWS_BASE}/{project}/{access}/{agent}/{article_slug(article)}/{granularity}/{s}/{e}"
 
 
+AGGREGATE_BASE = "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate"
+
+
+def aggregate_url(project: str, start: date, end: date, access: str = "all-access", agent: str = "user") -> str:
+    """Edition-level monthly total pageviews (the platform baseline)."""
+    s = max(start, PAGEVIEWS_FIRST_DAY).strftime("%Y%m%d")
+    return f"{AGGREGATE_BASE}/{project}/{access}/{agent}/monthly/{s}/{end.strftime('%Y%m%d')}"
+
+
+def parse_aggregate(payload: bytes) -> list[dict]:
+    """[{project, period_start, access, agent, views}] from an aggregate response."""
+    out = []
+    for it in json.loads(payload).get("items", []):
+        ts = it["timestamp"]
+        out.append({"project": it["project"], "period_start": date(int(ts[:4]), int(ts[4:6]), int(ts[6:8])),
+                    "access": it["access"], "agent": it["agent"], "granularity": it["granularity"],
+                    "views": int(it["views"])})
+    return out
+
+
 def summary_url(lang: str, title: str) -> str:
     return f"https://{lang}.wikipedia.org/api/rest_v1/page/summary/{article_slug(title)}"
 

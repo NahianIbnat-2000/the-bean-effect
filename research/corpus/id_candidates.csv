@@ -1,0 +1,26 @@
+concept,purpose,qid,description,types,sitelinks,url,chosen,chosen_by
+Rowan Atkinson,stratum S1: cast member,Q23760,"English actor, comedian, and screenwriter (born 1955)",human,121,https://www.wikidata.org/wiki/Q23760,y,human
+United Kingdom,criterion 5: country of origin,Q145,island country in north-west Europe,country | island country | colonial power | sovereign state,396,https://www.wikidata.org/wiki/Q145,y,human
+United Kingdom,criterion 5: country of origin,Q225249,Wikimedia disambiguation page,Wikimedia disambiguation page,37,https://www.wikidata.org/wiki/Q225249,,
+United Kingdom,criterion 5: country of origin,Q108280869,1989 studio album by American Music Club,album,2,https://www.wikidata.org/wiki/Q108280869,,
+United Kingdom,criterion 5: country of origin,Q110577800,Manny Montes's single,song,1,https://www.wikidata.org/wiki/Q110577800,,
+United Kingdom,criterion 5: country of origin,Q96412324,,ship,1,https://www.wikidata.org/wiki/Q96412324,,
+United Kingdom,criterion 5: country of origin,Q3624286,fictional character from Hetalia: Axis Powers,manga character,1,https://www.wikidata.org/wiki/Q3624286,,
+United Kingdom,criterion 5: country of origin,Q7887906,album by Manny Montes,album,1,https://www.wikidata.org/wiki/Q7887906,,
+United Kingdom,criterion 5: country of origin,Q103922126,shipwreck off the Scottish coast,steamship | shipwreck,0,https://www.wikidata.org/wiki/Q103922126,,
+United Kingdom,criterion 5: country of origin,Q103971353,encyclopedia article,encyclopedia article,0,https://www.wikidata.org/wiki/Q103971353,,
+animated series,stratum S4: animated (class),Q581714,episodic form of series of animated works,type of animated work | type of series,32,https://www.wikidata.org/wiki/Q581714,y,human
+animated television series,stratum S4: animated (class),Q117467246,connected set of animated television program episodes under the same title,type of animated work,1,https://www.wikidata.org/wiki/Q117467246,y,human
+children's television,amendment 2: children's audience flag,Q18022096,television programming for children,genre,1,https://www.wikidata.org/wiki/Q18022096,y,auto_rule
+children's television series,amendment 2: children's audience flag,Q1273568,"television programs designed for, and marketed to children",television series genre,25,https://www.wikidata.org/wiki/Q1273568,y,auto_rule
+comedy,criterion 2: genre,Q40831,genre of art works intended to be humorous,literary genre | field of work,132,https://www.wikidata.org/wiki/Q40831,y,human
+comedy,criterion 2: genre,Q5151421,dramatic theatrical genre intended to make an audience laugh,theatrical genre,4,https://www.wikidata.org/wiki/Q5151421,,
+comedy television series,criterion 1/2: comedy series class,Q9335576,television series genre,television series genre,6,https://www.wikidata.org/wiki/Q9335576,y,human
+no linguistic content,amendment 2: non-verbal candidate signal (original language),Q22282939,special language code,communication | language identifier,2,https://www.wikidata.org/wiki/Q22282939,y,auto_rule
+no linguistic content,amendment 2: non-verbal candidate signal (original language),Q83700388,Wikidata internal entity,Wikidata internal entity,0,https://www.wikidata.org/wiki/Q83700388,,
+sitcom,criterion 2: genre,Q170238,genre of comedy,Wikimedia article covering multiple topics | broadcasting genre | comedic genre,81,https://www.wikidata.org/wiki/Q170238,y,human
+sketch comedy,criterion 2: genre,Q743934,series of short comedy scenes or vignettes,comedic genre | theatrical genre,14,https://www.wikidata.org/wiki/Q743934,y,human
+slapstick,criterion 2: genre (physical comedy),Q624771,style of comedy,comedic genre,43,https://www.wikidata.org/wiki/Q624771,y,human
+slapstick,criterion 2: genre (physical comedy),Q131994264,television genre,television genre,0,https://www.wikidata.org/wiki/Q131994264,y,human
+television series,criterion 1: unit type (class; subclasses included),Q5398426,connected set of television program episodes under the same title,type of television program | type of series,62,https://www.wikidata.org/wiki/Q5398426,y,human
+television series season,amendment 2: exclude season items,Q3464665,set of episodes produced for a television series,,15,https://www.wikidata.org/wiki/Q3464665,y,auto_rule

@@ -1,0 +1,6 @@
+# Every Wikipedia sitelink (edition and current title) for a batch of items.
+SELECT ?item ?site ?title WHERE {
+  VALUES ?item { {{ITEMS}} }
+  ?article schema:about ?item ; schema:isPartOf ?site ; schema:name ?title .
+  ?site wikibase:wikiGroup "wikipedia" .
+}

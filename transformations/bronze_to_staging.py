@@ -18,10 +18,11 @@ import polars as pl
 from compliance.decision import enforce
 from compliance.lineage import BronzeInput, write_lineage
 from compliance.registry import Registry
-from ingestion.wikimedia.connector import parse_langlinks, parse_pageviews, parse_summary
+from ingestion.wikimedia.connector import parse_aggregate, parse_langlinks, parse_pageviews, parse_summary
 
 PARSERS = {
     ("wikimedia_pageviews", "pageviews"): "pageviews",
+    ("wikimedia_pageviews", "aggregate"): "aggregate",
     ("wikipedia_rest", "summary"): "summary",
     ("wikipedia_rest", "langlinks"): "langlinks",
 }
@@ -34,6 +35,8 @@ def _rows(dataset: str, payload: bytes, meta: dict) -> list[dict]:
         return [{**base, "project": r.project, "lang": r.project.split(".")[0], "article": r.article,
                  "granularity": r.granularity, "period_start": r.period_start, "access": r.access,
                  "agent": r.agent, "views": r.views} for r in parse_pageviews(payload)]
+    if dataset == "aggregate":
+        return [{**base, **r, "lang": r["project"].split(".")[0]} for r in parse_aggregate(payload)]
     if dataset == "summary":
         s = parse_summary(payload)
         s.pop("description", None)  # free text; not needed downstream

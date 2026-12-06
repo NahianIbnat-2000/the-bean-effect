@@ -1,0 +1,19 @@
+seed_title,qid,provisional_label,first_broadcast,wikipedia_editions,animated,children,uk_origin,nonverbal_signal,c1_tv_series,c2_comedy_genre,c3_period,c4_coverage,c6_not_season_or_part,eligible,fail_reasons
+Red Dwarf,Q5902,provisional_verbal,1988-02-15,28,False,False,True,,True,True,True,True,True,True,
+Monty Python's Flying Circus,Q16401,provisional_verbal,1969-10-05,35,False,False,True,,True,True,False,True,True,False,first broadcast outside 1970-2015
+The Office (British TV series),Q23829,provisional_verbal,2001-07-09,41,False,False,True,,True,True,True,True,True,True,
+Blackadder,Q49019,provisional_verbal,1983-06-15,45,False,False,True,,True,True,True,True,True,True,
+Fawlty Towers,Q212731,provisional_verbal,1975-09-19,35,False,False,True,,True,True,True,True,True,True,
+Oggy and the Cockroaches,Q216843,provisional_nonverbal,1998-11-28,55,True,False,False,slapstick|seed,True,True,True,True,True,True,
+Shaun the Sheep,Q477959,provisional_nonverbal,2007-03-05,53,True,True,True,seed,True,True,True,True,True,True,
+Mr. Bean,Q484020,provisional_nonverbal,1990-01-01,81,False,False,True,no_linguistic_content|seed,True,True,True,True,True,True,
+Pingu,Q685225,provisional_nonverbal,1990-03-07,43,True,True,True,seed,True,True,True,True,True,True,
+Yes Minister,Q732383,provisional_verbal,1980-02-25,32,False,False,True,,True,True,True,True,True,True,
+Mr. Bean: The Animated Series,Q841367,provisional_nonverbal,2002-01-05,37,True,False,True,seed,True,True,True,True,True,True,
+Keeping Up Appearances,Q922616,provisional_verbal,1990-10-29,21,False,False,True,,True,True,True,True,True,True,
+Only Fools and Horses,Q1247858,provisional_verbal,1981-09-08,23,False,False,True,,True,True,True,True,True,True,
+Father Ted,Q1366945,provisional_verbal,1995-04-21,24,False,False,True,,True,True,True,True,True,True,
+Timmy Time,Q1460748,provisional_nonverbal,2009-04-06,23,True,True,True,seed,True,True,True,True,True,True,
+The Thin Blue Line (British TV series),Q1816205,provisional_verbal,1995-11-13,14,False,False,True,,True,True,True,True,True,True,
+Not the Nine O'Clock News,Q2044417,provisional_verbal,1979-10-16,10,False,False,True,,True,True,True,True,True,True,
+Larva (TV series),Q12593926,provisional_nonverbal,2011-03-26,24,True,True,False,seed,True,False,True,True,True,False,no chosen comedy genre

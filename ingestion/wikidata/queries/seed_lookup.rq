@@ -1,0 +1,13 @@
+# Seed titles -> items, without any eligibility filter, for the rule check.
+SELECT ?enTitle ?item ?itemLabel (MIN(?date) AS ?start)
+       (GROUP_CONCAT(DISTINCT STRAFTER(STR(?origin), "entity/"); separator="|") AS ?origins)
+WHERE {
+  VALUES ?enTitle { {{TITLES}} }
+  ?enArticle schema:name ?enTitle ; schema:isPartOf <https://en.wikipedia.org/> ; schema:about ?item .
+  OPTIONAL { ?item wdt:P580 ?d1 . }
+  OPTIONAL { ?item wdt:P577 ?d2 . }
+  BIND(COALESCE(?d1, ?d2) AS ?date)
+  OPTIONAL { ?item wdt:P495 ?origin . }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". ?item rdfs:label ?itemLabel . }
+}
+GROUP BY ?enTitle ?item ?itemLabel

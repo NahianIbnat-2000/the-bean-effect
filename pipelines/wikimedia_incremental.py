@@ -124,7 +124,9 @@ def run(data_root: Path, registry: Registry, connector: WikimediaConnector,
         save_checkpoint(data_root, cp)
     stats = {"checkpoint_entries_dropped": len(dropped), "targets": 0, "requests": 0, "skipped_up_to_date": 0, "rows": 0, "failed": 0, "not_found": 0}
     pol = registry.category("wikimedia_pageviews", "pageviews")
+    targets = list(targets)
     with record_run(data_root, "wikimedia_ingestion_dag", "fetch_pageviews_incremental", run_id) as rec:
+        rec["records_in"] = len(targets)
         for t in targets:
             stats["targets"] += 1
             k = f"{t.project}|{t.article}"
@@ -155,5 +157,9 @@ def run(data_root: Path, registry: Registry, connector: WikimediaConnector,
                      "checked_at": today.isoformat(), "rows_last_fetch": len(rows)}
             save_checkpoint(data_root, cp)
         rec["records_out"] = stats["rows"]
-    save_checkpoint(data_root, cp)
+        save_checkpoint(data_root, cp)  # progress kept, so a retry resumes
+        if stats["failed"]:
+            # Partial success must not look like success (Phase 2 review, 2026-12-05).
+            raise RuntimeError(f"{stats['failed']} of {stats['targets']} targets failed after retries; "
+                               f"{stats['requests'] - stats['failed']} succeeded and are saved. Retry resumes.")
     return stats

@@ -24,8 +24,13 @@ def wikimedia_ingestion():
     def ingest(**ctx):
         from pipelines.tasks import task_ingest_pageviews
         return task_ingest_pageviews(ctx["run_id"])
+    @task
+    def edition_totals(**ctx):
+        from pipelines.tasks import task_ingest_edition_totals
+        return task_ingest_edition_totals(ctx["run_id"])
     # chain: ingestion -> transform -> export, so no step is triggered by hand
-    ingest() >> TriggerDagRunOperator(task_id="trigger_transform", trigger_dag_id="transform_dag")
+    ingest() >> edition_totals() >> TriggerDagRunOperator(task_id="trigger_transform",
+                                                          trigger_dag_id="transform_dag")
 
 
 @dag(dag_id="transform_dag", schedule=None, start_date=datetime(2026, 12, 1), catchup=False, max_active_runs=1,

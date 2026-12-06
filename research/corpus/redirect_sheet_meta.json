@@ -1,0 +1,12 @@
+{
+  "seed": 935537359,
+  "min_views": 1000,
+  "review_share": 0.01,
+  "built_at": "2026-12-05T17:08:15.881458+00:00",
+  "counts": {
+    "auto_variant": 634,
+    "review": 46,
+    "auto_minor_excluded": 142
+  },
+  "wikidata_run_id": "rdnames_20261205T170812Z_088ff1"
+}

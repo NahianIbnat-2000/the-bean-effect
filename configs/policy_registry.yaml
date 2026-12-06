@@ -46,6 +46,28 @@ sources:
         deletion_procedure: none_required
         notes: "User-Agent header required. Data available from 2015-07-01."
 
+      aggregate:
+        licence: CC0-1.0
+        policy_url: https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html
+        policy_version: "access-policy as read 2026-12-02"
+        last_verified: 2026-12-06
+        permission_status: granted_by_licence
+        operations:
+          ingest: allow
+          internal_process: allow
+          temp_store: allow
+          retain: allow
+          aggregate: allow
+          derive_metric: allow
+          combine_cross_source: allow
+          public_export: allow
+          redistribute: allow
+        retention: {max_days: null, refresh_days: null}
+        attribution: {required: false, text: "Pageview data: Wikimedia Foundation, CC0 1.0"}
+        approval_dependencies: []
+        deletion_procedure: none_required
+        notes: "Edition-level monthly totals (pageviews/aggregate), user agent, all access. Same API and policy as per-article pageviews. Used as the platform baseline."
+
   wikipedia_rest:
     data_categories:
       summary:
@@ -82,6 +104,19 @@ sources:
         attribution: {required: true, text: "Language links from Wikipedia, CC BY-SA 4.0"}
         approval_dependencies: []
         deletion_procedure: none_required
+      redirects:
+        licence: CC-BY-SA-4.0
+        policy_url: https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
+        policy_version: "NOT YET REVIEWED"
+        last_verified: null
+        permission_status: pending_review
+        operations: {ingest: allow, internal_process: allow, temp_store: allow, retain: allow,
+                     aggregate: allow, derive_metric: allow, combine_cross_source: allow,
+                     public_export: require_review, redistribute: require_review}
+        retention: {max_days: null, refresh_days: null}
+        attribution: {required: true, text: "Redirect titles from Wikipedia, CC BY-SA 4.0"}
+        approval_dependencies: []
+        deletion_procedure: none_required
 
   wikidata:
     data_categories:
@@ -99,6 +134,19 @@ sources:
         approval_dependencies: []
         deletion_procedure: none_required
         notes: "SPARQL queries have a 60 s limit; WDQS backend migration in 2026-27."
+      query_results:
+        licence: CC0-1.0
+        policy_url: https://www.wikidata.org/wiki/Wikidata:Data_access
+        policy_version: "Data access page as read 2026-12-02"
+        last_verified: 2026-12-02
+        permission_status: granted_by_licence
+        operations: {ingest: allow, internal_process: allow, temp_store: allow, retain: allow,
+                     aggregate: allow, derive_metric: allow, combine_cross_source: allow,
+                     public_export: allow, redistribute: allow}
+        retention: {max_days: null, refresh_days: null}
+        attribution: {required: false, text: "Structured data: Wikidata, CC0"}
+        approval_dependencies: []
+        deletion_procedure: none_required
 
   tvmaze:
     data_categories:

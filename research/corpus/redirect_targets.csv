@@ -1,0 +1,938 @@
+qid,title,cell,project,target_article,redirect,section_redirect,redirect_class,included
+Q484020,Mr. Bean (1990),S1_atkinson,am.wikipedia,ሚስተር ቢን,ሚስተር በኧን,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,ar.wikipedia,مستر بين,مستر بن,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,ar.wikipedia,مستر بين,السيد بين,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,ar.wikipedia,مستر بين,Mr. Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,ar.wikipedia,مستر بين,سيد بين,False,name_variant_near,True
+Q5902,Red Dwarf (1988),V_adult_uk,ar.wikipedia,ريد دوارف,Red Dwarf,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,ar.wikipedia,زينغو ورينغو,Pat & Mat,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,ar.wikipedia,زينغو ورينغو,زينغو و رينغو,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,ar.wikipedia,الخروف شون,شون ذا شيب,False,same_work,True
+Q685225,Pingu (1990),NV_children,ar.wikipedia,بينغو (مسلسل),بينجو,False,name_variant_exact,True
+Q685225,Pingu (1990),NV_children,ar.wikipedia,بينغو (مسلسل),مسلسل بينجو,False,name_variant_exact,True
+Q685225,Pingu (1990),NV_children,ar.wikipedia,بينغو (مسلسل),بينغو (مسلسل أطفال),False,name_variant_exact,True
+Q685225,Pingu (1990),NV_children,ar.wikipedia,بينغو (مسلسل),Pingu,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,ar.wikipedia,يس منستر,Yes Minister,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,ary.wikipedia,پات و مات,بات و مات,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,ary.wikipedia,مستر بين,مستر بين (1990),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,arz.wikipedia,ذا اوفيس (مسلسل تيليڤيزيون بريطانى),ذا اوفيس (مسلسل تليفزيون بريطانى),False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,az.wikipedia,"Mister Bin (teleserial, 1990)",Mr.Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,az.wikipedia,"Mister Bin (teleserial, 1990)",Mister Bin (teleserial),False,name_variant_exact,True
+Q637033,Little Britain (2003),V_adult_uk,az.wikipedia,"Kiçik Britaniya (teleserial, 2003)",Kiçik Britaniya,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,bg.wikipedia,Черното влечуго,Черното Влечуго,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,bg.wikipedia,Черното влечуго,Злостър,False,unreviewed_minor,False
+Q425628,'Allo 'Allo! (1982),V_adult_uk,bg.wikipedia,"Ало, ало!",Ало 'ало!,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,bn.wikipedia,ফল্টি টাওয়ার্স,Fawlty Towers,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,bn.wikipedia,ফল্টি টাওয়ার্স,Fawlty towers,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,bn.wikipedia,ফল্টি টাওয়ার্স,Faulty Towers,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,bn.wikipedia,ফল্টি টাওয়ার্স,Polly Sherman,False,unreviewed_minor,False
+Q212731,Fawlty Towers (1975),V_adult_uk,bn.wikipedia,ফল্টি টাওয়ার্স,Flowery Twats,False,unreviewed_minor,False
+Q212731,Fawlty Towers (1975),V_adult_uk,bn.wikipedia,ফল্টি টাওয়ার্স,Audrey (Fawlty Towers),False,unreviewed_minor,False
+Q212731,Fawlty Towers (1975),V_adult_uk,bn.wikipedia,ফল্টি টাওয়ার্স,Fawlty Towers Episode 13,False,unreviewed_minor,False
+Q212731,Fawlty Towers (1975),V_adult_uk,bn.wikipedia,ফল্টি টাওয়ার্স,Fawlty Towers (hotel),False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,bn.wikipedia,ফল্টি টাওয়ার্স,Polly Shearman,False,unreviewed_minor,False
+Q212731,Fawlty Towers (1975),V_adult_uk,bn.wikipedia,ফল্টি টাওয়ার্স,Dr. Abbott,False,unreviewed_minor,False
+Q212731,Fawlty Towers (1975),V_adult_uk,bn.wikipedia,ফল্টি টাওয়ার্স,Fawlty,False,unreviewed_minor,False
+Q484020,Mr. Bean (1990),S1_atkinson,bn.wikipedia,মিস্টার বিন,Mr. Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,bn.wikipedia,মিস্টার বিন,Mr Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,bn.wikipedia,মিস্টার বিন,Mister Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,bn.wikipedia,মিস্টার বিন,Teddy (Mr. Bean),False,unreviewed_minor,False
+Q484020,Mr. Bean (1990),S1_atkinson,bn.wikipedia,মিস্টার বিন,Mr Beans,False,name_variant_near,True
+Q484020,Mr. Bean (1990),S1_atkinson,bn.wikipedia,মিস্টার বিন,Mr bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,bn.wikipedia,মিস্টার বিন,Mr.Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,bn.wikipedia,মিস্টার বিন,Mr bean (character),False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,bn.wikipedia,মিস্টার বিন,Mr+Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,bn.wikipedia,মিস্টার বিন,Rowan Bean,False,unreviewed_minor,False
+Q484020,Mr. Bean (1990),S1_atkinson,bn.wikipedia,মিস্টার বিন,Ecce homo qui est faba,False,unreviewed_minor,False
+Q49019,Blackadder (1983),S1_atkinson,bs.wikipedia,Crna Guja,Blackadder,False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,bs.wikipedia,U uredu (UK),The Office (UK),False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,ca.wikipedia,Mr. Bean,Mr bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,ca.wikipedia,Mr. Bean,Mr.Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,ca.wikipedia,Mr. Bean,Mister Bean,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,ca.wikipedia,L'escurçó negre,Blackadder,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,ca.wikipedia,L'escurçó negre,Escurçó Negre,False,name_variant_near,True
+Q49019,Blackadder (1983),S1_atkinson,ca.wikipedia,L'escurçó negre,L'Escurçó negre,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,ca.wikipedia,L'escurçó negre,L’Escurçó Negre,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,ca.wikipedia,L'escurçó negre,Escurçó negre,False,name_variant_near,True
+Q49019,Blackadder (1983),S1_atkinson,ca.wikipedia,L'escurçó negre,L'Escurçó Negre,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,ca.wikipedia,"Sí, ministre","Sí, primer ministre",False,name_variant_near,True
+Q732383,Yes Minister (1980),V_adult_uk,ca.wikipedia,"Sí, ministre",Sí (ministre),False,unreviewed_minor,False
+Q732383,Yes Minister (1980),V_adult_uk,ca.wikipedia,"Sí, ministre",Yes Minister,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,ca.wikipedia,"Sí, ministre","Yes, Prime Minister",False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,ca.wikipedia,Hotel Fawlty,Fawlty Towers,False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,ca.wikipedia,El nan roig,El Nan Roig,False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,ca.wikipedia,El nan roig,Red Dwarf,False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,ca.wikipedia,The Office (sèrie de televisió de 2001),The Office (sèrie britànica),False,name_variant_exact,True
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,ca.wikipedia,Not the Nine O'Clock News,Not the Nine O'clock News,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,ca.wikipedia,El xai Shaun,Shaun the Sheep,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,ca.wikipedia,El xai Shaun,El Xai Shaun,False,name_variant_exact,True
+Q1460748,Timmy Time (2009),NV_children,ca.wikipedia,L'hora del Timmy,Llista d'episodis de L'hora del Timmy,True,section,False
+Q477959,Shaun the Sheep (2007),NV_children,ckb.wikipedia,شۆنی مەڕ,شوانی مه‌ڕه‌کان,False,unreviewed_minor,False
+Q477959,Shaun the Sheep (2007),NV_children,ckb.wikipedia,شۆنی مەڕ,شوانی مه‌ڕه‌كان,False,unreviewed_minor,False
+Q477959,Shaun the Sheep (2007),NV_children,ckb.wikipedia,شۆنی مەڕ,شوانی مەڕەكان,False,unreviewed_minor,False
+Q477959,Shaun the Sheep (2007),NV_children,ckb.wikipedia,شۆنی مەڕ,شاونی مەڕەکان,False,unreviewed_minor,False
+Q477959,Shaun the Sheep (2007),NV_children,ckb.wikipedia,شۆنی مەڕ,شاونی مەڕ,False,unreviewed_minor,False
+Q5902,Red Dwarf (1988),V_adult_uk,cs.wikipedia,Červený trpaslík (seriál),Red Dwarf,False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,cs.wikipedia,Červený trpaslík (seriál),Osvícení (hololoď),True,section,False
+Q5902,Red Dwarf (1988),V_adult_uk,cs.wikipedia,Červený trpaslík (seriál),Osvícení (Hololoď),True,section,False
+Q590132,Pat & Mat (1982),NV_adult,cs.wikipedia,Pat a Mat,A je to...,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,cs.wikipedia,Pat a Mat,A je to!,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,cs.wikipedia,Pat a Mat,A je to,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,cs.wikipedia,Pat a Mat,...A je to!,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,cs.wikipedia,Pat a Mat,...a je to!,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,cs.wikipedia,Pat a Mat,Pat & Mat,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,cs.wikipedia,Pat a Mat,Pat&Mat,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,cs.wikipedia,Pat a Mat,Kuťáci,False,unreviewed_minor,False
+Q590132,Pat & Mat (1982),NV_adult,cs.wikipedia,Pat a Mat,Pat a Mat se vrací,False,unreviewed_minor,False
+Q590132,Pat & Mat (1982),NV_adult,cs.wikipedia,Pat a Mat,Pat a Mat se vracejí,False,unreviewed_minor,False
+Q590132,Pat & Mat (1982),NV_adult,cs.wikipedia,Pat a Mat,Pat a Mat na venkově,False,unreviewed_minor,False
+Q590132,Pat & Mat (1982),NV_adult,cs.wikipedia,Pat a Mat,Patmat film,False,unreviewed_minor,False
+Q590132,Pat & Mat (1982),NV_adult,cs.wikipedia,Pat a Mat,PatMat Film,False,unreviewed_minor,False
+Q590132,Pat & Mat (1982),NV_adult,cs.wikipedia,Pat a Mat,PatMat film,False,unreviewed_minor,False
+Q425628,'Allo 'Allo! (1982),V_adult_uk,cs.wikipedia,"Haló, haló!","Haló, haló",False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,cs.wikipedia,"Haló, haló!",'Allo 'Allo!,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,cs.wikipedia,"Haló, haló!","'Allo, 'Allo",False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,cs.wikipedia,Hotýlek,Fawlty Towers,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,cs.wikipedia,"Jistě, pane ministře","Jistě, pane premiére",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,cs.wikipedia,"Jistě, pane ministře",Yes Minister,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,cs.wikipedia,"Jistě, pane ministře",Jistě pane ministře,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,cs.wikipedia,"Jistě, pane ministře",Jistě pane premiére,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,cs.wikipedia,"Jistě, pane ministře","Yes, Prime Minister",False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,cs.wikipedia,Černá zmije,Blackadder,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,cs.wikipedia,Mr. Bean,Mister Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,cs.wikipedia,Mr. Bean,Mr Bean,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,cs.wikipedia,Ovečka Shaun,Shaun the Sheep,False,name_variant_exact,True
+Q637033,Little Britain (2003),V_adult_uk,cs.wikipedia,Malá Velká Británie,Seznam postav seriálu Malá Velká Británie,False,subtopic,False
+Q637033,Little Britain (2003),V_adult_uk,cs.wikipedia,Malá Velká Británie,Little Britain,False,name_variant_exact,True
+Q1460748,Timmy Time (2009),NV_children,cs.wikipedia,Kamarád Timmy,Timmy Time,False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,cs.wikipedia,Kancl (britský seriál),The Office (britský seriál),False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,cy.wikipedia,Fawlty Towers,Faulty Towers,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,da.wikipedia,Halløj på badehotellet,Fawlty Towers,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,da.wikipedia,Halløj på badehotellet,Halløj på Badehotellet,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,da.wikipedia,Halløj på badehotellet,Polly (fiktiv figur),False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,da.wikipedia,Halløj på badehotellet,Polly (fra fawlty towers),False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,da.wikipedia,Red Dwarf,Langt ude,False,unreviewed_minor,False
+Q425628,'Allo 'Allo! (1982),V_adult_uk,da.wikipedia,'Allo 'Allo!,'Allo 'Allo,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,da.wikipedia,Blackadder,Den Sorte Snog,False,unreviewed_minor,False
+Q49019,Blackadder (1983),S1_atkinson,da.wikipedia,Blackadder,Den sorte snog,False,unreviewed_minor,False
+Q49019,Blackadder (1983),S1_atkinson,da.wikipedia,Blackadder,The Black Adder,False,name_variant_near,True
+Q477959,Shaun the Sheep (2007),NV_children,da.wikipedia,Frode Får,Shaun the Sheep,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,da.wikipedia,Frode Får,F for får,False,unreviewed_minor,False
+Q477959,Shaun the Sheep (2007),NV_children,da.wikipedia,Frode Får,F for Får,False,unreviewed_minor,False
+Q1460748,Timmy Time (2009),NV_children,da.wikipedia,Timmy-tid,Timmy Time,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,da.wikipedia,Mr. Bean (tv-serie),Mr. Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,da.wikipedia,Mr. Bean (tv-serie),"Merry Christmas, Mr. Bean",False,unreviewed_minor,False
+Q484020,Mr. Bean (1990),S1_atkinson,da.wikipedia,Mr. Bean (tv-serie),Mr Beans julespecial,False,unreviewed_minor,False
+Q732383,Yes Minister (1980),V_adult_uk,da.wikipedia,"Javel, hr. minister",Yes Minister,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,da.wikipedia,"Javel, hr. minister","Yes, Prime Minister",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,da.wikipedia,"Javel, hr. minister","Javel, hr. statsminister",False,name_variant_near,True
+Q49019,Blackadder (1983),S1_atkinson,de.wikipedia,Blackadder,Black Adder,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,de.wikipedia,Blackadder,Baldrick,False,unreviewed_minor,False
+Q212731,Fawlty Towers (1975),V_adult_uk,de.wikipedia,Fawlty Towers,Fawlty towers,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,de.wikipedia,Fawlty Towers,Fawltys Hotel,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,de.wikipedia,Fawlty Towers,Ein verrücktes Hotel,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,de.wikipedia,Fawlty Towers,Das verrückte Hotel - Fawlty Towers,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,de.wikipedia,Fawlty Towers,Das verrückte Hotel – Fawlty Towers,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,de.wikipedia,Yes Minister,"Yes, Prime Minister",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,de.wikipedia,Yes Minister,Yes Prime Minister,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,de.wikipedia,Yes Minister,"Yes, Minister",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,de.wikipedia,Yes Minister,Humphrey Appleby,False,unreviewed_minor,False
+Q732383,Yes Minister (1980),V_adult_uk,de.wikipedia,Yes Minister,Bernard Woolley,False,unreviewed_minor,False
+Q590132,Pat & Mat (1982),NV_adult,de.wikipedia,Pat und Mat,Pat & Mat,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,de.wikipedia,Pat und Mat,...und fertig!,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,de.wikipedia,’Allo ’Allo!,'Allo 'Allo!,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,de.wikipedia,’Allo ’Allo!,Allo Allo,False,name_variant_exact,True
+Q637033,Little Britain (2003),V_adult_uk,de.wikipedia,Little Britain,Daffyd Thomas,True,section,False
+Q637033,Little Britain (2003),V_adult_uk,de.wikipedia,Little Britain,Little Britain USA,True,section,False
+Q637033,Little Britain (2003),V_adult_uk,de.wikipedia,Little Britain,Computer sagt nein,True,section,False
+Q477959,Shaun the Sheep (2007),NV_children,de.wikipedia,Shaun das Schaf,"Shaun, das Schaf",False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,de.wikipedia,Shaun das Schaf,Shaun the Sheep,False,name_variant_exact,True
+Q1460748,Timmy Time (2009),NV_children,de.wikipedia,Timmy das Schäfchen,Timmy Time,False,name_variant_exact,True
+Q1460748,Timmy Time (2009),NV_children,de.wikipedia,Timmy das Schäfchen,Zeit für Timmy,False,unreviewed_minor,False
+Q1816205,The Thin Blue Line (1995),S1_atkinson,de.wikipedia,Inspektor Fowler – Härter als die Polizei erlaubt,Inspektor Fowler - Härter als die Polizei erlaubt,False,name_variant_exact,True
+Q1816205,The Thin Blue Line (1995),S1_atkinson,de.wikipedia,Inspektor Fowler – Härter als die Polizei erlaubt,Inspektor Fowler,False,same_work,True
+Q484020,Mr. Bean (1990),S1_atkinson,el.wikipedia,Mr. Bean,Mr Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,el.wikipedia,Mr. Bean,Μίστερ Μπην,False,name_variant_exact,True
+Q1460748,Timmy Time (2009),NV_children,el.wikipedia,Timmy Time,Timmy time,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,en.wikipedia,Blackadder,Mr. Blackadder,False,name_variant_near,True
+Q49019,Blackadder (1983),S1_atkinson,en.wikipedia,Blackadder,Castle Blackadder,False,unreviewed_minor,False
+Q49019,Blackadder (1983),S1_atkinson,en.wikipedia,Blackadder,Blackadder Family Tree,False,unreviewed_minor,False
+Q49019,Blackadder (1983),S1_atkinson,en.wikipedia,Blackadder,Sir Blackadder,False,name_variant_near,True
+Q49019,Blackadder (1983),S1_atkinson,en.wikipedia,Blackadder,Blackaddder,False,name_variant_near,True
+Q49019,Blackadder (1983),S1_atkinson,en.wikipedia,Blackadder,Baldrick's trousers,False,unreviewed_minor,False
+Q49019,Blackadder (1983),S1_atkinson,en.wikipedia,Blackadder,BlackAdder,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,en.wikipedia,Blackadder,The Blackadder Five,False,unreviewed_minor,False
+Q49019,Blackadder (1983),S1_atkinson,en.wikipedia,Blackadder,Cheesemingham Waynesmilly,False,unreviewed_minor,False
+Q49019,Blackadder (1983),S1_atkinson,en.wikipedia,Blackadder,Batadder,False,unreviewed_minor,False
+Q49019,Blackadder (1983),S1_atkinson,en.wikipedia,Blackadder,Blackadder in Charge,False,unreviewed_minor,False
+Q49019,Blackadder (1983),S1_atkinson,en.wikipedia,Blackadder,Slackbladder,False,unreviewed_minor,False
+Q49019,Blackadder (1983),S1_atkinson,en.wikipedia,Blackadder,Staradder,False,unreviewed_minor,False
+Q49019,Blackadder (1983),S1_atkinson,en.wikipedia,Blackadder,Blackadder Hall,False,in_universe,False
+Q49019,Blackadder (1983),S1_atkinson,en.wikipedia,Blackadder,Blackadder In Charge,False,unreviewed_minor,False
+Q49019,Blackadder (1983),S1_atkinson,en.wikipedia,Blackadder,Blackadder (TV show),False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Gourmet Night,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Fawlty towers,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Faulty Towers,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,A Touch of Class (Fawlty Towers),True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,The Builders,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,The Wedding Party (Fawlty Towers),True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Communication Problems,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Major Gowen,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Miss Tibbs and Miss Gatsby,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,List of Fawlty Towers episodes,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,The Psychiatrist (Fawlty Towers),True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,The Anniversary (Fawlty Towers),True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Basil the Rat,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Basil the rat,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Fawlty Towers episode guide,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,The Kipper and the Corpse,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,The kipper and the corpse,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Kipper and the corpse,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Flowery Twats,False,in_universe,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Audrey (Fawlty Towers),True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Fawlty Towers Episode 13,False,unreviewed_minor,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Woodburn Grange Country Club,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Fawlty Towers (hotel),False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,List of Fawlty Towers cast members,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Miss Abitha Tibbs,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Miss Ursula Gatsby,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Dr. Abbott,False,unreviewed_minor,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Miss Tibbs & Miss Gatsby,False,character,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Miss Gatsby and Miss Tibbs,False,character,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Fawlty,False,unsure,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Wooburn Grange Country Club,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Terry the Chef,False,unreviewed_minor,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Fawlty towers episodes,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Mrs Richards,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Lord Melbury,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Fawlty Towers series 2,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Fawlty Towers series 1,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,en.wikipedia,Fawlty Towers,Fawlty Towers season 2,True,section,False
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,30001st Century,False,unreviewed_minor,False
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Silicon Heaven,False,in_universe,False
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Jupiter Mining Corporation,False,in_universe,False
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Red Dwarf (television),False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Hol Rock,False,unreviewed_minor,False
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Red Dwarf (television show),False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Red dwarf tv,False,name_variant_near,True
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Groovy Funky Channel 27,False,unreviewed_minor,False
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Prelude to Nanarchy,True,section,False
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Prelude To Nanarchy,True,section,False
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Computer senility (Red Dwarf),False,in_universe,False
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Red Dwarf USA,True,section,False
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Red dwarf (TV series),False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Red Dwarf (science fiction series),False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Red Dwarf (TV Series),False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Prelude to nanarchy,True,section,False
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Red dwarf: the movie,True,section,False
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Red Dwarf (TV series),False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,The Red Dwarf,False,unreviewed_minor,False
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Red Dwarf Movie,True,section,False
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Lunar City 7,False,unreviewed_minor,False
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Red Dwarf (series),False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Red Dwarf (TV),False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Mugs Murphy,False,unreviewed_minor,False
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Dwarfer,False,unreviewed_minor,False
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Jozxyqk,False,unreviewed_minor,False
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Red Dwarf (sitcom),False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Class M Red Dwarf,False,unreviewed_minor,False
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Red Dwarf (show),False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,en.wikipedia,Yes Minister,"Yes, Prime Minister",False,other_work,False
+Q732383,Yes Minister (1980),V_adult_uk,en.wikipedia,Yes Minister,Yes Prime Minister,False,other_work,False
+Q732383,Yes Minister (1980),V_adult_uk,en.wikipedia,Yes Minister,"Yes, (Prime) Minister",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,en.wikipedia,Yes Minister,Yes minsiter,False,name_variant_near,True
+Q732383,Yes Minister (1980),V_adult_uk,en.wikipedia,Yes Minister,Minister for Administrative Affairs,False,unreviewed_minor,False
+Q732383,Yes Minister (1980),V_adult_uk,en.wikipedia,Yes Minister,"Yes, Minister",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,en.wikipedia,Yes Minister,Frank Gordon (Yes Minister character),False,character,False
+Q732383,Yes Minister (1980),V_adult_uk,en.wikipedia,Yes Minister,Dorothy Wainwright,True,section,False
+Q732383,Yes Minister (1980),V_adult_uk,en.wikipedia,Yes Minister,Sir Frank Gordon,False,character,False
+Q732383,Yes Minister (1980),V_adult_uk,en.wikipedia,Yes Minister,Arnold Robinson (character),True,section,False
+Q732383,Yes Minister (1980),V_adult_uk,en.wikipedia,Yes Minister,Sir Arnold Robinson,True,section,False
+Q732383,Yes Minister (1980),V_adult_uk,en.wikipedia,Yes Minister,Annie Hacker,False,character,False
+Q732383,Yes Minister (1980),V_adult_uk,en.wikipedia,Yes Minister,Yes minister,False,same_work,True
+Q732383,Yes Minister (1980),V_adult_uk,en.wikipedia,Yes Minister,Department of administrative affairs,False,unreviewed_minor,False
+Q732383,Yes Minister (1980),V_adult_uk,en.wikipedia,Yes Minister,"Yes, Minister!",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,en.wikipedia,Yes Minister,"Yes, Prime Minister!",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,en.wikipedia,Yes Minister,Department for Administrative Affairs,False,unreviewed_minor,False
+Q732383,Yes Minister (1980),V_adult_uk,en.wikipedia,Yes Minister,Claire Sutton (Yes Prime Minister),True,section,False
+Q732383,Yes Minister (1980),V_adult_uk,en.wikipedia,Yes Minister,Ministry of Administrative Affairs,False,unreviewed_minor,False
+Q484020,Mr. Bean (1990),S1_atkinson,en.wikipedia,Mr. Bean,Mr Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,en.wikipedia,Mr. Bean,Mister Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,en.wikipedia,Mr. Bean,Teddy (Mr. Bean),True,section,False
+Q484020,Mr. Bean (1990),S1_atkinson,en.wikipedia,Mr. Bean,Mr Beans,False,name_variant_near,True
+Q484020,Mr. Bean (1990),S1_atkinson,en.wikipedia,Mr. Bean,Mr bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,en.wikipedia,Mr. Bean,Mr.Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,en.wikipedia,Mr. Bean,Mr+Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,en.wikipedia,Mr. Bean,Rowan Bean,False,unsure,False
+Q484020,Mr. Bean (1990),S1_atkinson,en.wikipedia,Mr. Bean,Ecce homo qui est faba,True,section,False
+Q484020,Mr. Bean (1990),S1_atkinson,en.wikipedia,Mr. Bean,Mr. Bean Character,False,unreviewed_minor,False
+Q484020,Mr. Bean (1990),S1_atkinson,en.wikipedia,Mr. Bean,Mr. Bean (TV series),False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,en.wikipedia,Mr. Bean,Irma Gobb,True,section,False
+Q484020,Mr. Bean (1990),S1_atkinson,en.wikipedia,Mr. Bean,Teddy (Mr. Bean character),True,section,False
+Q484020,Mr. Bean (1990),S1_atkinson,en.wikipedia,Mr. Bean,Mrbean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,en.wikipedia,Mr. Bean,Mr. Bean: Live Action Series,False,unreviewed_minor,False
+Q484020,Mr. Bean (1990),S1_atkinson,en.wikipedia,Mr. Bean,MrBean,False,name_variant_exact,True
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,en.wikipedia,Not the Nine O'Clock News,Not The Nine O Clock News,False,name_variant_exact,True
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,en.wikipedia,Not the Nine O'Clock News,Not the Nine O'clock News,False,name_variant_exact,True
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,en.wikipedia,Not the Nine O'Clock News,Not! The Nine O'Clock News,False,name_variant_exact,True
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,en.wikipedia,Not the Nine O'Clock News,Not The Nine O'clock News,False,name_variant_exact,True
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,en.wikipedia,Not the Nine O'Clock News,Not The Nine O'Clock News,False,same_work,True
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,en.wikipedia,Not the Nine O'Clock News,Cut off their goolies,False,unreviewed_minor,False
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,en.wikipedia,Not the Nine O'Clock News,Not The Nine o'Clock News,False,name_variant_exact,True
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,en.wikipedia,Not the Nine O'Clock News,Not the Nine O' Clock News,False,name_variant_exact,True
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,en.wikipedia,Not the Nine O'Clock News,Not The 9 O'Clock News,False,name_variant_exact,True
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,en.wikipedia,Not the Nine O'Clock News,Ntnocn,False,unreviewed_minor,False
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,en.wikipedia,Not the Nine O'Clock News,Nt9ocn,False,unreviewed_minor,False
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,en.wikipedia,Not the Nine O'Clock News,Nt90cn,False,unreviewed_minor,False
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,en.wikipedia,Not the Nine O'Clock News,Not the 9 O'Clock News,False,name_variant_exact,True
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,en.wikipedia,Not the Nine O'Clock News,Wild? I was absolutely livid!,False,unreviewed_minor,False
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,en.wikipedia,Not the Nine O'Clock News,Not 1982,False,unreviewed_minor,False
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,en.wikipedia,Not the Nine O'Clock News,Not 1983,False,unreviewed_minor,False
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,Allo Allo,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,'Allo 'Allo,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,'allo 'allo,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,Allo allo,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,‘Allo ‘Allo!,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,"'Allo, 'Allo",False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,Allo! Allo!,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,'Allo 'allo,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,The Fallen Madonna,True,section,False
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,The Fallen Madonna with the Big Boobies,True,section,False
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,Fallen Madonna,True,section,False
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,Fallen Madonna With The Big Boobies,True,section,False
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,The Fallen Madonna With The Big Boobies,True,section,False
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,Fallen Madonna with the Big Boobies,True,section,False
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,"Allo, Allo",False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,Allo 'Allo!,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,"'allo, 'allo",False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,’Allo ’Allo!,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,’Allo ’Allo,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,Allo Allo!,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,Café René,False,in_universe,False
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,Cafe Rene,False,unreviewed_minor,False
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,Van klomp,True,section,False
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,The Cracked Vase with the Big Daisies,False,in_universe,False
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,"Allô, Allô (TV series)",False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,"'Allo, 'Allo!",False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,'Allo 'Allo (theme song),True,section,False
+Q425628,'Allo 'Allo! (1982),V_adult_uk,en.wikipedia,'Allo 'Allo!,'Allo 'Allo (David Croft and Roy Moore song),True,section,False
+Q685225,Pingu (1990),NV_children,en.wikipedia,Pingu,Silvio Mazzola,False,person,False
+Q685225,Pingu (1990),NV_children,en.wikipedia,Pingu,Pengu,False,same_work,True
+Q685225,Pingu (1990),NV_children,en.wikipedia,Pingu,Pingu episodes removed from rotation,False,unreviewed_minor,False
+Q685225,Pingu (1990),NV_children,en.wikipedia,Pingu,Trickfilmstudio,False,organisation,False
+Q685225,Pingu (1990),NV_children,en.wikipedia,Pingu,Pingu J. Penguin,False,unreviewed_minor,False
+Q685225,Pingu (1990),NV_children,en.wikipedia,Pingu,The Pingu Show,False,other_work,False
+Q685225,Pingu (1990),NV_children,en.wikipedia,Pingu,Pingu Holdings,False,unreviewed_minor,False
+Q685225,Pingu (1990),NV_children,en.wikipedia,Pingu,Pingu (TV show),False,name_variant_exact,True
+Q685225,Pingu (1990),NV_children,en.wikipedia,Pingu,Noot Noot!,False,unreviewed_minor,False
+Q685225,Pingu (1990),NV_children,en.wikipedia,Pingu,Noot noot,False,in_universe,False
+Q685225,Pingu (1990),NV_children,en.wikipedia,Pingu,Pingu (character),True,section,False
+Q685225,Pingu (1990),NV_children,en.wikipedia,Pingu,Erika Brueggemann,True,section,False
+Q685225,Pingu (1990),NV_children,en.wikipedia,Pingu,Erika Brüggemann,True,section,False
+Q685225,Pingu (1990),NV_children,en.wikipedia,Pingu,Pingo (character),True,section,False
+Q685225,Pingu (1990),NV_children,en.wikipedia,Pingu,Pingeu,False,unreviewed_minor,False
+Q685225,Pingu (1990),NV_children,en.wikipedia,Pingu,Pingu (TV series),False,name_variant_exact,True
+Q637033,Little Britain (2003),V_adult_uk,en.wikipedia,Little Britain (TV series),Little Britain locations,False,subtopic,False
+Q637033,Little Britain (2003),V_adult_uk,en.wikipedia,Little Britain (TV series),Little Britain Locations,False,unreviewed_minor,False
+Q637033,Little Britain (2003),V_adult_uk,en.wikipedia,Little Britain (TV series),No but yeah but no,False,unreviewed_minor,False
+Q637033,Little Britain (2003),V_adult_uk,en.wikipedia,Little Britain (TV series),Little Britain (tv show),False,name_variant_exact,True
+Q637033,Little Britain (2003),V_adult_uk,en.wikipedia,Little Britain (TV series),Little Brexit,False,unreviewed_minor,False
+Q637033,Little Britain (2003),V_adult_uk,en.wikipedia,Little Britain (TV series),Little Britain Productions,False,organisation,False
+Q637033,Little Britain (2003),V_adult_uk,en.wikipedia,Little Britain (TV series),Little Britain (sketch show),False,same_work,True
+Q1816205,The Thin Blue Line (1995),S1_atkinson,en.wikipedia,The Thin Blue Line (British TV series),Gasforth,False,unreviewed_minor,False
+Q1816205,The Thin Blue Line (1995),S1_atkinson,en.wikipedia,The Thin Blue Line (British TV series),List of The Thin Blue Line episodes,True,section,False
+Q1816205,The Thin Blue Line (1995),S1_atkinson,en.wikipedia,The Thin Blue Line (British TV series),The Thin Blue Line (sitcom),False,name_variant_exact,True
+Q1816205,The Thin Blue Line (1995),S1_atkinson,en.wikipedia,The Thin Blue Line (British TV series),Fire and Terror,True,section,False
+Q1816205,The Thin Blue Line (1995),S1_atkinson,en.wikipedia,The Thin Blue Line (British TV series),Come on You Blues,True,section,False
+Q1816205,The Thin Blue Line (1995),S1_atkinson,en.wikipedia,The Thin Blue Line (British TV series),Court in the Act,True,section,False
+Q1816205,The Thin Blue Line (1995),S1_atkinson,en.wikipedia,The Thin Blue Line (British TV series),Yuletide Spirit,True,section,False
+Q1816205,The Thin Blue Line (1995),S1_atkinson,en.wikipedia,The Thin Blue Line (British TV series),Kids Today,True,section,False
+Q1816205,The Thin Blue Line (1995),S1_atkinson,en.wikipedia,The Thin Blue Line (British TV series),Honey Trap (The Thin Blue Line),True,section,False
+Q1816205,The Thin Blue Line (1995),S1_atkinson,en.wikipedia,The Thin Blue Line (British TV series),Rag Week (The Thin Blue Line),True,section,False
+Q1816205,The Thin Blue Line (1995),S1_atkinson,en.wikipedia,The Thin Blue Line (British TV series),Night Shift (The Thin Blue Line),True,section,False
+Q1816205,The Thin Blue Line (1995),S1_atkinson,en.wikipedia,The Thin Blue Line (British TV series),The Queen's Birthday Present,True,section,False
+Q1816205,The Thin Blue Line (1995),S1_atkinson,en.wikipedia,The Thin Blue Line (British TV series),Ism Ism Ism,True,section,False
+Q1816205,The Thin Blue Line (1995),S1_atkinson,en.wikipedia,The Thin Blue Line (British TV series),Fly on the Wall (The Thin Blue Line),True,section,False
+Q1816205,The Thin Blue Line (1995),S1_atkinson,en.wikipedia,The Thin Blue Line (British TV series),Road Rage (The Thin Blue Line),True,section,False
+Q1816205,The Thin Blue Line (1995),S1_atkinson,en.wikipedia,The Thin Blue Line (British TV series),The Green Eyed Monster (The Thin Blue Line),True,section,False
+Q1816205,The Thin Blue Line (1995),S1_atkinson,en.wikipedia,The Thin Blue Line (British TV series),Alternative Culture (The Thin Blue Line),True,section,False
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),Neil Godwin,True,section,False
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),Dawn Tinsley,True,section,False
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),Wernham Hogg,False,in_universe,False
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),The office uk,False,name_variant_near,True
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),The Office (UK),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),The Office (UK television series),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),The Office (2001),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),The office (uk tv series),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),List of characters from The Office (UK),True,section,False
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),Finchy,True,section,False
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),Characters from The Office (UK),True,section,False
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),The office (uk),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),The Office UK,False,name_variant_near,True
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),The office (uk series),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),The office (u.k.),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),The British Office,False,unreviewed_minor,False
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),The Office (U.K. T.V. series),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),The Office (U.K. TV series),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),The Office (U.K. T.V. Series),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),The Office (2001 TV series),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),The Office (UK TV series),False,same_work,True
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),List of The Office (British TV series) characters,True,section,False
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),Keith Bishop (The Office),True,section,False
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),The Office (BBC),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),UK Office,False,unreviewed_minor,False
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),Jennifer Taylor-Clarke,True,section,False
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),The Office (British sitcom),False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,en.wikipedia,Shaun the Sheep,Shaun The Sheep,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,en.wikipedia,Shaun the Sheep,Shaun the sheep,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,en.wikipedia,Shaun the Sheep,Shaun the Sheeps,False,name_variant_near,True
+Q477959,Shaun the Sheep (2007),NV_children,en.wikipedia,Shaun the Sheep,Sean the sheep,False,name_variant_near,True
+Q477959,Shaun the Sheep (2007),NV_children,en.wikipedia,Shaun the Sheep,Shawn The Sheep,False,name_variant_near,True
+Q477959,Shaun the Sheep (2007),NV_children,en.wikipedia,Shaun the Sheep,Shawn the Sheep,False,name_variant_near,True
+Q477959,Shaun the Sheep (2007),NV_children,en.wikipedia,Shaun the Sheep,Life's a Treat,False,unreviewed_minor,False
+Q477959,Shaun the Sheep (2007),NV_children,en.wikipedia,Shaun the Sheep,Shaun the Sheep: The Flight Before Christmas,False,other_work,False
+Q477959,Shaun the Sheep (2007),NV_children,en.wikipedia,Shaun the Sheep,Shaun the Sheep (TV series),False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,en.wikipedia,Shaun the Sheep,Shaun the Sheep (franchise),True,section,False
+Q477959,Shaun the Sheep (2007),NV_children,en.wikipedia,Shaun the Sheep,Shaun the Sheep (British animated TV series),False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,en.wikipedia,Shaun the Sheep,Sean the Sheep,False,name_variant_near,True
+Q477959,Shaun the Sheep (2007),NV_children,en.wikipedia,Shaun the Sheep,SHAUN THE SHEEP,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,en.wikipedia,Shaun the Sheep,List of Shaun the Sheep characters,True,section,False
+Q1460748,Timmy Time (2009),NV_children,en.wikipedia,Timmy Time,Timmy time,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,en.wikipedia,Pat & Mat,Pat a mat,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,en.wikipedia,Pat & Mat,A Je To!,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,en.wikipedia,Pat & Mat,Pat a Mat,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,en.wikipedia,Pat & Mat,Pat and Mat,False,name_variant_near,True
+Q590132,Pat & Mat (1982),NV_adult,en.wikipedia,Pat & Mat,A je to,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,en.wikipedia,Pat & Mat,...A je to!,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,en.wikipedia,Pat & Mat,Pat & Mat (2009 video game),False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,en.wikipedia,Pat & Mat,... a je to!,False,name_variant_exact,True
+Q685225,Pingu (1990),NV_children,eo.wikipedia,Pingu,Silvio Mazzola,False,unreviewed_minor,False
+Q732383,Yes Minister (1980),V_adult_uk,eo.wikipedia,"Jes, Ministro",Jes Ministro,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,eo.wikipedia,"Jes, Ministro","Jes, Ĉefministro",False,name_variant_near,True
+Q5902,Red Dwarf (1988),V_adult_uk,es.wikipedia,Enano Rojo,Red Dwarf,False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,es.wikipedia,Enano Rojo,Enano rojo,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,es.wikipedia,Mr. Bean,Mr Bean,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,es.wikipedia,La víbora negra,Blackadder,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,es.wikipedia,La víbora negra,The Black Adder,False,name_variant_near,True
+Q49019,Blackadder (1983),S1_atkinson,es.wikipedia,La víbora negra,La Vibora Negra,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,es.wikipedia,La víbora negra,La vibora negra,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,es.wikipedia,La víbora negra,La Víbora Negra,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,es.wikipedia,Sí ministro,Yes Minister,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,es.wikipedia,Sí ministro,"Sí, Primer Ministro",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,es.wikipedia,Sí ministro,"Yes, Prime Minister",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,es.wikipedia,Sí ministro,Si ministro,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,es.wikipedia,Sí ministro,Si Primer Ministro,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,es.wikipedia,Sí ministro,Yes Prime Minister,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,es.wikipedia,Sí ministro,"Si, Primer Ministro",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,es.wikipedia,Sí ministro,Sí Primer Ministro,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,es.wikipedia,Sí ministro,"Sí, ministro",False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,es.wikipedia,"Allo, Allo",Allo Allo,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,es.wikipedia,"Allo, Allo",Allo allo,False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,es.wikipedia,The Office (serie británica),The Office (Reino Unido),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,es.wikipedia,The Office (serie británica),The Office (version britanica),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,es.wikipedia,The Office (serie británica),The Office (versión britanica),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,es.wikipedia,The Office (serie británica),The Office (version británica),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,es.wikipedia,The Office (serie británica),The Office (versión británica),False,same_work,True
+Q1460748,Timmy Time (2009),NV_children,es.wikipedia,Timmy y sus amigos,Timmy Time,False,name_variant_exact,True
+Q1460748,Timmy Time (2009),NV_children,es.wikipedia,Timmy y sus amigos,Timmy y sus Amigos,False,same_work,True
+Q1460748,Timmy Time (2009),NV_children,es.wikipedia,Timmy y sus amigos,La hora de Timmy,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,es.wikipedia,Shaun the Sheep,La oveja Shaun,False,same_work,True
+Q477959,Shaun the Sheep (2007),NV_children,es.wikipedia,Shaun the Sheep,La Oveja Shaun,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,es.wikipedia,Shaun the Sheep,"Shaun, el cordero",False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,es.wikipedia,Shaun the Sheep,Shaun el cordero,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,et.wikipedia,'Allo 'Allo!,Allo Allo,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,eu.wikipedia,Mister Bean,Mister bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,eu.wikipedia,Mister Bean,Mr. Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,eu.wikipedia,Mister Bean,Bean jauna,False,unreviewed_minor,False
+Q425628,'Allo 'Allo! (1982),V_adult_uk,eu.wikipedia,'Allo 'Allo!,'allo 'allo!,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,eu.wikipedia,Shaun arditxoa,Shaun the Sheep,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,eu.wikipedia,Sugegorri Beltza,Blackadder,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,eu.wikipedia,Sugegorri Beltza,Sugebeltza (telesaila),False,unreviewed_minor,False
+Q732383,Yes Minister (1980),V_adult_uk,eu.wikipedia,"Bai, Ministroa","Yes, Minister",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,eu.wikipedia,"Bai, Ministroa","Yes, minister",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,eu.wikipedia,"Bai, Ministroa","Yes, Prime Minister",False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,fa.wikipedia,فالتی تاورز,فولتی تاورز,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,fa.wikipedia,فالتی تاورز,فالتي تاورز,False,name_variant_near,True
+Q212731,Fawlty Towers (1975),V_adult_uk,fa.wikipedia,فالتی تاورز,فولتي تاورز,False,name_variant_near,True
+Q590132,Pat & Mat (1982),NV_adult,fa.wikipedia,پت و مت,مت و پت (کارتون),False,unreviewed_minor,False
+Q590132,Pat & Mat (1982),NV_adult,fa.wikipedia,پت و مت,همینه (کارتون),False,unreviewed_minor,False
+Q590132,Pat & Mat (1982),NV_adult,fa.wikipedia,پت و مت,پت و مت (كارتون),False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,fa.wikipedia,پت و مت,پت و مت (کارتون),False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,fa.wikipedia,پت و مت,مت و پت (كارتون),False,unreviewed_minor,False
+Q590132,Pat & Mat (1982),NV_adult,fa.wikipedia,پت و مت,همينه (كارتون),False,unreviewed_minor,False
+Q477959,Shaun the Sheep (2007),NV_children,fa.wikipedia,شان گوسفنده,شان گوسفند,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,fa.wikipedia,شان گوسفنده,شاون گوسفند,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,fa.wikipedia,شان گوسفنده,گوسفند شاون,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,fa.wikipedia,شان گوسفنده,شاون گوسفنده,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,fa.wikipedia,شان گوسفنده,شاون د شیپ,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,fa.wikipedia,شان گوسفنده,برهٔ ناقلا,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,fa.wikipedia,شان گوسفنده,شاون د شيپ,False,name_variant_near,True
+Q477959,Shaun the Sheep (2007),NV_children,fa.wikipedia,شان گوسفنده,شان د شیپ,False,name_variant_near,True
+Q477959,Shaun the Sheep (2007),NV_children,fa.wikipedia,شان گوسفنده,گوسفند ناقلا,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,fa.wikipedia,شان گوسفنده,بره ناقلا,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,fa.wikipedia,بله آقای وزیر,بله آقای نخست وزیر,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,fa.wikipedia,بله آقای وزیر,بله آقاي وزير,False,unreviewed_minor,False
+Q732383,Yes Minister (1980),V_adult_uk,fa.wikipedia,بله آقای وزیر,بله اقای وزیر,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,fa.wikipedia,بله آقای وزیر,بلهٔ آقای وزیر,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,fa.wikipedia,بله آقای وزیر,بله اقاي وزير,False,unreviewed_minor,False
+Q732383,Yes Minister (1980),V_adult_uk,fa.wikipedia,بله آقای وزیر,بلهٔ آقاي وزير,False,unreviewed_minor,False
+Q732383,Yes Minister (1980),V_adult_uk,fa.wikipedia,بله آقای وزیر,بله آقاي نخست وزير,False,name_variant_near,True
+Q732383,Yes Minister (1980),V_adult_uk,fa.wikipedia,بله آقای وزیر,بله اقای نخست وزیر,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,fa.wikipedia,بله آقای وزیر,بلهٔ آقای نخست وزیر,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,fa.wikipedia,بله آقای وزیر,بلهٔ اقای وزیر,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,fa.wikipedia,بله آقای وزیر,بله اقاي نخست وزير,False,name_variant_near,True
+Q732383,Yes Minister (1980),V_adult_uk,fa.wikipedia,بله آقای وزیر,بلهٔ آقاي نخست وزير,False,name_variant_near,True
+Q732383,Yes Minister (1980),V_adult_uk,fa.wikipedia,بله آقای وزیر,بلهٔ اقاي وزير,False,unreviewed_minor,False
+Q732383,Yes Minister (1980),V_adult_uk,fa.wikipedia,بله آقای وزیر,بلهٔ اقای نخست وزیر,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,fa.wikipedia,بله آقای وزیر,بلهٔ اقاي نخست وزير,False,name_variant_near,True
+Q484020,Mr. Bean (1990),S1_atkinson,fa.wikipedia,مستر بین,مستربین,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,fa.wikipedia,مستر بین,آقاي بين,False,unreviewed_minor,False
+Q484020,Mr. Bean (1990),S1_atkinson,fa.wikipedia,مستر بین,اقای بین,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,fa.wikipedia,مستر بین,اقاي بين,False,unreviewed_minor,False
+Q484020,Mr. Bean (1990),S1_atkinson,fa.wikipedia,مستر بین,آقای بین,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,fa.wikipedia,مستر بین,مستر بين,False,name_variant_exact,True
+Q685225,Pingu (1990),NV_children,fa.wikipedia,پینگو,پينگو,False,unreviewed_minor,False
+Q1816205,The Thin Blue Line (1995),S1_atkinson,fa.wikipedia,خط باریک آبی (مجموعه تلویزیونی),خط باریک ابی (مجموعه تلویزیونی),False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,fa.wikipedia,بلک‌ادر,بلك ادر,False,name_variant_near,True
+Q1460748,Timmy Time (2009),NV_children,fa.wikipedia,تیمی تایم,تيمي تايم,False,unreviewed_minor,False
+Q23829,The Office (2001),V_adult_uk,fa.wikipedia,اداره (مجموعه تلویزیونی بریتانیایی),اداره (مجموعه تلويزيوني بريتانيايي),False,name_variant_exact,True
+Q637033,Little Britain (2003),V_adult_uk,fa.wikipedia,بریتانیای کوچک (مجموعه تلویزیونی),بريتانياي كوچك (مجموعه تلويزيوني),False,unreviewed_minor,False
+Q637033,Little Britain (2003),V_adult_uk,fa.wikipedia,بریتانیای کوچک (مجموعه تلویزیونی),بریتانیای کوچک (مجموعهٔ تلویزیونی),False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,fi.wikipedia,Mr. Bean,Mr Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,fi.wikipedia,Mr. Bean,Nolojen tilanteiden mies,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,fi.wikipedia,Mr. Bean,Mister Bean,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,fi.wikipedia,Pat ja Mat,Pat & Mat,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,fi.wikipedia,Pat ja Mat,Hupsis,False,unreviewed_minor,False
+Q49019,Blackadder (1983),S1_atkinson,fi.wikipedia,Musta kyy,Blackadder,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,fi.wikipedia,Musta kyy,Musta Kyy,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,fi.wikipedia,Musta kyy,Edmund Blackadder,False,unreviewed_minor,False
+Q732383,Yes Minister (1980),V_adult_uk,fi.wikipedia,"Kyllä, herra ministeri","Kyllä, herra pääministeri",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,fi.wikipedia,"Kyllä, herra ministeri",Yes Minister,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,fi.wikipedia,Maanalainen armeija iskee jälleen,'Allo 'Allo!,False,name_variant_exact,True
+Q637033,Little Britain (2003),V_adult_uk,fi.wikipedia,Pikku-Britannia,Little Britain,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,fi.wikipedia,Pitkän Jussin majatalo,Pitkän jussin majatalo,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,fi.wikipedia,Pitkän Jussin majatalo,Fawlty Towers,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,fi.wikipedia,Pitkän Jussin majatalo,Pitkänjussin majatalo,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,fi.wikipedia,Pitkän Jussin majatalo,Erikoisluokan hotelli,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,fi.wikipedia,Pitkän Jussin majatalo,The Fawlty Towers,False,name_variant_exact,True
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,fi.wikipedia,Ei yhdeksän uutiset,Not the 9 O'Clock News,False,name_variant_exact,True
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,fi.wikipedia,Ei yhdeksän uutiset,Not the Nine O'Clock News,False,name_variant_exact,True
+Q685225,Pingu (1990),NV_children,fi.wikipedia,Pingu,Pinga,False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,fi.wikipedia,Konttori (brittiläinen televisiosarja),The Office,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,fi.wikipedia,Late Lammas,Shaun the Sheep,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,fr.wikipedia,L'Hôtel en folie,Fawlty Towers,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,fr.wikipedia,L'Hôtel en folie,L'Hotel en folie,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,fr.wikipedia,L'Hôtel en folie,Major Gowen,True,section,False
+Q5902,Red Dwarf (1988),V_adult_uk,fr.wikipedia,Red Dwarf,Kristine Kochanski,True,section,False
+Q23829,The Office (2001),V_adult_uk,fr.wikipedia,"The Office (série télévisée, 2001)",The office (version britannique),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,fr.wikipedia,"The Office (série télévisée, 2001)",The Office (version britannique),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,fr.wikipedia,"The Office (série télévisée, 2001)",The Office (Royaume-Uni),False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,fr.wikipedia,Pat et Mat,Pat et mat,False,name_variant_exact,True
+Q1816205,The Thin Blue Line (1995),S1_atkinson,fr.wikipedia,"Mr. Fowler, brigadier chef","Mr. Fowler, Brigadier Chef",False,name_variant_exact,True
+Q1816205,The Thin Blue Line (1995),S1_atkinson,fr.wikipedia,"Mr. Fowler, brigadier chef","Mr. fowler, brigadier chef",False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,fr.wikipedia,Shaun le mouton,Shaun the Sheep,False,name_variant_exact,True
+Q685225,Pingu (1990),NV_children,fr.wikipedia,Pingu,Le Pingu Show,False,other_work,False
+Q484020,Mr. Bean (1990),S1_atkinson,fr.wikipedia,Mr Bean,Mister Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,fr.wikipedia,Mr Bean,Monsieur Haricot,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,fr.wikipedia,Mr Bean,Mr. Haricot,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,fr.wikipedia,Mr Bean,Le Retour de Mr. Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,fr.wikipedia,Mr Bean,Mr. Bean vol 1,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,fr.wikipedia,Mr Bean,Mr bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,fr.wikipedia,Mr Bean,Mr. Bean,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,gl.wikipedia,A víbora negra,Blackadder,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,gl.wikipedia,O señor Bean,Mr. Bean,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,gl.wikipedia,'Allo 'Allo!,Allo Allo,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,gl.wikipedia,O cordeiro Shaun,Shaun the Sheep,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,he.wikipedia,הפתן השחור,בלקאדר,False,unreviewed_minor,False
+Q5902,Red Dwarf (1988),V_adult_uk,he.wikipedia,ננס אדום (סדרת טלוויזיה),רד דווארף,False,unreviewed_minor,False
+Q5902,Red Dwarf (1988),V_adult_uk,he.wikipedia,ננס אדום (סדרת טלוויזיה),Red Dwarf,False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,he.wikipedia,ננס אדום (סדרת טלוויזיה),ננס אדום (טלוויזיה),False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,he.wikipedia,מיסטר בין,מר בין,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,he.wikipedia,"כן, אדוני השר",כן אדוני השר,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,he.wikipedia,"כן, אדוני השר","כן, אדוני ראש-הממשלה",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,he.wikipedia,"כן, אדוני השר","כן, אדוני ראש הממשלה",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,he.wikipedia,"כן, אדוני השר",המשרד לעניינים ניהוליים,False,unreviewed_minor,False
+Q732383,Yes Minister (1980),V_adult_uk,he.wikipedia,"כן, אדוני השר",המשרד לעניינים אדמיניסטרטיביים,False,unreviewed_minor,False
+Q637033,Little Britain (2003),V_adult_uk,he.wikipedia,"הממלכה הקטנה (סדרת טלוויזיה, 2003)",Little Britain,False,name_variant_exact,True
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,he.wikipedia,מבט הפוך,לא חדשות השעה תשע,False,unreviewed_minor,False
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,he.wikipedia,מבט הפוך,Not the Nine O'Clock News,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,he.wikipedia,שון כבשון,שון הכבשון,False,name_variant_near,True
+Q484020,Mr. Bean (1990),S1_atkinson,hi.wikipedia,मिस्टर बीन,मिस्टेर बीन,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,hr.wikipedia,'Allo 'Allo!,'Allo 'Allo,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,hr.wikipedia,'Allo 'Allo!,'Allo 'allo!,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,hr.wikipedia,'Allo 'Allo!,Alo alo!,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,hr.wikipedia,'Allo 'Allo!,Alo alo,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,hr.wikipedia,'Allo 'Allo!,Allo Allo,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,hr.wikipedia,'Allo 'Allo!,Allo Allo!,False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,hr.wikipedia,Crveni patuljak (televizijska serija),Crveni patuljak (TV serija),False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,hr.wikipedia,A je to!,A je to,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,hr.wikipedia,A je to!,Pat i Mat,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,hu.wikipedia,Waczak szálló,Waczak Szálló,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,hu.wikipedia,"Igenis, miniszter úr!","Igenis, miniszterelnök úr!",False,name_variant_near,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,hu.wikipedia,"Halló, halló!","Halló, halló",False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,hy.wikipedia,Միսթր Բին (հեռուստասերիալ),Միսթր Բին (սերիալ),False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,id.wikipedia,Mr. Bean,Mr Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,id.wikipedia,Mr. Bean,Mr. bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,id.wikipedia,Mr. Bean,Mr.Bean,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,id.wikipedia,Fawlty Towers,Fawlty towers,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,id.wikipedia,Blackadder,Blackadder the Third,False,unreviewed_minor,False
+Q477959,Shaun the Sheep (2007),NV_children,id.wikipedia,Shaun the Sheep,Shaun si Domba,False,unreviewed_minor,False
+Q477959,Shaun the Sheep (2007),NV_children,id.wikipedia,Shaun the Sheep,Shaun The Sheep,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,id.wikipedia,Shaun the Sheep,Shaun the sheep,False,name_variant_exact,True
+Q1460748,Timmy Time (2009),NV_children,id.wikipedia,Timmy Time,Timmy time,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,id.wikipedia,Yes Minister,"Yes, Prime Minister",False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,is.wikipedia,Hr. Bean,Mr. Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,isv.wikipedia,Mr. Bean,Мистер Бин,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,it.wikipedia,Pat e Mat,Pat & Mat,False,name_variant_exact,True
+Q685225,Pingu (1990),NV_children,it.wikipedia,Pingu,Pingu Show,False,unreviewed_minor,False
+Q212731,Fawlty Towers (1975),V_adult_uk,it.wikipedia,Fawlty Towers,Fawlty towers,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,it.wikipedia,Fawlty Towers,Episodi di Fawlty Towers,True,section,False
+Q1816205,The Thin Blue Line (1995),S1_atkinson,it.wikipedia,Sbirri da sballo,The thin blue line,False,name_variant_exact,True
+Q1816205,The Thin Blue Line (1995),S1_atkinson,it.wikipedia,Sbirri da sballo,Episodi di Sbirri da sballo,True,section,False
+Q477959,Shaun the Sheep (2007),NV_children,it.wikipedia,"Shaun, vita da pecora",Shaun the Sheep,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,it.wikipedia,"Shaun, vita da pecora",Shaun vita da pecora,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,it.wikipedia,"Shaun, vita da pecora",Shaun - Vita da pecora,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,it.wikipedia,"Shaun, vita da pecora","Episodi di Shaun, vita da pecora",True,section,False
+Q1460748,Timmy Time (2009),NV_children,it.wikipedia,Piccolo grande Timmy,Timmy Time,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,it.wikipedia,Yes Minister,"Yes, Prime Minister",False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,it.wikipedia,Blackadder,Baldrick,True,section,False
+Q49019,Blackadder (1983),S1_atkinson,it.wikipedia,Blackadder,Melchett,True,section,False
+Q49019,Blackadder (1983),S1_atkinson,it.wikipedia,Blackadder,George (Blackadder),True,section,False
+Q484020,Mr. Bean (1990),S1_atkinson,ja.wikipedia,Mr.ビーン,Mr.Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,ja.wikipedia,Mr.ビーン,ミスタービーン,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,ja.wikipedia,Mr.ビーン,ミスター・ビーン,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,ja.wikipedia,Mr.ビーン,MrBean,False,name_variant_exact,True
+Q685225,Pingu (1990),NV_children,ja.wikipedia,ピングー,Pingu,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,ja.wikipedia,ひつじのショーン,ショーン・ザ・シープ,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,ja.wikipedia,ひつじのショーン,羊のショーン,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,ja.wikipedia,ひつじのショーン,ひつじのショーン チャンピオンシープス,True,section,False
+Q5902,Red Dwarf (1988),V_adult_uk,ja.wikipedia,宇宙船レッド・ドワーフ号,レッドドワーフ,False,unreviewed_minor,False
+Q5902,Red Dwarf (1988),V_adult_uk,ja.wikipedia,宇宙船レッド・ドワーフ号,レッドドワーフ号,False,unreviewed_minor,False
+Q5902,Red Dwarf (1988),V_adult_uk,ja.wikipedia,宇宙船レッド・ドワーフ号,宇宙船レッドドワーフ号,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,jv.wikipedia,Shaun the Sheep,Shaun The Sheep,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,ko.wikipedia,패트와 매트,패트와매트,False,name_variant_exact,True
+Q685225,Pingu (1990),NV_children,ko.wikipedia,핑구,꼬마펭귄 핑구,False,name_variant_exact,True
+Q685225,Pingu (1990),NV_children,ko.wikipedia,핑구,꼬마 펭귄 핑구,False,name_variant_exact,True
+Q685225,Pingu (1990),NV_children,ko.wikipedia,핑구,핑구 인 더 시티,False,unreviewed_minor,False
+Q23829,The Office (2001),V_adult_uk,ko.wikipedia,오피스 (영국의 시트콤),오피스 (영국 시트콤),False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,ko.wikipedia,미스터 빈,Mr. Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,ko.wikipedia,미스터 빈,미스터빈,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,ko.wikipedia,미스터 빈,Mr.Bean,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,ko.wikipedia,못말리는 어린양 숀,못말리는어린양숀,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,ko.wikipedia,못말리는 어린양 숀,못말리는 어린 양 숀,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,ko.wikipedia,못말리는 어린양 숀,못 말리는 어린양 숀,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,la.wikipedia,Blackadder,The Black Adder,False,name_variant_near,True
+Q49019,Blackadder (1983),S1_atkinson,la.wikipedia,Blackadder,Blackadder II,False,name_variant_near,True
+Q49019,Blackadder (1983),S1_atkinson,la.wikipedia,Blackadder,Blackadder the Third,False,unreviewed_minor,False
+Q49019,Blackadder (1983),S1_atkinson,la.wikipedia,Blackadder,Blackadder Goes Forth,False,unreviewed_minor,False
+Q484020,Mr. Bean (1990),S1_atkinson,la.wikipedia,Mr. Bean,Mr. Faba,False,unreviewed_minor,False
+Q484020,Mr. Bean (1990),S1_atkinson,lo.wikipedia,ມິສເຕີບີນ,Mr. Bean,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,lt.wikipedia,Aviukas Šonas,Shaun the Sheep,False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,lv.wikipedia,Sarkanais punduris (seriāls),Red Dwarf,False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,lv.wikipedia,Sarkanais punduris (seriāls),Sarkanais punduris (filma),False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,lv.wikipedia,"Jā, ministra kungs","Yes, Minister",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,lv.wikipedia,"Jā, ministra kungs",Yes Prime Minister,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,lv.wikipedia,"Jā, ministra kungs","Yes, Prime Minister",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,lv.wikipedia,"Jā, ministra kungs",Yes Minister,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,lv.wikipedia,"Jā, ministra kungs",Jā ministra kungs,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,lv.wikipedia,"Jā, ministra kungs","Jā, premjerministra kungs",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,lv.wikipedia,"Jā, ministra kungs",Jā premjerministra kungs,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,lv.wikipedia,Misters Bīns,Mr. Bean,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,lv.wikipedia,Auniņa Šona piedzīvojumi,Auniņš Šons,False,unreviewed_minor,False
+Q477959,Shaun the Sheep (2007),NV_children,lv.wikipedia,Auniņa Šona piedzīvojumi,Shaun the Sheep,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,lv.wikipedia,Melnā čūska,Blackadder,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,mk.wikipedia,"Ало, ало!",Ало Ало,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,mk.wikipedia,"Ало, ало!","Ало, Ало!",False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,mk.wikipedia,Мистер Бин,Господинот Бин,False,unreviewed_minor,False
+Q484020,Mr. Bean (1990),S1_atkinson,mk.wikipedia,Мистер Бин,Господин Бин,False,same_work,True
+Q484020,Mr. Bean (1990),S1_atkinson,ml.wikipedia,മിസ്റ്റർ ബീൻ,Mr. Bean,False,name_variant_exact,True
+Q685225,Pingu (1990),NV_children,ml.wikipedia,പിങ്കു,Pingu,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,ms.wikipedia,Mr. Bean,Mr Bean,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,nl.wikipedia,Blackadder,Black adder,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,nl.wikipedia,Blackadder,Black Adder,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,nl.wikipedia,Blackadder,Captain Darling,False,unreviewed_minor,False
+Q484020,Mr. Bean (1990),S1_atkinson,nl.wikipedia,Mr. Bean,Mr Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,nl.wikipedia,Mr. Bean,Mr.Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,nl.wikipedia,Mr. Bean,Mister bean,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,nl.wikipedia,'Allo 'Allo!,Allo allo,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,nl.wikipedia,'Allo 'Allo!,Allo Allo,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,nl.wikipedia,'Allo 'Allo!,'Allo 'Allo,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,nl.wikipedia,Fawlty Towers,Watery Fowls,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,nl.wikipedia,Fawlty Towers,Flowery Twats,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,nl.wikipedia,Fawlty Towers,Fatty Owls,True,section,False
+Q212731,Fawlty Towers (1975),V_adult_uk,nl.wikipedia,Fawlty Towers,Warty Towels,True,section,False
+Q590132,Pat & Mat (1982),NV_adult,nl.wikipedia,Buurman en Buurman,De twee stuntels,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,nl.wikipedia,Buurman en Buurman,Buurman en buurman,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,nl.wikipedia,Buurman en Buurman,Pat a Mat,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,nl.wikipedia,Buurman en Buurman,Buurman & Buurman,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,nl.wikipedia,Buurman en Buurman,A je to,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,nl.wikipedia,"Yes, Minister","Yes, Prime Minister",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,nl.wikipedia,"Yes, Minister",Yes minister,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,nl.wikipedia,"Yes, Minister",Yes prime minister,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,nl.wikipedia,"Yes, Minister",Yes Minister,False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,nl.wikipedia,Red Dwarf,Red Dwarf (televisie),False,name_variant_exact,True
+Q1816205,The Thin Blue Line (1995),S1_atkinson,nl.wikipedia,The Thin Blue Line (televisieserie),The Thin Blue Line (televisie),False,name_variant_exact,True
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,nl.wikipedia,Not the Nine O'Clock News,Not The Nine O'Clock News,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,nl.wikipedia,Shaun the Sheep (televisieserie),Shaun het Schaap (televisieserie),False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,nn.wikipedia,Fawlty Towers,Hotell i særklasse,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,nn.wikipedia,Blackadder,Svarte Orm,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,nn.wikipedia,Blackadder,Black Adder,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,nn.wikipedia,Blackadder,Sorte Orm,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,nn.wikipedia,Blackadder,Sorte orm,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,nn.wikipedia,Blackadder,Svarte orm,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,nn.wikipedia,’Allo ’Allo!,'Allo 'Allo!,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,nn.wikipedia,’Allo ’Allo!,'Allo 'Allo,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,nn.wikipedia,’Allo ’Allo!,"'Allo, 'Allo",False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,nn.wikipedia,’Allo ’Allo!,"'Allo, 'Allo!",False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,nn.wikipedia,’Allo ’Allo!,"Allo, Allo!",False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,nn.wikipedia,’Allo ’Allo!,Allo Allo!,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,nn.wikipedia,’Allo ’Allo!,Allo Allo,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,nn.wikipedia,’Allo ’Allo!,"Allo, Allo",False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,nn.wikipedia,’Allo ’Allo!,’Allo ’Allo,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,nn.wikipedia,’Allo ’Allo!,"’Allo, ’Allo",False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,nn.wikipedia,’Allo ’Allo!,"’Allo, ’Allo!",False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,no.wikipedia,Hotell i særklasse,Fawlty Towers,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,no.wikipedia,Allo Allo,"Allo, Allo!",False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,no.wikipedia,Allo Allo,Alo alo,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,no.wikipedia,Allo Allo,'Allo 'Allo!,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,no.wikipedia,Allo Allo,'Allo 'allo!,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,no.wikipedia,Allo Allo,’Allo ’allo!,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,no.wikipedia,Allo Allo,Allo allo,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,no.wikipedia,Mr. Bean,Mr Bean,False,name_variant_exact,True
+Q637033,Little Britain (2003),V_adult_uk,no.wikipedia,Little Britain,Little Britain (TV-serie),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,no.wikipedia,Kontoret,The Office,False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,no.wikipedia,Kontoret,Freelove Freeway,False,unreviewed_minor,False
+Q49019,Blackadder (1983),S1_atkinson,no.wikipedia,Sorte Orm,Blackadder,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,no.wikipedia,Sorte Orm,Black adder,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,no.wikipedia,Sorte Orm,Black Adder,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,no.wikipedia,Sorte Orm,Sorte orm,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,no.wikipedia,Sorte Orm,Svarte orm,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,no.wikipedia,Sorte Orm,Svarte Orm,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,no.wikipedia,To gode naboer,Pat og Mat,False,name_variant_near,True
+Q590132,Pat & Mat (1982),NV_adult,no.wikipedia,To gode naboer,Pat & Mat,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,no.wikipedia,Sauen Shaun,Shaun the sheep,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,no.wikipedia,"Javel, herr statsråd",Yes Minister,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,no.wikipedia,"Javel, herr statsråd","Javel, statsminister",False,unreviewed_minor,False
+Q425628,'Allo 'Allo! (1982),V_adult_uk,pl.wikipedia,’Allo ’Allo!,Allo! Allo!,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,pl.wikipedia,’Allo ’Allo!,Alberto Bertorelli,True,section,False
+Q425628,'Allo 'Allo! (1982),V_adult_uk,pl.wikipedia,’Allo ’Allo!,Kapitan Bertorelli,True,section,False
+Q425628,'Allo 'Allo! (1982),V_adult_uk,pl.wikipedia,’Allo ’Allo!,Allo Allo,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,pl.wikipedia,’Allo ’Allo!,'Allo 'Allo,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,pl.wikipedia,’Allo ’Allo!,"'Allo, 'Allo",False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,pl.wikipedia,’Allo ’Allo!,Kapitan Alberto Bertorelli,True,section,False
+Q425628,'Allo 'Allo! (1982),V_adult_uk,pl.wikipedia,’Allo ’Allo!,'Allo 'Allo!,False,same_work,True
+Q49019,Blackadder (1983),S1_atkinson,pl.wikipedia,Czarna Żmija,Czana żmija,False,name_variant_near,True
+Q590132,Pat & Mat (1982),NV_adult,pl.wikipedia,Sąsiedzi (serial animowany),Pat a Mat,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,pl.wikipedia,Sąsiedzi (serial animowany),Pat i Mat,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,pl.wikipedia,Sąsiedzi (serial animowany),Pat & Mat,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,pl.wikipedia,Sąsiedzi (serial animowany),A je to!,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,pl.wikipedia,Sąsiedzi (serial animowany),...a je to!,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,pl.wikipedia,"Tak, panie ministrze",Yes Minister,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,pl.wikipedia,"Tak, panie ministrze","Yes, Prime Minister",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,pl.wikipedia,"Tak, panie ministrze","Tak, panie premierze",False,name_variant_near,True
+Q732383,Yes Minister (1980),V_adult_uk,pl.wikipedia,"Tak, panie ministrze","Tak jest, panie premierze",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,pl.wikipedia,"Tak, panie ministrze","Tak jest, panie ministrze",False,name_variant_exact,True
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,pl.wikipedia,Not the Nine O’Clock News,To nie są wiadomości o dziewiątej,False,name_variant_exact,True
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,pl.wikipedia,Not the Nine O’Clock News,Not the Nine O'Clock News,False,name_variant_exact,True
+Q637033,Little Britain (2003),V_adult_uk,pl.wikipedia,Mała Brytania,Little Britain,False,name_variant_exact,True
+Q1460748,Timmy Time (2009),NV_children,pl.wikipedia,To Timmy!,Timmy Time,False,name_variant_exact,True
+Q1460748,Timmy Time (2009),NV_children,pl.wikipedia,To Timmy!,Timmy i przyjaciele,False,same_work,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,pt.wikipedia,"Alô, Alô",Allo Allo,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,pt.wikipedia,"Alô, Alô","Allô, Allô",False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,pt.wikipedia,"Alô, Alô",Capitão Alberto Bertorelli,False,unreviewed_minor,False
+Q425628,'Allo 'Allo! (1982),V_adult_uk,pt.wikipedia,"Alô, Alô",Alô Alô,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,pt.wikipedia,"Alô, Alô",'Allo 'Allo!,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,pt.wikipedia,Mr. Bean: The Series,Mr bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,pt.wikipedia,Mr. Bean: The Series,Mister Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,pt.wikipedia,Mr. Bean: The Series,Mr. Bean,False,same_work,True
+Q484020,Mr. Bean (1990),S1_atkinson,pt.wikipedia,Mr. Bean: The Series,Mr. Bean (série de 1990),False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,pt.wikipedia,Mr. Bean: The Series,Mr. Bean (série),False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,pt.wikipedia,Mr. Bean: The Series,Mr. Bean: A Série,False,same_work,True
+Q685225,Pingu (1990),NV_children,pt.wikipedia,Pingu,Pingú,False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,pt.wikipedia,The Office (Reino Unido),Tim Canterbury,False,unreviewed_minor,False
+Q23829,The Office (2001),V_adult_uk,pt.wikipedia,The Office (Reino Unido),David Brent,False,unreviewed_minor,False
+Q23829,The Office (2001),V_adult_uk,pt.wikipedia,The Office (Reino Unido),Gareth Keenan,False,unreviewed_minor,False
+Q477959,Shaun the Sheep (2007),NV_children,pt.wikipedia,Shaun the Sheep,"Shaun, O Carneiro",False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,pt.wikipedia,Shaun the Sheep,"Shaun, o Carneiro",False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,pt.wikipedia,Shaun the Sheep,"Shaun, the Sheep",False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,pt.wikipedia,Shaun the Sheep,Ovelha Choné,False,unreviewed_minor,False
+Q477959,Shaun the Sheep (2007),NV_children,pt.wikipedia,Shaun the Sheep,A Ovelha Choné,False,unreviewed_minor,False
+Q1460748,Timmy Time (2009),NV_children,pt.wikipedia,Timmy Time,A Hora do Timmy,False,name_variant_exact,True
+Q1460748,Timmy Time (2009),NV_children,pt.wikipedia,Timmy Time,Timmy e Seus Amigos,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,ro.wikipedia,Blackadder,Black Adder,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,ro.wikipedia,Blackadder,Blackadder Hall,False,unreviewed_minor,False
+Q477959,Shaun the Sheep (2007),NV_children,ro.wikipedia,Mielul Shaun,Shaun the Sheep,False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,ro.wikipedia,Piticul roșu,Red Dwarf,False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,ro.wikipedia,The Office (serial britanic),The Office (UK TV series),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,ro.wikipedia,The Office (serial britanic),The Office (British TV series),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,ro.wikipedia,The Office (serial britanic),The Office (serial TV britanic),False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,ru.wikipedia,Чёрная Гадюка (телесериал),Чёрная Гадюка,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,ru.wikipedia,Чёрная Гадюка (телесериал),Чёрная Гадюка (фильм),False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,ru.wikipedia,Чёрная Гадюка (телесериал),Черная Гадюка,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,ru.wikipedia,Чёрная Гадюка (телесериал),Черная Гадюка (телесериал),False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,ru.wikipedia,Чёрная Гадюка (телесериал),Черная Гадюка (фильм),False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,ru.wikipedia,Чёрная Гадюка (телесериал),Эдмунд Чёрная Змея,False,character,False
+Q49019,Blackadder (1983),S1_atkinson,ru.wikipedia,Чёрная Гадюка (телесериал),Blackadder,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,ru.wikipedia,Мистер Бин,Мистер бин (телешоу),False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,ru.wikipedia,Мистер Бин,Mr. Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,ru.wikipedia,Мистер Бин,Mr Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,ru.wikipedia,Мистер Бин,Мистер Бин (телесериал),False,same_work,True
+Q732383,Yes Minister (1980),V_adult_uk,ru.wikipedia,"Да, господин министр",Господин министр Да,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,ru.wikipedia,"Да, господин министр","Да, господин министр!",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,ru.wikipedia,"Да, господин министр","Да, господин премьер-министр!",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,ru.wikipedia,"Да, господин министр","Да, господин Премьер-министр",False,name_variant_exact,True
+Q1816205,The Thin Blue Line (1995),S1_atkinson,ru.wikipedia,Тонкая голубая линия (телесериал),Тонкая Голубая Линия (сериал),False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,ru.wikipedia,Барашек Шон,Shaun the Sheep,False,name_variant_exact,True
+Q637033,Little Britain (2003),V_adult_uk,ru.wikipedia,Маленькая Британия,Little Britain,False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,ru.wikipedia,Красный карлик (телесериал),Red Dwarf,False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,ru.wikipedia,"Офис (телесериал, Великобритания)",Офис (британский телесериал),False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,ru.wikipedia,Башни Фолти,Башни Фолти (сериал),False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,ru.wikipedia,Башни Фолти,Башни Фолти (телесериал),False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,ru.wikipedia,Башни Фолти,Fawlty Towers,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,ru.wikipedia,"Алло, алло!",Алло алло,False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,sh.wikipedia,The Office (UK),U uredu (UK),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,sh.wikipedia,The Office (UK),Ofis (britanska TV serija),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,sh.wikipedia,The Office (UK),"The Office (TV serija, UK)",False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,sh.wikipedia,Blackadder,Crna Guja,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,sh.wikipedia,'Allo 'Allo!,Allo allo,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,sh.wikipedia,'Allo 'Allo!,Allo! Allo!,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,sh.wikipedia,Yes Minister,"Yes, Prime Minister",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,sh.wikipedia,Yes Minister,Yes Prime Minister,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,sh.wikipedia,Yes Minister,"Yes, Minister",False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,sh.wikipedia,Yes Minister,"Da, ministre",False,unreviewed_minor,False
+Q732383,Yes Minister (1980),V_adult_uk,sh.wikipedia,Yes Minister,"Da, premijeru",False,unreviewed_minor,False
+Q590132,Pat & Mat (1982),NV_adult,sh.wikipedia,A je to!,A je to,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,simple.wikipedia,Fawlty Towers,Fawlty towers,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,simple.wikipedia,Mr. Bean,Mr bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,simple.wikipedia,Mr. Bean,Mr been,False,unreviewed_minor,False
+Q484020,Mr. Bean (1990),S1_atkinson,simple.wikipedia,Mr. Bean,Mr. Bean (Mr. Bean episode),True,section,False
+Q23829,The Office (2001),V_adult_uk,simple.wikipedia,The Office (British TV series),The Office (UK TV series),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,simple.wikipedia,The Office (British TV series),The Office (U.K. TV series),False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,simple.wikipedia,Shaun the Sheep,Shaun the Sheep (character),True,section,False
+Q477959,Shaun the Sheep (2007),NV_children,simple.wikipedia,Shaun the Sheep,Shaun The Sheep,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,simple.wikipedia,Shaun the Sheep,Shaun the sheep,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,simple.wikipedia,Shaun the Sheep,Shaun The sheep,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,simple.wikipedia,Shaun the Sheep,Off the Baa!,True,section,False
+Q477959,Shaun the Sheep (2007),NV_children,simple.wikipedia,Shaun the Sheep,Off the Baa,True,section,False
+Q477959,Shaun the Sheep (2007),NV_children,simple.wikipedia,Shaun the Sheep,Double Trouble (Shaun the Sheep),True,section,False
+Q477959,Shaun the Sheep (2007),NV_children,simple.wikipedia,Shaun the Sheep,The Kite (Shaun the Sheep),True,section,False
+Q477959,Shaun the Sheep (2007),NV_children,simple.wikipedia,Shaun the Sheep,Camping Chaos (Shaun the Sheep),True,section,False
+Q477959,Shaun the Sheep (2007),NV_children,simple.wikipedia,Shaun the Sheep,Shaun the Fugitive,True,section,False
+Q5902,Red Dwarf (1988),V_adult_uk,sk.wikipedia,Červený trpaslík (seriál),Červený trpaslík (TV seriál),False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,sk.wikipedia,Červený trpaslík (seriál),Red Dwarf,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,sk.wikipedia,Hotelík,Fawlty Towers,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,sk.wikipedia,Mr. Bean,Pán Bean,False,unreviewed_minor,False
+Q484020,Mr. Bean (1990),S1_atkinson,sk.wikipedia,Mr. Bean,Prázdniny pána Beana,True,section,False
+Q590132,Pat & Mat (1982),NV_adult,sk.wikipedia,Pat & Mat,Pat a Mat,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,sk.wikipedia,Pat & Mat,...A je to!,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,sk.wikipedia,Veselá farma,Na Veselej farme,False,unreviewed_minor,False
+Q477959,Shaun the Sheep (2007),NV_children,sk.wikipedia,Veselá farma,Ovečka Shaun,False,name_variant_exact,True
+Q1816205,The Thin Blue Line (1995),S1_atkinson,sk.wikipedia,Trampoty policajta,Zákon a neporiadok,False,unreviewed_minor,False
+Q49019,Blackadder (1983),S1_atkinson,sl.wikipedia,Črni gad (televizijska nadaljevanka),Černi gad,False,name_variant_near,True
+Q49019,Blackadder (1983),S1_atkinson,sl.wikipedia,Črni gad (televizijska nadaljevanka),Blackadder,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,sl.wikipedia,Pat & Mat,Pat in Mat,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,sl.wikipedia,Pat & Mat,Pat a Mat,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,sl.wikipedia,Pat & Mat,A je to!,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,sl.wikipedia,Pat & Mat,A je to,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,sq.wikipedia,Mr. Bean,Mr.Bean,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,sr.wikipedia,"Ало, ало!",Ало-Ало,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,sr.wikipedia,"Ало, ало!","`Ало, `Ало",False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,sr.wikipedia,"Ало, ало!","Ало, Ало",False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,sr.wikipedia,"Ало, ало!",'Allo 'Allo!,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,sr.wikipedia,Црна Гуја,Blackadder,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,sr.wikipedia,Овчица Шоне,Овчица шон,False,name_variant_near,True
+Q477959,Shaun the Sheep (2007),NV_children,sr.wikipedia,Овчица Шоне,Shaun the Sheep,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,sr.wikipedia,Овчица Шоне,Овнић Шон,False,unreviewed_minor,False
+Q23829,The Office (2001),V_adult_uk,sr.wikipedia,U kancelariji (britanska TV serija),The Office (britanska TV serija),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,sr.wikipedia,U kancelariji (britanska TV serija),Ofis (britanska TV serija),False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,sr.wikipedia,Фалични пансион,Fawlty Towers,False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,sv.wikipedia,Red Dwarf,Red dwarf,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,sv.wikipedia,Svarte Orm,Svarte orm,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,sv.wikipedia,Två snubbar,Pat & Mat,False,name_variant_exact,True
+Q590132,Pat & Mat (1982),NV_adult,sv.wikipedia,Två snubbar,Pat och Mat,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,sv.wikipedia,"'Allå, 'allå, 'emliga armén","'allå, 'allå, 'emliga armén",False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,sv.wikipedia,"'Allå, 'allå, 'emliga armén","Allå, Allå 'emliga armén",False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,sv.wikipedia,"'Allå, 'allå, 'emliga armén","'Allå 'allå, 'emliga armén",False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,sv.wikipedia,"'Allå, 'allå, 'emliga armén",Allå allå emliga armén,False,name_variant_exact,True
+Q425628,'Allo 'Allo! (1982),V_adult_uk,sv.wikipedia,"'Allå, 'allå, 'emliga armén",'Allo 'Allo!,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,sv.wikipedia,Pang i bygget,Fawlty Towers,False,name_variant_exact,True
+Q212731,Fawlty Towers (1975),V_adult_uk,sv.wikipedia,Pang i bygget,Faulty Towers,False,name_variant_exact,True
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,sv.wikipedia,Inte aktuellt,Not The Nine O'Clock News,False,name_variant_exact,True
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,sv.wikipedia,Inte aktuellt,Inte Aktuellt,False,same_work,True
+Q637033,Little Britain (2003),V_adult_uk,sv.wikipedia,Little Britain,Little Brittain,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,sv.wikipedia,Mr. Bean,Mr Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,sv.wikipedia,Mr. Bean,Den tecknade Mr. Bean,True,section,False
+Q484020,Mr. Bean (1990),S1_atkinson,sv.wikipedia,Mr. Bean,Mr. Bean (animerad serie),False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,sv.wikipedia,"Javisst, herr minister",Javisst herr minister,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,sv.wikipedia,"Javisst, herr minister",Yes Minister,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,sv.wikipedia,"Javisst, herr minister","Javisst, herr premiärminister",True,section,False
+Q484020,Mr. Bean (1990),S1_atkinson,th.wikipedia,มิสเตอร์บีน,Mr. Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,th.wikipedia,มิสเตอร์บีน,Mr.Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,th.wikipedia,มิสเตอร์บีน,มิสเตอร์ บีน,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,th.wikipedia,แกะซ่าฮายกก๊วน,Shaun the Sheep,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,tr.wikipedia,Mr. Bean,Mr BEAN,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,tr.wikipedia,Mr. Bean,Mr. bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,tr.wikipedia,Mr. Bean,Mr.Bean,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,tr.wikipedia,Emret Bakanım,Yes Minister,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,tr.wikipedia,Emret Bakanım,Emret bakanım,False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,tr.wikipedia,The Office (Birleşik Krallık dizisi),The Office (İngiliz TV dizisi),False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,uk.wikipedia,Чорна гадюка (серіал),Чорна Гадюка (телесеріал),False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,uk.wikipedia,Чорна гадюка (серіал),Чорна Гадюка,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,uk.wikipedia,Містер Бін (телесеріал),Mr. Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,uk.wikipedia,Містер Бін (телесеріал),Містер Бін,False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,uk.wikipedia,"Офіс (телесеріал, Велика Британія)",Офіс (Британський телесеріал),False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,uk.wikipedia,"Офіс (телесеріал, Велика Британія)","Офіс (телесеріал, Великобританія)",False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,uk.wikipedia,Червоний карлик (телесеріал),Red Dwarf,False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,uk.wikipedia,Червоний карлик (телесеріал),Red dwarf,False,name_variant_exact,True
+Q685225,Pingu (1990),NV_children,uk.wikipedia,Pingu,Пінгу,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,ur.wikipedia,مسٹر بین,Mr. Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,ur.wikipedia,مسٹر بین,مسٹر بين,False,name_variant_near,True
+Q590132,Pat & Mat (1982),NV_adult,ur.wikipedia,پیٹ اور میٹ,پٹ اور مٹ,False,name_variant_near,True
+Q590132,Pat & Mat (1982),NV_adult,ur.wikipedia,پیٹ اور میٹ,پيٹ اور ميٹ,False,unreviewed_minor,False
+Q484020,Mr. Bean (1990),S1_atkinson,uz.wikipedia,Janob Bean,Mister Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,uz.wikipedia,Janob Bean,Mister Bin,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,uz.wikipedia,Janob Bean,Janob Bin,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,vi.wikipedia,Chú cừu Shaun,Shaun the Sheep,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,vi.wikipedia,Chú cừu Shaun,Những chú cừu thông minh,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,vi.wikipedia,Chú cừu Shaun,Shaun The Sheep,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,vi.wikipedia,Chú cừu Shaun,Cừu quê ra phố (phim truyền hình),False,name_variant_exact,True
+Q1460748,Timmy Time (2009),NV_children,vi.wikipedia,Chuyện của cừu Timmy,Timmy Time,False,name_variant_exact,True
+Q23829,The Office (2001),V_adult_uk,vi.wikipedia,The Office (phim truyền hình Anh),The Office (British TV series),False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,zh-yue.wikipedia,首相你想點,Yes Minister,False,name_variant_exact,True
+Q685225,Pingu (1990),NV_children,zh.wikipedia,企鵝家族,Pingu,False,name_variant_exact,True
+Q685225,Pingu (1990),NV_children,zh.wikipedia,企鵝家族,小企鵝Pingu,False,unreviewed_minor,False
+Q484020,Mr. Bean (1990),S1_atkinson,zh.wikipedia,戇豆先生,憨豆先生,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,zh.wikipedia,戇豆先生,豆豆秀,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,zh.wikipedia,戇豆先生,豆豆先生,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,zh.wikipedia,戇豆先生,Mr. Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,zh.wikipedia,戇豆先生,戇豆,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,zh.wikipedia,戇豆先生,憨豆,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,zh.wikipedia,戇豆先生,Mr Bean,False,name_variant_exact,True
+Q484020,Mr. Bean (1990),S1_atkinson,zh.wikipedia,戇豆先生,泰迪 (戇豆先生),True,section,False
+Q732383,Yes Minister (1980),V_adult_uk,zh.wikipedia,是，大臣,首相你想点,False,unreviewed_minor,False
+Q732383,Yes Minister (1980),V_adult_uk,zh.wikipedia,是，大臣,是的大臣,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,zh.wikipedia,是，大臣,是的首相,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,zh.wikipedia,是，大臣,是的，首相,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,zh.wikipedia,是，大臣,是，首相,False,other_work,False
+Q732383,Yes Minister (1980),V_adult_uk,zh.wikipedia,是，大臣,部長大人,False,unreviewed_minor,False
+Q732383,Yes Minister (1980),V_adult_uk,zh.wikipedia,是，大臣,好的，首相,False,unreviewed_minor,False
+Q732383,Yes Minister (1980),V_adult_uk,zh.wikipedia,是，大臣,大臣你想點,False,name_variant_exact,True
+Q732383,Yes Minister (1980),V_adult_uk,zh.wikipedia,是，大臣,首相大人,False,unreviewed_minor,False
+Q732383,Yes Minister (1980),V_adult_uk,zh.wikipedia,是，大臣,首相你想點,False,other_work,False
+Q732383,Yes Minister (1980),V_adult_uk,zh.wikipedia,是，大臣,伯纳德·伍利,True,section,False
+Q732383,Yes Minister (1980),V_adult_uk,zh.wikipedia,是，大臣,吉姆·哈克,True,section,False
+Q732383,Yes Minister (1980),V_adult_uk,zh.wikipedia,是，大臣,白金汉宫趣事,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,zh.wikipedia,黑爵士,Blackadder,False,name_variant_exact,True
+Q49019,Blackadder (1983),S1_atkinson,zh.wikipedia,黑爵士,黑蝰蛇,False,unreviewed_minor,False
+Q49019,Blackadder (1983),S1_atkinson,zh.wikipedia,黑爵士,Black adder,False,name_variant_exact,True
+Q5902,Red Dwarf (1988),V_adult_uk,zh.wikipedia,红矮星号,Red Dwarf,False,name_variant_exact,True
+Q637033,Little Britain (2003),V_adult_uk,zh.wikipedia,小不列颠,大英國小人物,False,name_variant_exact,True
+Q637033,Little Britain (2003),V_adult_uk,zh.wikipedia,小不列颠,小小小英國,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,zh.wikipedia,小羊肖恩,Shaun the Sheep,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,zh.wikipedia,小羊肖恩,超級無敵羊咩咩,False,name_variant_exact,True
+Q477959,Shaun the Sheep (2007),NV_children,zh.wikipedia,小羊肖恩,笑笑羊,False,name_variant_exact,True
+Q1460748,Timmy Time (2009),NV_children,zh.wikipedia,小小羊蒂米,咪咪羊,False,name_variant_exact,True
+Q1460748,Timmy Time (2009),NV_children,zh.wikipedia,小小羊蒂米,咪咪羊上學趣,False,name_variant_exact,True
+Q1460748,Timmy Time (2009),NV_children,zh.wikipedia,小小羊蒂米,羊咩咩上學去,False,name_variant_exact,True
+Q1816205,The Thin Blue Line (1995),S1_atkinson,zh.wikipedia,细蓝线 (英国电视剧),憨豆警局,False,name_variant_exact,True
+Q1816205,The Thin Blue Line (1995),S1_atkinson,zh.wikipedia,细蓝线 (英国电视剧),憨豆警长,False,unreviewed_minor,False

@@ -71,3 +71,19 @@ def test_valid_checkpoint_entry_is_kept(data_root, registry, real_pageviews_payl
     run(data_root, registry, fc, t, today=date(2026, 12, 3))
     s = run(data_root, registry, fc, t, today=date(2026, 12, 20))
     assert s["checkpoint_entries_dropped"] == 0 and s["requests"] == 0
+
+
+def test_partial_failure_fails_loudly_but_keeps_progress(data_root, registry, real_pageviews_payload):
+    import pytest
+    from ingestion.common.http import FetchResult
+
+    class Flaky(FakeConnector):
+        def fetch_pageviews(self, project, article, start, end, granularity):
+            if article == "Bad":
+                return FetchResult(url="u", status=429, body=None, records=[])
+            return super().fetch_pageviews(project, article, start, end, granularity)
+
+    with pytest.raises(RuntimeError, match="1 of 2 targets failed"):
+        run(data_root, registry, Flaky(real_pageviews_payload),
+            [Target("en.wikipedia", "Good"), Target("en.wikipedia", "Bad")], today=date(2026, 12, 3))
+    assert load_checkpoint(data_root)["en.wikipedia|Good"]["last_month"] == "2026-11-01"

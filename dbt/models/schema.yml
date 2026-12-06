@@ -20,3 +20,46 @@ models:
     columns:
       - name: coverage_share
         tests: [not_null]
+  - name: gold_entity_attention_monthly
+    description: "Series x Wikipedia edition x month pageviews for the corpus panel. Editions are not countries; pageviews are requests, not people."
+    columns:
+      - name: views
+        tests: [not_null]
+    tests:
+      - dbt_utils_free_unique_combo:
+          columns: "qid, project, period_start"
+  - name: gold_entity_coverage
+    columns:
+      - name: qid
+        tests: [unique, not_null]
+  - name: gold_entity_attention_total_monthly
+    description: "Series x edition x month: article views + included redirect views. Editions are not countries; pageviews are requests, not people."
+    columns:
+      - name: views_total
+        tests: [not_null]
+    tests:
+      - dbt_utils_free_unique_combo:
+          columns: "qid, project, period_start"
+  - name: gold_concentration_yearly
+    description: "Series x year: entropy, effective number of editions (exp H and 1/HHI), HHI, evenness, English share. Complete years only."
+    columns:
+      - name: hhi
+        tests: [not_null]
+    tests:
+      - dbt_utils_free_unique_combo:
+          columns: "qid, year"
+  - name: gold_persistence
+    description: "Series: log-linear trend, AR(1) of detrended log monthly views, half-life, last/first year ratio, share stability."
+    columns:
+      - name: qid
+        tests: [unique, not_null]
+  - name: gold_cell_measures
+    description: "Cell means of series-level measures. Descriptive."
+    columns:
+      - name: cell
+        tests: [unique, not_null]
+  - name: silver_edition_totals_monthly
+    description: "Edition x month total user pageviews (platform baseline). Latest extraction wins."
+    tests:
+      - dbt_utils_free_unique_combo:
+          columns: "project, period_start"

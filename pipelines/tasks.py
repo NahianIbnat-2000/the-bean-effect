@@ -62,8 +62,88 @@ def canonical_titles() -> dict[str, str]:
         return {}
 
 
+def targets_from_corpus() -> list[Target]:
+    """Corpus panel targets (research/corpus/panel_targets.csv) plus the seed list."""
+    import csv
+    p = ROOT / "research" / "corpus" / "panel_targets.csv"
+    if not p.exists():
+        return []
+    return [Target(r["project"], r["article"]) for r in csv.DictReader(p.open(encoding="utf-8"))]
+
+
+def targets_from_redirects() -> list[Target]:
+    """Included redirect titles (former titles and alternative names), see research/redirects.py."""
+    import csv
+    p = ROOT / "research" / "corpus" / "redirect_targets.csv"
+    if not p.exists():
+        return []
+    return [Target(r["project"], r["redirect"]) for r in csv.DictReader(p.open(encoding="utf-8"))
+            if r["included"] == "True"]
+
+
+def targets_from_moves() -> list[Target]:
+    """Verified former titles from the move log, see research/title_moves.py."""
+    import csv
+    p = ROOT / "research" / "corpus" / "title_moves.csv"
+    if not p.exists():
+        return []
+    return [Target(r["project"], r["old"]) for r in csv.DictReader(p.open(encoding="utf-8"))
+            if r["status"] in ("date_bounded", "override_excluded_redirect")]
+
+
+def all_targets() -> list[Target]:
+    seen, out = set(), []
+    for t in targets_from_seed() + targets_from_corpus() + targets_from_redirects() + targets_from_moves():
+        k = (t.project, t.article.replace("_", " "))
+        if k not in seen:
+            seen.add(k)
+            out.append(t)
+    return out
+
+
 def task_ingest_pageviews(run_id: str | None = None) -> dict:
-    return run_incremental(DATA, load_registry(), WikimediaConnector(), targets_from_seed(), run_id=run_id or _run_id())
+    from ingestion.common.http import PoliteClient
+    # 3 s between requests: ~500 targets take about half an hour on a first run, then one request per target per month
+    conn = WikimediaConnector(PoliteClient(min_interval_s=float(os.environ.get("BEAN_WIKIMEDIA_INTERVAL_S", "3")),
+                                           base_backoff_s=60, max_attempts=6))
+    return run_incremental(DATA, load_registry(), conn, all_targets(), run_id=run_id or _run_id())
+
+
+def task_ingest_edition_totals(run_id: str | None = None) -> dict:
+    """Platform baseline: monthly total user pageviews of every panel edition (one request each).
+    Refetched in full each run (about 80 small requests); silver keeps the latest extraction."""
+    import csv
+    from datetime import date
+    from ingestion.common.bronze import safe_key, write_bronze
+    from ingestion.common.http import PoliteClient
+    from ingestion.wikimedia.connector import PAGEVIEWS_FIRST_DAY, aggregate_url
+    from pipelines.wikimedia_incremental import last_complete_month
+    from compliance.decision import enforce
+    reg = load_registry()
+    enforce(reg, "wikimedia_pageviews", "aggregate", "ingest")
+    pol = reg.category("wikimedia_pageviews", "aggregate").policy_version
+    p = ROOT / "research" / "corpus" / "panel_targets.csv"
+    projects = sorted({r["project"] for r in csv.DictReader(p.open(encoding="utf-8"))}) if p.exists() else []
+    rid = run_id or _run_id()
+    client = PoliteClient(min_interval_s=float(os.environ.get("BEAN_WIKIMEDIA_INTERVAL_S", "3")),
+                          base_backoff_s=60, max_attempts=6)
+    end = last_complete_month(datetime.now(timezone.utc).date())
+    end = date(end.year, end.month, 28)
+    stats = {"editions": len(projects), "ok": 0, "failed": []}
+    with record_run(DATA, "wikimedia_ingestion_dag", "fetch_edition_totals", rid) as rec:
+        rec["records_in"] = len(projects)
+        for proj in projects:
+            res = client.get(aggregate_url(proj, PAGEVIEWS_FIRST_DAY, end))
+            if not res.ok:
+                stats["failed"].append(proj)
+                continue
+            write_bronze(DATA, "wikimedia_pageviews", "aggregate", safe_key(proj), res.body, res.url[:200],
+                         res.status, rid, pol, extra={"data_category": "aggregate"})
+            stats["ok"] += 1
+        rec["records_out"] = stats["ok"]
+        if stats["failed"]:
+            raise RuntimeError(f"{len(stats['failed'])} editions failed: {stats['failed'][:10]}; retry refetches all")
+    return stats
 
 
 def task_build_staging(run_id: str | None = None) -> dict:
@@ -75,7 +155,8 @@ def task_build_staging(run_id: str | None = None) -> dict:
 
 def task_dbt(command: str = "build", run_id: str | None = None) -> None:
     with record_run(DATA, "transform_dag", f"dbt_{command}", run_id):
-        env = {**os.environ, "BEAN_DATA_ROOT": str(DATA.resolve()), "BEAN_WAREHOUSE": str(WAREHOUSE.resolve())}
+        env = {**os.environ, "BEAN_DATA_ROOT": str(DATA.resolve()), "BEAN_WAREHOUSE": str(WAREHOUSE.resolve()),
+               "BEAN_REPO_ROOT": str(ROOT.resolve())}
         WAREHOUSE.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(["dbt", command, "--project-dir", str(ROOT / "dbt"), "--profiles-dir", str(ROOT / "dbt")],
                        check=True, env=env)

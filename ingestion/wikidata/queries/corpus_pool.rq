@@ -1,0 +1,19 @@
+# Corpus candidate pool (protocol v1 + amendment 1). Placeholders filled from
+# research/corpus/id_candidates.csv rows marked chosen = y.
+SELECT ?item ?itemLabel ?enTitle ?sitelinks (MIN(?date) AS ?start)
+       (GROUP_CONCAT(DISTINCT STRAFTER(STR(?origin), "entity/"); separator="|") AS ?origins)
+       (GROUP_CONCAT(DISTINCT STRAFTER(STR(?genre), "entity/"); separator="|") AS ?genres)
+WHERE {
+  VALUES ?genre { {{GENRES}} }
+  ?item wdt:P136 ?genre ;
+        wikibase:sitelinks ?sitelinks .
+  FILTER(?sitelinks >= 6)
+  ?item wdt:P31 ?cls . ?cls wdt:P279* wd:{{TV_CLASS}} .
+  ?enArticle schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?enTitle .
+  OPTIONAL { ?item wdt:P580 ?d1 . }
+  OPTIONAL { ?item wdt:P577 ?d2 . }
+  BIND(COALESCE(?d1, ?d2) AS ?date)
+  OPTIONAL { ?item wdt:P495 ?origin . }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". ?item rdfs:label ?itemLabel . }
+}
+GROUP BY ?item ?itemLabel ?enTitle ?sitelinks

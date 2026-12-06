@@ -8,6 +8,9 @@ macro-paths: ["macros"]
 vars:
   data_root: "{{ env_var('BEAN_DATA_ROOT', 'data') }}"
   track_b_enabled: false
+  # Attention measures use complete calendar years only (data start 2015-07).
+  measure_start_year: 2016
+  measure_end_year: 2025
 models:
   bean_effect:
     staging: {+materialized: view, +schema: staging}

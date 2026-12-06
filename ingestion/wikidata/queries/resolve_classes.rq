@@ -1,5 +1,22 @@
-# Pre-check: resolve the QIDs used by corpus_candidates.rq from their English labels.
-SELECT ?item ?label WHERE {
-  VALUES ?label { "television series"@en "comedy"@en "Rowan Atkinson"@en "United Kingdom"@en }
-  ?item rdfs:label ?label .
+# Phase 2 pre-check: list every Wikidata item whose English label exactly matches
+# one of the concepts the corpus protocol needs, with description, type and
+# sitelink count, so a human can choose the right QID for each concept.
+SELECT ?label ?item ?description ?sitelinks
+       (GROUP_CONCAT(DISTINCT ?typeLabel; separator=" | ") AS ?types)
+WHERE {
+  VALUES ?label {
+    "television series"@en "animated television series"@en "animated series"@en
+    "comedy"@en "television comedy"@en "sitcom"@en "sketch comedy"@en
+    "comedy television series"@en "slapstick"@en
+    "Rowan Atkinson"@en "United Kingdom"@en
+    "no linguistic content"@en "television series season"@en
+    "children's television series"@en "children's television"@en
+    "preschool television"@en "children's animated series"@en "children's comedy"@en
+  }
+  ?item rdfs:label ?label ;
+        wikibase:sitelinks ?sitelinks .
+  OPTIONAL { ?item schema:description ?description . FILTER(LANG(?description) = "en") }
+  OPTIONAL { ?item wdt:P31 ?type . ?type rdfs:label ?typeLabel . FILTER(LANG(?typeLabel) = "en") }
 }
+GROUP BY ?label ?item ?description ?sitelinks
+ORDER BY ?label DESC(?sitelinks)

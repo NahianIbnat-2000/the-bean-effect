@@ -14,7 +14,7 @@ L = likelihood, I = impact (Low / Med / High). Owner is Nahian Ibnat unless stat
 | R08 | Wikipedia language editions misread as countries | A | Med | High | Fixed wording rules on site and in reports; no maps from editions | Review checklist | Open |
 | R09 | Pageviews misread as people | A | Med | Med | Label as "requests"; user agent only | Review checklist | Open |
 | R10 | Comparison corpus picked by convenience | A | Med | High | Selection criteria written before querying (corpus_selection.md); selection log kept | Any entity added without a log entry | Open |
-| R11 | Verbal / non-verbal coding is subjective | A/B | High | Med | Coding protocol with evidence field; second coder (human) on all entities; agreement reported | Disagreement rate | Open |
+| R11 | Verbal / non-verbal and audience coding is subjective; single coder (amendment 3) | A/B | High | Med | Blind, randomised sheet; evidence quote per code; exclusions with reasons; limitation stated with every corpus-based result | No reliability statistic possible | Accepted |
 | R12 | WDQS backend migration breaks queries | A | Med | Low | Endpoint in config; contract test | Query failures | Open |
 | R13 | Airflow on Windows unstable or memory-heavy | A | Med | Med | Docker Desktop + WSL 2; pipeline logic runnable without Airflow | Container restarts | Open |
 | R14 | Restricted data leaks into public export | A/B | Low | High | Export guard + CI test on every push + synthetic-fixture tests | Guard failure | Mitigating |

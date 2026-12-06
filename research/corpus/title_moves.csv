@@ -1,0 +1,84 @@
+qid,title,cell,project,target_article,old,new,moved_at,rev_timestamp,status
+Q590132,Pat & Mat (1982),NV_adult,ar.wikipedia,زينغو ورينغو,زينغو و رينغو,زينغو ورينغو,2015-11-06T13:20:12Z,2015-11-06T13:20:11Z,already_included_redirect
+Q590132,Pat & Mat (1982),NV_adult,ary.wikipedia,پات و مات,بات و مات,پات و مات,2026-09-08T21:23:36Z,2026-09-08T21:23:36Z,already_included_redirect
+Q590132,Pat & Mat (1982),NV_adult,hr.wikipedia,A je to!,Pat i Mat,A je to!,2019-01-05T17:16:29Z,2019-01-05T17:16:29Z,already_included_redirect
+Q590132,Pat & Mat (1982),NV_adult,ur.wikipedia,پیٹ اور میٹ,پٹ اور مٹ,پیٹ اور میٹ,2017-08-18T06:40:57Z,2017-08-18T06:40:57Z,already_included_redirect
+Q1460748,Timmy Time (2009),NV_children,cs.wikipedia,Kamarád Timmy,Timmy Time,Kamarád Timmy,2016-08-06T13:30:28Z,2016-08-06T13:30:28Z,already_included_redirect
+Q1460748,Timmy Time (2009),NV_children,el.wikipedia,Timmy Time,Timmy time,Timmy Time,2019-08-25T12:49:42Z,2019-08-25T12:49:42Z,already_included_redirect
+Q1460748,Timmy Time (2009),NV_children,es.wikipedia,Timmy y sus amigos,Timmy y sus Amigos,Timmy y sus amigos,2019-07-02T03:10:16Z,2019-07-02T03:10:15Z,already_included_redirect
+Q1460748,Timmy Time (2009),NV_children,pl.wikipedia,To Timmy!,Timmy i przyjaciele,To Timmy!,2021-07-07T13:10:05Z,2021-07-07T13:10:05Z,already_included_redirect
+Q1460748,Timmy Time (2009),NV_children,vi.wikipedia,Chuyện của cừu Timmy,Timmy Time,Chuyện của cừu Timmy,2024-03-25T10:29:08Z,2024-03-25T10:29:08Z,already_included_redirect
+Q477959,Shaun the Sheep (2007),NV_children,ar.wikipedia,الخروف شون,شون ذا شيب,الخروف شون,2017-05-26T20:16:04Z,2017-05-26T20:16:04Z,already_included_redirect
+Q477959,Shaun the Sheep (2007),NV_children,ca.wikipedia,El xai Shaun,El Xai Shaun,El xai Shaun,2025-12-23T17:56:41Z,2025-12-23T17:56:40Z,already_included_redirect
+Q477959,Shaun the Sheep (2007),NV_children,ckb.wikipedia,شۆنی مەڕ,شاونی مەڕ,شۆنی مەڕ,2021-01-02T00:32:58Z,2021-01-02T00:32:58Z,override_excluded_redirect
+Q477959,Shaun the Sheep (2007),NV_children,ckb.wikipedia,شۆنی مەڕ,شاونی مەڕەکان,شاونی مەڕ,2020-12-06T18:09:52Z,2020-12-06T18:09:51Z,override_excluded_redirect
+Q477959,Shaun the Sheep (2007),NV_children,ckb.wikipedia,شۆنی مەڕ,شوانی مەڕەکان,شاونی مەڕەکان,2020-12-09T20:13:10Z,2020-12-06T18:06:08Z,date_bounded
+Q477959,Shaun the Sheep (2007),NV_children,en.wikipedia,Shaun the Sheep,Shaun the Sheep (British animated TV series),Shaun the Sheep,2025-05-20T22:10:34Z,2025-05-20T22:10:31Z,already_included_redirect
+Q477959,Shaun the Sheep (2007),NV_children,fa.wikipedia,شان گوسفنده,بره ناقلا,شان گوسفنده,2020-05-11T16:08:07Z,2020-05-11T16:08:06Z,already_included_redirect
+Q477959,Shaun the Sheep (2007),NV_children,fa.wikipedia,شان گوسفنده,گوسفند ناقلا,بره ناقلا,2020-01-10T18:27:32Z,2020-01-10T18:27:31Z,already_included_redirect
+Q477959,Shaun the Sheep (2007),NV_children,jv.wikipedia,Shaun the Sheep,Shaun The Sheep,Shaun the Sheep,2021-07-22T14:54:11Z,2021-07-22T14:54:11Z,already_included_redirect
+Q477959,Shaun the Sheep (2007),NV_children,ko.wikipedia,못말리는 어린양 숀,못말리는 어린 양 숀,못말리는 어린양 숀,2019-10-26T23:03:10Z,2019-10-26T23:03:09Z,already_included_redirect
+Q477959,Shaun the Sheep (2007),NV_children,mn.wikipedia,Шон хонь,Шаун хонь,Шон хонь,2021-10-19T01:31:33Z,2021-10-19T01:31:33Z,date_bounded
+Q477959,Shaun the Sheep (2007),NV_children,nl.wikipedia,Shaun the Sheep (televisieserie),Shaun the Scheep (televisieserie),Shaun the Sheep (televisieserie),2017-12-25T07:27:12Z,2017-12-25T07:27:12Z,date_bounded
+Q477959,Shaun the Sheep (2007),NV_children,nl.wikipedia,Shaun the Sheep (televisieserie),Shaun het Schaap (televisieserie),Shaun the Scheep (televisieserie),2017-12-25T07:25:27Z,2017-12-25T07:25:27Z,already_included_redirect
+Q477959,Shaun the Sheep (2007),NV_children,nl.wikipedia,Shaun the Sheep (televisieserie),Shaun het Schaap,Shaun the Sheep (televisieserie),2016-03-16T16:20:16Z,2016-03-16T16:20:16Z,date_bounded
+Q477959,Shaun the Sheep (2007),NV_children,ro.wikipedia,Mielul Shaun,Shaun the Sheep,Mielul Shaun,2015-09-04T13:11:16Z,2015-09-04T13:11:16Z,already_included_redirect
+Q477959,Shaun the Sheep (2007),NV_children,sr.wikipedia,Овчица Шоне,Овнић Шон,Овчица Шоне,2015-09-19T18:42:39Z,2015-09-19T18:42:38Z,override_excluded_redirect
+Q477959,Shaun the Sheep (2007),NV_children,sr.wikipedia,Овчица Шоне,Овчица Шон,Овнић Шон,2015-08-27T20:06:16Z,2015-08-27T20:06:16Z,date_bounded
+Q477959,Shaun the Sheep (2007),NV_children,vi.wikipedia,Chú cừu Shaun,Cừu quê ra phố (phim truyền hình),Chú cừu Shaun,2021-12-01T07:19:26Z,2021-12-01T07:19:25Z,already_included_redirect
+Q477959,Shaun the Sheep (2007),NV_children,vi.wikipedia,Chú cừu Shaun,Những chú cừu thông minh,Cừu quê ra phố (phim truyền hình),2021-08-12T16:08:01Z,2021-08-12T16:08:00Z,already_included_redirect
+Q477959,Shaun the Sheep (2007),NV_children,vi.wikipedia,Chú cừu Shaun,Những Chú Cừu Thông Minh,Những chú cừu thông minh,2019-12-24T08:36:54Z,2019-12-24T08:36:54Z,date_bounded
+Q477959,Shaun the Sheep (2007),NV_children,vi.wikipedia,Chú cừu Shaun,Shaun the Sheep,Những Chú Cừu Thông Minh,2019-11-22T05:27:02Z,2019-11-22T05:27:01Z,already_included_redirect
+Q685225,Pingu (1990),NV_children,fr.wikipedia,Pingu,Le Pingu Show,Pingu,2018-12-24T16:15:13Z,2018-12-24T16:15:12Z,override_excluded_redirect
+Q685225,Pingu (1990),NV_children,uk.wikipedia,Pingu,Пінгу,Pingu,2024-01-06T17:37:27Z,2024-01-06T17:37:27Z,already_included_redirect
+Q1816205,The Thin Blue Line (1995),S1_atkinson,en.wikipedia,The Thin Blue Line (British TV series),The Thin Blue Line (TV series),The Thin Blue Line (British TV series),2021-11-19T21:51:26Z,2021-11-19T21:51:25Z,date_bounded
+Q1816205,The Thin Blue Line (1995),S1_atkinson,fa.wikipedia,خط باریک آبی (مجموعه تلویزیونی),خط باریک ابی (مجموعه تلویزیونی),خط باریک آبی (مجموعه تلویزیونی),2015-12-26T18:07:06Z,2015-12-26T18:07:05Z,already_included_redirect
+Q1816205,The Thin Blue Line (1995),S1_atkinson,pl.wikipedia,Cienka niebieska linia (serial telewizyjny),Cienka niebieska linia,Cienka niebieska linia (serial telewizyjny),2016-04-13T21:23:55Z,2016-04-13T21:23:54Z,date_bounded
+Q1816205,The Thin Blue Line (1995),S1_atkinson,zh.wikipedia,细蓝线 (英国电视剧),The Thin Blue Line (British TV series),细蓝线 (英国电视剧),2022-11-16T01:16:03Z,2022-11-16T01:16:03Z,date_bounded
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,ca.wikipedia,Not the Nine O'Clock News,Not the Nine O'clock News,Not the Nine O'Clock News,2022-06-28T23:47:47Z,2022-06-28T23:47:47Z,already_included_redirect
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,pl.wikipedia,Not the Nine O’Clock News,Not the Nine O'Clock News,Not the Nine O’Clock News,2018-04-01T18:05:55Z,2018-04-01T18:05:55Z,already_included_redirect
+Q2044417,Not the Nine O'Clock News (1979),S1_atkinson,sv.wikipedia,Inte aktuellt,Inte Aktuellt,Inte aktuellt,2026-02-23T13:02:59Z,2026-02-23T13:02:58Z,already_included_redirect
+Q484020,Mr. Bean (1990),S1_atkinson,am.wikipedia,ሚስተር ቢን,ሚስተር በኧን,ሚስተር ቢን,2016-06-28T15:43:01Z,2016-06-28T15:43:01Z,already_included_redirect
+Q484020,Mr. Bean (1990),S1_atkinson,ar.wikipedia,مستر بين,سيد بين,مستر بين,2025-06-01T11:15:32Z,2025-06-01T11:15:32Z,already_included_redirect
+Q484020,Mr. Bean (1990),S1_atkinson,ary.wikipedia,مستر بين,مستر بين (1990),مستر بين,2026-08-23T16:10:40Z,2026-08-23T16:10:40Z,already_included_redirect
+Q484020,Mr. Bean (1990),S1_atkinson,el.wikipedia,Mr. Bean,Μίστερ Μπην,Mr. Bean,2016-10-08T20:04:07Z,2016-10-08T20:04:07Z,already_included_redirect
+Q484020,Mr. Bean (1990),S1_atkinson,en.wikipedia,Mr. Bean,Mr. Bean: Live Action Series,Mr. Bean,2023-10-31T07:58:34Z,2023-10-31T07:58:33Z,override_excluded_redirect
+Q484020,Mr. Bean (1990),S1_atkinson,mk.wikipedia,Мистер Бин,Господин Бин,Мистер Бин,2021-08-14T17:01:17Z,2021-08-14T17:01:16Z,already_included_redirect
+Q484020,Mr. Bean (1990),S1_atkinson,pt.wikipedia,Mr. Bean: The Series,Mr. Bean: A Série,Mr. Bean: The Series,2026-08-18T22:44:13Z,2026-08-18T22:44:13Z,already_included_redirect
+Q484020,Mr. Bean (1990),S1_atkinson,pt.wikipedia,Mr. Bean: The Series,Mr. Bean (série),Mr. Bean: The Series,2020-02-28T00:21:08Z,2020-02-28T00:21:07Z,already_included_redirect
+Q484020,Mr. Bean (1990),S1_atkinson,pt.wikipedia,Mr. Bean: The Series,Mr. Bean (série de 1990),Mr. Bean (série),2019-11-19T14:35:35Z,2019-11-19T14:35:34Z,already_included_redirect
+Q484020,Mr. Bean (1990),S1_atkinson,pt.wikipedia,Mr. Bean: The Series,Mr. Bean,Mr. Bean (série),2019-11-05T02:26:13Z,2019-11-05T02:26:12Z,already_included_redirect
+Q484020,Mr. Bean (1990),S1_atkinson,ru.wikipedia,Мистер Бин,Мистер Бин (телесериал),Мистер Бин,2025-11-15T15:04:47Z,2025-11-15T15:04:46Z,already_included_redirect
+Q484020,Mr. Bean (1990),S1_atkinson,sk.wikipedia,Mr. Bean,Pán Bean,Mr. Bean,2016-01-24T09:42:30Z,2016-01-24T09:42:30Z,override_excluded_redirect
+Q484020,Mr. Bean (1990),S1_atkinson,vi.wikipedia,Mr. Bean,Ngài Bean,Mr. Bean,2025-08-30T17:07:55Z,2025-08-30T17:07:54Z,date_bounded
+Q49019,Blackadder (1983),S1_atkinson,ca.wikipedia,L'escurçó negre,L'Escurçó Negre,L'escurçó negre,2022-06-28T23:52:14Z,2022-06-28T23:52:14Z,already_included_redirect
+Q49019,Blackadder (1983),S1_atkinson,uk.wikipedia,Чорна гадюка (серіал),Чорна гадюка,Чорна гадюка (серіал),2018-11-26T16:01:17Z,2018-11-26T16:01:17Z,date_bounded
+Q212731,Fawlty Towers (1975),V_adult_uk,ru.wikipedia,Башни Фолти,Башни Фолти (телесериал),Башни Фолти,2022-03-02T06:23:00Z,2022-03-02T06:22:59Z,already_included_redirect
+Q212731,Fawlty Towers (1975),V_adult_uk,sk.wikipedia,Hotelík,Fawlty Towers,Hotelík,2015-12-13T19:48:24Z,2015-12-13T19:48:24Z,already_included_redirect
+Q23829,The Office (2001),V_adult_uk,arz.wikipedia,ذا اوفيس (مسلسل تيليڤيزيون بريطانى),ذا اوفيس (مسلسل تليفزيون بريطانى),ذا اوفيس (مسلسل تيليڤيزيون بريطانى),2024-02-24T17:41:41Z,2024-02-24T17:41:41Z,already_included_redirect
+Q23829,The Office (2001),V_adult_uk,ca.wikipedia,The Office (sèrie de televisió de 2001),The Office (sèrie britànica),The Office (sèrie de televisió de 2001),2023-05-04T15:42:57Z,2023-05-04T15:42:57Z,already_included_redirect
+Q23829,The Office (2001),V_adult_uk,ca.wikipedia,The Office (sèrie de televisió de 2001),The Office,The Office (sèrie britànica),2019-11-12T01:30:10Z,2019-11-12T01:30:09Z,date_bounded
+Q23829,The Office (2001),V_adult_uk,en.wikipedia,The Office (British TV series),The Office (UK TV series),The Office (British TV series),2019-06-07T04:37:19Z,2019-06-07T04:37:19Z,already_included_redirect
+Q23829,The Office (2001),V_adult_uk,es.wikipedia,The Office (serie británica),The Office (versión británica),The Office (serie británica),2020-12-19T23:43:47Z,2020-12-19T23:43:46Z,already_included_redirect
+Q23829,The Office (2001),V_adult_uk,ro.wikipedia,The Office (serial britanic),The Office (serial TV britanic),The Office (serial britanic),2025-08-18T12:31:55Z,2025-08-18T12:31:54Z,already_included_redirect
+Q23829,The Office (2001),V_adult_uk,simple.wikipedia,The Office (British TV series),The Office (U.K. TV series),The Office (British TV series),2020-02-06T02:30:55Z,2020-02-06T02:30:55Z,already_included_redirect
+Q23829,The Office (2001),V_adult_uk,simple.wikipedia,The Office (British TV series),The Office (UK TV series),The Office (U.K. TV series),2019-05-29T07:45:13Z,2019-05-29T07:45:12Z,already_included_redirect
+Q23829,The Office (2001),V_adult_uk,sk.wikipedia,The Office (britský seriál),The Office (britský televízny seriál),The Office (britský seriál),2018-03-26T11:52:06Z,2018-03-26T11:52:06Z,date_bounded
+Q23829,The Office (2001),V_adult_uk,sr.wikipedia,U kancelariji (britanska TV serija),Ofis (britanska TV serija),U kancelariji (britanska TV serija),2018-07-28T19:46:50Z,2018-07-28T19:46:50Z,already_included_redirect
+Q23829,The Office (2001),V_adult_uk,tr.wikipedia,The Office (Birleşik Krallık dizisi),The Office (İngiliz TV dizisi),The Office (Birleşik Krallık dizisi),2022-03-09T13:59:40Z,2022-03-09T13:59:40Z,already_included_redirect
+Q23829,The Office (2001),V_adult_uk,uk.wikipedia,"Офіс (телесеріал, Велика Британія)","Офіс (телесеріал, Великобританія)","Офіс (телесеріал, Велика Британія)",2017-04-19T21:19:23Z,2017-04-19T21:19:23Z,already_included_redirect
+Q23829,The Office (2001),V_adult_uk,uk.wikipedia,"Офіс (телесеріал, Велика Британія)",Офіс (Британський телесеріал),"Офіс (телесеріал, Великобританія)",2016-08-01T13:46:55Z,2016-08-01T13:46:55Z,already_included_redirect
+Q425628,'Allo 'Allo! (1982),V_adult_uk,cs.wikipedia,"Haló, haló!","Haló, haló","Haló, haló!",2016-05-16T16:54:49Z,2016-05-16T16:54:48Z,already_included_redirect
+Q425628,'Allo 'Allo! (1982),V_adult_uk,gl.wikipedia,'Allo 'Allo!,Allo Allo,'Allo 'Allo!,2017-07-27T16:30:10Z,2017-07-27T16:30:10Z,already_included_redirect
+Q425628,'Allo 'Allo! (1982),V_adult_uk,no.wikipedia,Allo Allo,Allo allo,Allo Allo,2025-01-03T16:47:42Z,2025-01-03T16:47:42Z,already_included_redirect
+Q425628,'Allo 'Allo! (1982),V_adult_uk,no.wikipedia,Allo Allo,’Allo ’allo!,Allo allo,2025-01-03T16:47:21Z,2025-01-03T16:47:21Z,already_included_redirect
+Q425628,'Allo 'Allo! (1982),V_adult_uk,no.wikipedia,Allo Allo,'Allo 'allo!,’Allo ’allo!,2021-10-09T01:57:46Z,2021-10-09T01:57:45Z,already_included_redirect
+Q425628,'Allo 'Allo! (1982),V_adult_uk,pl.wikipedia,’Allo ’Allo!,'Allo 'Allo!,’Allo ’Allo!,2016-10-07T21:15:50Z,2016-10-07T21:15:49Z,already_included_redirect
+Q425628,'Allo 'Allo! (1982),V_adult_uk,pt.wikipedia,"Alô, Alô",'Allo 'Allo!,"Alô, Alô",2022-02-08T20:13:20Z,2022-02-08T20:13:19Z,already_included_redirect
+Q5902,Red Dwarf (1988),V_adult_uk,en.wikipedia,Red Dwarf,Red Dwarf (sitcom),Red Dwarf,2020-10-18T01:49:57Z,2020-10-18T01:49:52Z,already_included_redirect
+Q5902,Red Dwarf (1988),V_adult_uk,hr.wikipedia,Crveni patuljak (televizijska serija),Crveni patuljak (TV serija),Crveni patuljak (televizijska serija),2016-11-13T16:36:40Z,2016-11-13T16:36:40Z,already_included_redirect
+Q637033,Little Britain (2003),V_adult_uk,en.wikipedia,Little Britain (TV series),Little Britain (sketch show),Little Britain (TV series),2022-10-22T18:12:25Z,2022-10-22T18:12:24Z,already_included_redirect
+Q637033,Little Britain (2003),V_adult_uk,en.wikipedia,Little Britain (TV series),Little Britain,Little Britain (sketch show),2022-09-22T09:10:43Z,2022-09-22T09:10:42Z,date_bounded
+Q637033,Little Britain (2003),V_adult_uk,he.wikipedia,"הממלכה הקטנה (סדרת טלוויזיה, 2003)",הממלכה הקטנה,"הממלכה הקטנה (סדרת טלוויזיה, 2003)",2019-08-25T09:12:22Z,2019-08-25T09:12:21Z,date_bounded
+Q732383,Yes Minister (1980),V_adult_uk,eo.wikipedia,"Jes, Ministro",Jes Ministro,"Jes, Ministro",2022-12-21T15:34:00Z,2022-12-21T15:34:00Z,already_included_redirect
+Q732383,Yes Minister (1980),V_adult_uk,zh.wikipedia,是，大臣,首相你想點,是，大臣,2024-02-22T17:57:10Z,2024-02-22T17:57:09Z,override_excluded_redirect

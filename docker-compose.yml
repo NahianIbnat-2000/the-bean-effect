@@ -18,6 +18,7 @@ x-airflow: &airflow
     BEAN_DATA_ROOT: /opt/bean/data
     BEAN_WAREHOUSE: /opt/bean/data/warehouse/bean_effect.duckdb
     PYTHONPATH: /opt/bean
+    BEAN_REPO_ROOT: /opt/bean
   volumes:
     - ./:/opt/bean
   depends_on:
