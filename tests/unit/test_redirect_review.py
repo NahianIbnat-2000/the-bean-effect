@@ -51,3 +51,8 @@ def test_sheet_is_blind_and_apply_respects_codes():
     out = {r["redirect"]: (r["redirect_class"], r["included"]) for r in apply(rs, cl, sheet)}
     assert out == {"Fawlty towers": ("name_variant_exact", True), "Miss Tibbs & Miss Gatsby": ("character", False),
                    "Faulty Towers": ("same_work", True), "Sybil": ("section", False)}
+
+
+def test_short_codes_keep_and_exclude_are_valid():
+    rows = [{"item_no": 1, "redirect": "A", "code": "keep"}, {"item_no": 2, "redirect": "B", "code": " Exclude "}]
+    assert validate(rows) == []

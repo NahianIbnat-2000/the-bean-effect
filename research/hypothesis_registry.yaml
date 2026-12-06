@@ -3,10 +3,11 @@
 #   feasible_open_data | feasible_default_access | requires_permissions |
 #   requires_prospective_collection | requires_redesign | insufficient_data | suspended
 # Nothing is deleted from this file. Superseded items keep their history.
-version: hyp.v2
+version: hyp.v2.1
 history:
   - {version: hyp.v1, date: 2026-12-02, note: "Original specification (docs/spec/PROJECT_SPEC_v1_original.md)."}
   - {version: hyp.v2, date: 2026-12-03, note: "Statuses assigned after Phase 0 feasibility audit and review."}
+  - {version: hyp.v2.1, date: 2026-12-06, note: "Phase 2 descriptive results recorded for OD-RQ2, OD-RQ3, OD-RQ5; OD-RQ4 marked not separable in corpus v1. Statuses unchanged."}
 
 original:
   RQ0:
@@ -81,15 +82,19 @@ open_data_track:
     text: "How concentrated is attention across Wikipedia language editions?"
     status: feasible_open_data
     outcome: "Shannon entropy, effective number of editions and HHI of pageview shares across editions, computed on Wikimedia data only."
+    phase2: {report: docs/reports/phase2/phase2_report.pdf, corpus: v1, window: 2016-2025, result: "Descriptive: non-verbal series mean 8.3 effective editions, verbal 3.1; every verbal series over-represented in English relative to edition size (1.02-1.57), four of five non-verbal under-represented (0.36-0.95). Format confounded with animation, audience and country; no causal reading."}
   OD-RQ3:
     text: "Does attention decay differently for older comedy franchises?"
     status: feasible_open_data
     outcome: "Trend and persistence of monthly pageviews; franchise age from Wikidata/TVmaze first-air dates."
     caveats: ["window starts 2015, so decay before 2015 is unobserved"]
+    phase2: {report: docs/reports/phase2/phase2_report.pdf, corpus: v1, window: 2016-2024 preferred, result: "Descriptive: no relation between first broadcast year and trend relative to platform traffic (Spearman 0.05). Deviations from trend have half-lives of 0.6-4.8 months. Mr. Bean -2.7%/yr relative, the only declining non-verbal series."}
   OD-RQ4:
     text: "How do animated and live-action entertainment entities differ in observable attention?"
     status: feasible_open_data
+    phase2: {result: "Not separable in corpus v1: animation coincides with non-verbal format except for Mr. Bean. Needs the animated Mr. Bean series and films, or corpus v2."}
   OD-RQ5:
     text: "How do language-edition coverage and article availability influence measured popularity?"
     status: feasible_open_data
     outcome: "Number of editions with an article (sitelinks) versus total and concentration of attention; a measurement-validity check for OD-RQ1/2."
+    phase2: {report: docs/reports/phase2/phase2_report.pdf, result: "Editions with an article and effective number correlate at 0.71, but at similar coverage non-verbal series have 1.7-4 times the spread of verbal ones."}

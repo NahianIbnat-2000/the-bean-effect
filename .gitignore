@@ -13,3 +13,6 @@ data/*
 data/private/
 docs/access/evidence/*
 !docs/access/evidence/README.md
+
+# scratch output
+*_output.txt

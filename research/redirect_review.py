@@ -30,8 +30,10 @@ import unicodedata
 from dataclasses import dataclass
 from difflib import SequenceMatcher
 
-INCLUDE_CODES = {"same_work"}
-EXCLUDE_CODES = {"other_work", "person", "organisation", "character", "in_universe", "subtopic", "unsure"}
+INCLUDE_CODES = {"same_work", "keep"}
+EXCLUDE_CODES = {"other_work", "person", "organisation", "character", "in_universe", "subtopic", "unsure", "exclude"}
+# "keep" / "exclude" are accepted as short codes: they decide inclusion but do
+# not record WHY a redirect was excluded (the note column can).
 CODES = INCLUDE_CODES | EXCLUDE_CODES
 NEAR_SPELLING = 0.85
 SHEET_COLUMNS = ["item_no", "series", "project", "redirect", "points_to", "redirect_url", "code", "note"]
