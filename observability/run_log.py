@@ -30,6 +30,10 @@ def record_run(data_root: Path, dag_id: str, task_id: str, run_id: str | None = 
         rec["error_class"] = type(exc).__name__
         rec["error_summary"] = traceback.format_exception_only(type(exc), exc)[-1].strip()[:300]
         raise
+    except BaseException as exc:  # killed (KeyboardInterrupt, SystemExit): record it as interrupted
+        rec["status"] = "interrupted"
+        rec["error_class"] = type(exc).__name__
+        raise
     finally:
         rec["ended_at"] = datetime.now(timezone.utc).isoformat()
         rec["duration_s"] = round(time.monotonic() - t0, 3)

@@ -18,6 +18,7 @@ import polars as pl
 from compliance.decision import enforce
 from compliance.lineage import BronzeInput, write_lineage
 from compliance.registry import Registry
+from ingestion.common.bronze import quarantine_bronze, read_bronze_pair
 from ingestion.wikimedia.connector import parse_aggregate, parse_langlinks, parse_pageviews, parse_summary
 
 PARSERS = {
@@ -60,13 +61,20 @@ def build_staging(data_root: Path, registry: Registry, run_id: str) -> dict[str,
             continue
         for part in sorted(p for p in ds_dir.iterdir() if p.is_dir()):
             rows: list[dict] = []
-            rel_part = str(part.relative_to(data_root))
+            rel_part = part.relative_to(data_root).as_posix()  # same on Windows and in Docker
             for meta_path in sorted(part.glob("*.meta.json")):
-                meta = json.loads(meta_path.read_text())
-                if meta.get("http_status") != 200:
+                # A corrupt or truncated file is moved to data/quarantine/ and logged;
+                # the rest of the partition is still processed (Phase 3, B3).
+                try:
+                    meta, payload = read_bronze_pair(meta_path)
+                    if meta.get("http_status") != 200:
+                        continue
+                    parsed = _rows(kind, payload, meta)
+                except (ValueError, KeyError, TypeError, IndexError) as exc:
+                    quarantine_bronze(data_root, meta_path, f"{type(exc).__name__}: {exc}")
+                    counts["_quarantined"] = counts.get("_quarantined", 0) + 1
                     continue
-                payload = meta_path.with_name(meta_path.name.replace(".meta.json", ".json")).read_bytes()
-                for r in _rows(kind, payload, meta):
+                for r in parsed:
                     r["_bronze_partition"] = rel_part
                     rows.append(r)
             if not rows:

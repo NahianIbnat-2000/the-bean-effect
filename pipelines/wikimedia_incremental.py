@@ -15,7 +15,7 @@ from typing import Iterable
 
 from compliance.decision import enforce
 from compliance.registry import Registry
-from ingestion.common.bronze import safe_key, write_bronze
+from ingestion.common.bronze import quarantine_bronze, read_bronze_pair, safe_key, write_bronze
 from ingestion.wikimedia.connector import PAGEVIEWS_FIRST_DAY, WikimediaConnector, parse_pageviews
 from observability.run_log import record_run
 
@@ -60,11 +60,15 @@ def save_checkpoint(data_root: Path, cp: dict) -> None:
 def _bronze_series(data_root: Path) -> dict:
     """{project|article: last month with data} for every monthly series in Bronze."""
     out: dict = {}
-    for meta_path in (data_root / "bronze" / "wikimedia_pageviews" / "pageviews").rglob("*.meta.json"):
-        meta = json.loads(meta_path.read_text())
-        if meta.get("http_status") != 200:
+    for meta_path in list((data_root / "bronze" / "wikimedia_pageviews" / "pageviews").rglob("*.meta.json")):
+        try:
+            meta, body = read_bronze_pair(meta_path)
+            if meta.get("http_status") != 200:
+                continue
+            rows = parse_pageviews(body)
+        except (ValueError, KeyError, TypeError, IndexError) as exc:
+            quarantine_bronze(data_root, meta_path, f"{type(exc).__name__}: {exc}")
             continue
-        rows = parse_pageviews(meta_path.with_name(meta_path.name.replace(".meta.json", ".json")).read_bytes())
         if not rows or rows[0].granularity != "monthly":
             continue
         k = f"{rows[0].project}|{rows[0].article.replace('_', ' ')}"
@@ -97,11 +101,15 @@ def rebuild_checkpoint_from_bronze(data_root: Path) -> dict:
     corrupt: the last month with data per (project, article) becomes the
     high-water mark. Bronze is the source of truth; the checkpoint is a cache."""
     cp: dict = {}
-    for meta_path in (data_root / "bronze" / "wikimedia_pageviews" / "pageviews").rglob("*.meta.json"):
-        meta = json.loads(meta_path.read_text())
-        if meta.get("http_status") != 200:
+    for meta_path in list((data_root / "bronze" / "wikimedia_pageviews" / "pageviews").rglob("*.meta.json")):
+        try:
+            meta, body = read_bronze_pair(meta_path)
+            if meta.get("http_status") != 200:
+                continue
+            rows = parse_pageviews(body)
+        except (ValueError, KeyError, TypeError, IndexError) as exc:
+            quarantine_bronze(data_root, meta_path, f"{type(exc).__name__}: {exc}")
             continue
-        rows = parse_pageviews(meta_path.with_name(meta_path.name.replace(".meta.json", ".json")).read_bytes())
         if not rows or rows[0].granularity != "monthly":
             continue
         k = f"{rows[0].project}|{rows[0].article.replace('_', ' ')}"

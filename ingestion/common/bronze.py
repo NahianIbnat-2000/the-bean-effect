@@ -123,3 +123,48 @@ def write_bronze(
         if mtmp.exists():
             mtmp.unlink()
     return BronzeWrite(path, meta_path, sha, written=True)
+
+
+QUARANTINE_LOG = Path("ops") / "quarantine.jsonl"
+
+
+def quarantine_bronze(data_root: Path, meta_path: Path, reason: str) -> Path:
+    """Move a Bronze payload and its sidecar out of the Bronze tree so that later
+    steps skip it, and log why (Phase 3, criterion B3). Nothing is deleted: the
+    files keep their relative path under data/quarantine/ for inspection."""
+    data_root = Path(data_root)
+    payload = meta_path.with_name(meta_path.name.replace(".meta.json", ".json"))
+    rel = meta_path.resolve().relative_to(data_root.resolve())
+    dest_dir = data_root / "quarantine" / rel.parent
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    moved = []
+    for f in (meta_path, payload):
+        if f.exists():
+            f.replace(dest_dir / f.name)
+            moved.append((dest_dir / f.name).relative_to(data_root).as_posix())
+    log = data_root / QUARANTINE_LOG
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with log.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(), "file": rel.as_posix(),
+                             "reason": reason[:300], "moved_to": moved}, sort_keys=True) + "\n")
+    return dest_dir
+
+
+def read_bronze_pair(meta_path: Path) -> tuple[dict, bytes]:
+    """Read a sidecar and its payload; raises ValueError with a clear reason if either is unusable."""
+    try:
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"unreadable sidecar: {type(exc).__name__}") from exc
+    payload = meta_path.with_name(meta_path.name.replace(".meta.json", ".json"))
+    if not payload.exists():
+        raise ValueError("payload missing")
+    body = payload.read_bytes()
+    if meta.get("http_status") == 200:
+        if meta.get("sha256") and hashlib.sha256(body).hexdigest() != meta["sha256"]:
+            raise ValueError("payload checksum does not match sidecar")
+        try:
+            json.loads(body)
+        except ValueError as exc:
+            raise ValueError(f"payload is not valid JSON: {exc.msg}") from exc
+    return meta, body

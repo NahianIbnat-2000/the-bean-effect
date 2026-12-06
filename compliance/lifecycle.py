@@ -90,7 +90,7 @@ def scan_partitions(data_root: Path, registry: Registry, now: Optional[datetime]
     seen: dict[str, PartitionStatus] = {}
     for meta_path in (data_root / "bronze").rglob("*.meta.json"):
         meta = json.loads(meta_path.read_text())
-        part = str(meta_path.parent.relative_to(data_root))
+        part = meta_path.parent.relative_to(data_root).as_posix()
         exp, why = effective_expiry(registry, meta, now)
         st = PartitionStatus(meta["source_id"], _category_for(meta), part,
                              datetime.fromisoformat(meta["extracted_at"]), exp, why)
@@ -107,6 +107,10 @@ def _delete_file(p: Path, report: DeletionReport, bucket: str) -> None:
         setattr(report, bucket, getattr(report, bucket) + 1)
 
 
+# Partition names are compared with forward slashes, whatever system wrote them.
+NORM = "replace(_bronze_partition, chr(92), '/')"
+
+
 def _purge_warehouse(warehouse: Optional[Path], partitions: set[str]) -> int:
     """Delete rows tagged with an expired partition from every table that has a
     `_bronze_partition` column."""
@@ -121,9 +125,9 @@ def _purge_warehouse(warehouse: Optional[Path], partitions: set[str]) -> int:
             "where column_name = '_bronze_partition'").fetchall()
         for schema, table in tables:
             for part in partitions:
-                n = con.execute(f'select count(*) from "{schema}"."{table}" where _bronze_partition = ?', [part]).fetchone()[0]
+                n = con.execute(f'select count(*) from "{schema}"."{table}" where {NORM} = ?', [part]).fetchone()[0]
                 if n:
-                    con.execute(f'delete from "{schema}"."{table}" where _bronze_partition = ?', [part])
+                    con.execute(f'delete from "{schema}"."{table}" where {NORM} = ?', [part])
                     removed += n
         con.execute("checkpoint")
     finally:
@@ -140,7 +144,7 @@ def _warehouse_residual(warehouse: Optional[Path], partitions: set[str]) -> int:
         tables = con.execute(
             "select table_schema, table_name from information_schema.columns "
             "where column_name = '_bronze_partition'").fetchall()
-        return sum(con.execute(f'select count(*) from "{s}"."{t}" where _bronze_partition in '
+        return sum(con.execute(f'select count(*) from "{s}"."{t}" where {NORM} in '
                                f'({",".join("?" * len(partitions))})', list(partitions)).fetchone()[0]
                    for s, t in tables) if partitions else 0
     finally:

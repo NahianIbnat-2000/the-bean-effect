@@ -12,15 +12,16 @@ from compliance.registry import REGISTRY_PATH, load_registry
 from tests.conftest import SECRET, make_bronze
 
 
-def _build_world(data_root: Path):
+def _build_world(data_root: Path, sep: str = "/"):
     # restricted synthetic data, 40 days old (policy max 30 days)
     r = make_bronze(data_root, "synthetic", "restricted_fixture", "item_a",
                     {"text": SECRET, "count": 3}, days_ago=40)
     # open data, also 40 days old (no retention limit)
     o = make_bronze(data_root, "wikimedia_pageviews", "pageviews", "open_a",
                     {"items": []}, days_ago=40)
-    r_part = str(r.path.parent.relative_to(data_root))
-    o_part = str(o.path.parent.relative_to(data_root))
+    # sep="\\" stores names the way a Windows process wrote them before Phase 3
+    r_part = r.path.parent.relative_to(data_root).as_posix().replace("/", sep)
+    o_part = o.path.parent.relative_to(data_root).as_posix().replace("/", sep)
 
     silver = data_root / "silver" / "synthetic.parquet"
     silver.parent.mkdir(parents=True)
@@ -115,3 +116,14 @@ def test_permission_withdrawal_expires_data_immediately(data_root, tmp_path):
     reg = load_registry(p, tmp_path / "none.yaml")
     st = scan_partitions(data_root, reg)
     assert st and st[0].expired and "not permitted" in st[0].reason
+
+
+def test_windows_style_partition_names_are_still_deleted(data_root, registry):
+    """Phase 3 regression: names written with backslashes on Windows must match
+    the forward-slash names used everywhere else."""
+    r_part, o_part, silver, gold, open_gold, export, wh = _build_world(data_root, sep="\\")
+    rep = enforce_lifecycle(data_root, registry, data_root / "audit" / "d.jsonl", warehouse=wh)
+    assert rep.verified, rep.failures
+    assert not silver.exists() and not export.exists() and open_gold.exists()
+    con = duckdb.connect(str(wh), read_only=True)
+    assert con.execute("select count(*) from fact_x").fetchone()[0] == 1

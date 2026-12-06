@@ -30,9 +30,10 @@ def connect_with_retry(path: Path, read_only: bool = True, attempts: int = 6, de
     for i in range(attempts):
         try:
             return duckdb.connect(str(path), read_only=read_only)
-        except duckdb.IOException:
+        except duckdb.IOException as exc:
             if i == attempts - 1:
-                raise
+                raise RuntimeError(f"warehouse {path.name} still locked by another process after "
+                                   f"{attempts} attempts ({attempts * delay_s:.0f} s): {exc}") from exc
             time.sleep(delay_s)
 
 
@@ -172,28 +173,59 @@ def task_lifecycle(run_id: str | None = None, dry_run: bool = False):
     return rep
 
 
+def _relink_lineage(folder: Path) -> None:
+    """After a folder rename, point each lineage manifest's `artefact` at the new path."""
+    import json
+    from compliance.lineage import SUFFIX
+    for lp in folder.rglob(f"*{SUFFIX}"):
+        doc = json.loads(lp.read_text())
+        doc["artefact"] = lp.with_name(lp.name[: -len(SUFFIX)]).resolve().relative_to(DATA.resolve()).as_posix()
+        lp.write_text(json.dumps(doc, indent=2, sort_keys=True))
+
+
 def task_export_attention(run_id: str | None = None) -> dict:
-    """Export the Gold coverage table as JSON for the website, then validate."""
-    import duckdb
+    """Export the Gold coverage table as JSON for the website, then validate.
+
+    Atomic (Phase 3, B4): the export is written to a hidden temporary folder and
+    only renamed to its final name after the export guard passes. A rejected or
+    interrupted export never appears under its final name; a rejected one is kept
+    under exports/_rejected/ for inspection."""
+    import json
+    import re
+    import shutil
     rid = run_id or _run_id()
     reg = load_registry()
     with record_run(DATA, "website_export_dag", "export_attention", rid) as rec:
-        import re
-        exp = DATA / "exports" / re.sub(r"[^A-Za-z0-9_.-]", "_", rid)  # Windows-safe folder name
-        exp.mkdir(parents=True, exist_ok=True)
-        con = connect_with_retry(WAREHOUSE, read_only=True)
-        rows = con.execute("select project, article, months_observed, first_obs, last_obs, total_views, "
-                           "coverage_share from gold.gold_attention_coverage order by total_views desc").fetchall()
-        parts = [r[0] for r in con.execute("select distinct _bronze_partition from silver.silver_pageviews_monthly").fetchall()]
-        con.close()
-        out = exp / "attention_coverage.json"
-        import json
-        out.write_text(json.dumps([dict(zip(["project", "article", "months_observed", "first_obs", "last_obs",
-                                             "total_views", "coverage_share"], map(str, r))) for r in rows], indent=1))
-        write_lineage(DATA, out, rid, [BronzeInput("wikimedia_pageviews", "pageviews", p) for p in parts])
-        write_attribution(exp, reg, {("wikimedia_pageviews", "pageviews")})
-        res = validate_export(DATA, exp, reg)
-        rec["records_out"] = len(rows)
-        if not res.ok:
-            raise RuntimeError(f"export rejected: {res.violations}")
+        name = re.sub(r"[^A-Za-z0-9_.-]", "_", rid)  # Windows-safe folder name
+        exp = DATA / "exports" / name
+        tmp = DATA / "exports" / f".tmp_{name}"
+        shutil.rmtree(tmp, ignore_errors=True)
+        tmp.mkdir(parents=True)
+        try:
+            con = connect_with_retry(WAREHOUSE, read_only=True)
+            try:
+                rows = con.execute("select project, article, months_observed, first_obs, last_obs, total_views, "
+                                   "coverage_share from gold.gold_attention_coverage order by total_views desc").fetchall()
+                parts = [r[0] for r in con.execute(
+                    "select distinct _bronze_partition from silver.silver_pageviews_monthly").fetchall()]
+            finally:
+                con.close()
+            out = tmp / "attention_coverage.json"
+            out.write_text(json.dumps([dict(zip(["project", "article", "months_observed", "first_obs", "last_obs",
+                                                 "total_views", "coverage_share"], map(str, r))) for r in rows], indent=1))
+            write_lineage(DATA, out, rid, [BronzeInput("wikimedia_pageviews", "pageviews", p) for p in parts])
+            write_attribution(tmp, reg, {("wikimedia_pageviews", "pageviews")})
+            res = validate_export(DATA, tmp, reg)
+            rec["records_out"] = len(rows)
+            if not res.ok:
+                rej = DATA / "exports" / "_rejected" / name
+                rej.parent.mkdir(parents=True, exist_ok=True)
+                shutil.rmtree(rej, ignore_errors=True)
+                tmp.replace(rej)
+                raise RuntimeError(f"export rejected: {res.violations}")
+            shutil.rmtree(exp, ignore_errors=True)
+            tmp.replace(exp)
+            _relink_lineage(exp)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
     return {"export_dir": str(exp), "rows": len(rows), "files_checked": res.files_checked}

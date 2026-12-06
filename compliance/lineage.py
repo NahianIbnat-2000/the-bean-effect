@@ -40,9 +40,9 @@ def write_lineage(data_root: Path, artefact: Path, run_id: str,
                   derived_inputs: Iterable[Path] = ()) -> Path:
     inputs = [{"kind": "bronze", "source_id": b.source_id, "data_category": b.data_category,
                "partition": b.partition} for b in bronze_inputs]
-    inputs += [{"kind": "derived", "path": str(Path(p).resolve().relative_to(data_root.resolve()))}
+    inputs += [{"kind": "derived", "path": Path(p).resolve().relative_to(data_root.resolve()).as_posix()}
                for p in derived_inputs]
-    doc = {"artefact": str(artefact.resolve().relative_to(data_root.resolve())),
+    doc = {"artefact": artefact.resolve().relative_to(data_root.resolve()).as_posix(),
            "created_at": datetime.now(timezone.utc).isoformat(), "run_id": run_id, "inputs": inputs}
     lp = lineage_path(artefact)
     lp.write_text(json.dumps(doc, indent=2, sort_keys=True))
@@ -73,7 +73,7 @@ def resolve_bronze_inputs(data_root: Path, artefact: Path, _seen: Optional[set] 
     out: set[BronzeInput] = set()
     for inp in doc["inputs"]:
         if inp["kind"] == "bronze":
-            out.add(BronzeInput(inp["source_id"], inp["data_category"], inp["partition"]))
+            out.add(BronzeInput(inp["source_id"], inp["data_category"], inp["partition"].replace("\\", "/")))  # older Windows manifests
         elif inp["kind"] == "derived":
             out |= resolve_bronze_inputs(data_root, data_root / inp["path"], _seen)
         else:
